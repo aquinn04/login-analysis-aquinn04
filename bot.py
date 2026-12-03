@@ -117,13 +117,41 @@ def total_login_attempts(log):
     return int(len(log))
 
 
+def failed_login_percentage(log):
+    """Percentage of all login attempts that failed, rounded to 2 decimal places."""
+    return round(100 * (log["LoginSuccess"] == "Failure").sum() / len(log), 2)
+
+
+def attempts_by_day_of_week(log):
+    """Total login attempts for each day of the week, Monday through Sunday."""
+    return log.groupby("DayOfWeek").size().reindex(DAY_ORDER).rename("Attempts")
+
+
+def avg_attempts_per_employee_active_day(log, emp):
+    """Average login attempts per employee per day they were actually active.
+
+    An "active day" is a (UserName, Date) pair with at least one attempt. Only
+    usernames on file in employee_data.csv count as employees. The average is
+    total attempts on those days divided by the number of those days, rounded
+    to 2 decimal places.
+    """
+    e = log[log["UserName"].isin(emp["UserName"])]
+    per_day = e.groupby(["UserName", "Date"]).size()
+    return round(per_day.sum() / len(per_day), 2), len(per_day), int(per_day.sum())
+
+
 def part1_overview(log, emp, F):
     F.h("Part 1 — Data overview")
     n = total_login_attempts(log)
     succ = int(log["Success"].sum())
     F.kv("Total login attempts in the data set", fmt(n))
     F.kv("Successful", f"{fmt(succ)} ({pct(succ, n)})")
-    F.kv("Failed", f"{fmt(n - succ)} ({pct(n - succ, n)})")
+    F.kv("Failed", fmt(n - succ))
+    F.kv("Percentage of all logins that failed", f"{failed_login_percentage(log):.2f}%")
+    avg, days, att = avg_attempts_per_employee_active_day(log, emp)
+    F.kv("Average login attempts per employee per active day",
+         f"{avg:.2f} ({fmt(att)} employee attempts over {fmt(days)} employee-days with at least "
+         f"one attempt; non-employee usernames such as `Admin` excluded)")
     F.kv("Date range", f"{log['Date'].min():%Y-%m-%d} to {log['Date'].max():%Y-%m-%d} "
                        f"({log['Date'].nunique()} distinct days)")
     F.kv("Distinct usernames in log", fmt(log["UserName"].nunique()))
@@ -152,9 +180,8 @@ def part1_overview(log, emp, F):
 # --------------------------------------------------------------------------
 def part2_day_of_week(log, F):
     F.h("Part 2 — Logins by day of week")
-    dow = (log.groupby("DayOfWeek")
-              .agg(Attempts=("LogEntry", "size"), Successes=("Success", "sum"))
-              .reindex(DAY_ORDER))
+    dow = attempts_by_day_of_week(log).to_frame()
+    dow["Successes"] = log[log["Success"]].groupby("DayOfWeek").size().reindex(DAY_ORDER)
     dow["Successes"] = dow["Successes"].astype(int)
     dow["Failures"] = dow["Attempts"] - dow["Successes"]
     dow["FailureRate"] = (dow["Failures"] / dow["Attempts"]).round(4)
@@ -175,7 +202,7 @@ def part2_day_of_week(log, F):
     fig.tight_layout()
     fig.savefig(OUT / "logins_by_day_of_week.png", dpi=150)
     plt.close(fig)
-    F.p("Chart: `output/logins_by_day_of_week.png`")
+    F.p("![Login attempts by day of week](output/logins_by_day_of_week.png)")
 
 
 # --------------------------------------------------------------------------

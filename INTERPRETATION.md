@@ -6,7 +6,11 @@ This file is entirely yours — `bot.py` never reads or writes it. `FACTS.md`, t
 
 ## Part 2 — Logins by day of week
 
-[Does the day-of-week pattern make sense? Does the chart make anything easier to see than the numbers alone?]
+**Does the pattern make sense?** Yes, mostly. This is what a normal Monday–Friday workforce looks like. Each weekday has between 232,000 and 252,000 attempts, which works out to about 7,600–8,100 a day. Saturday drops to about 60,000 (around 2,000 a day) and Sunday to about 22,000 (around 700 a day). Weekend logins are about a quarter (Saturday) and a tenth (Sunday) of a weekday, which fits a few people catching up on work rather than anything unusual. Two things are worth noting:
+- Monday's total is the lowest of the weekdays even though there are 31 Mondays in the period. This is because three holidays (Memorial Day, Labor Day, and the observed Juneteenth date) fall on Mondays. Two of them, Memorial Day and Labor Day, had almost no traffic, which pulls the Monday average down.
+- Monday also has the highest failure rate, 22.2% against about 19.3% for every other day. This turns out to come from a single day. July 4 (a Monday) had 99.12% of its attempts fail. Leave it out, and Monday's failure rate is 19.28%, the same as every other day. So the day-of-week pattern itself is normal, and July 4 is an anomaly to look into later.
+
+**Does the chart make anything easier to see?** Yes. The weekday-versus-weekend gap shows up at a glance in the chart, while in the table you have to compare six-digit numbers to notice it. The stacked failure segment also shows that failures make up a fairly steady share of every bar. What the chart does *not* make easy to see is the small Monday failure-rate difference (22% vs. 19%). That only stands out in the table's FailureRate column. So the chart is best for the overall shape, and the numbers are still needed for the details.
 
 ## Part 3 — The failure-rate list
 

@@ -8,7 +8,9 @@ Config: INACTIVE_DAYS=30, TRAVEL_MAX_MPH=500, TRAVEL_MIN_MILES=100, holidays=7
 
 - **Total login attempts in the data set:** 1,292,180
 - **Successful:** 1,035,745 (80.15%)
-- **Failed:** 256,435 (19.85%)
+- **Failed:** 256,435
+- **Percentage of all logins that failed:** 19.85%
+- **Average login attempts per employee per active day:** 19.68 (1,290,903 employee attempts over 65,604 employee-days with at least one attempt; non-employee usernames such as `Admin` excluded)
 - **Date range:** 2022-05-01 to 2022-11-30 (214 distinct days)
 - **Distinct usernames in log:** 472
 - **Distinct IP addresses:** 838
@@ -84,7 +86,7 @@ Config: INACTIVE_DAYS=30, TRAVEL_MAX_MPH=500, TRAVEL_MIN_MILES=100, holidays=7
 | Saturday    |      59952 |       48427 |      11525 |        0.1922 |             30 |              1998.4 |
 | Sunday      |      22234 |       17914 |       4320 |        0.1943 |             31 |               717.2 |
 
-Chart: `output/logins_by_day_of_week.png`
+![Login attempts by day of week](output/logins_by_day_of_week.png)
 
 ## Part 3 — Failure rates and access exceptions
 
