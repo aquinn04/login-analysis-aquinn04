@@ -531,6 +531,28 @@ def part3_access(log, emp, F):
 # --------------------------------------------------------------------------
 # Part 4 — Deleted records (gaps in LogEntry)
 # --------------------------------------------------------------------------
+def missing_log_entries(log):
+    """Every LogEntry number absent between the lowest and highest ID, sorted ascending.
+
+    LogEntry should rise by exactly 1 per attempt, so every integer in [min, max] that is
+    not present is a missing (deleted) record. Each row also shows the nearest surviving
+    log rows before and after it, for context.
+    """
+    ids = log["LogEntry"].sort_values().to_numpy()
+    full = np.arange(ids[0], ids[-1] + 1)
+    miss = np.setdiff1d(full, ids)
+    s = log.sort_values("LogEntry").reset_index(drop=True)
+    pos = np.searchsorted(ids, miss)          # index of the next surviving row
+    before, after = s.iloc[pos - 1].reset_index(drop=True), s.iloc[pos].reset_index(drop=True)
+    return pd.DataFrame({
+        "MissingLogEntry": miss,
+        "PrevLogEntry": before["LogEntry"], "PrevDate": before["Date"].dt.strftime("%Y-%m-%d"),
+        "PrevTime": before["LoginTime"], "PrevUserName": before["UserName"],
+        "NextLogEntry": after["LogEntry"], "NextDate": after["Date"].dt.strftime("%Y-%m-%d"),
+        "NextTime": after["LoginTime"], "NextUserName": after["UserName"],
+    })
+
+
 def part4_deleted(log, F):
     F.h("Part 4 — Deleted records (gaps in LogEntry)")
     ids = log["LogEntry"]
@@ -542,7 +564,14 @@ def part4_deleted(log, F):
     F.kv("Rows present", fmt(len(log)))
     F.kv("Duplicate LogEntry values", fmt(int(ids.duplicated().sum())))
     F.kv("Out-of-order LogEntry values", fmt(int((ids.diff() < 0).sum())))
-    F.kv("Missing LogEntry IDs (deleted records)", fmt(missing))
+    ml = missing_log_entries(log)
+    ml.to_csv(ROOT / "missing_log_entries.csv", index=False)
+    assert len(ml) == missing, "missing-ID list disagrees with range arithmetic"
+    F.kv("Missing LogEntry numbers (total)", f"**{fmt(len(ml))}**")
+    F.kv("First / last missing number", f"{fmt(int(ml['MissingLogEntry'].min()))} / "
+                                        f"{fmt(int(ml['MissingLogEntry'].max()))}" if len(ml) else "n/a")
+    F.p("Full list, sorted ascending: `missing_log_entries.csv` (one row per missing number, with "
+        "the log rows immediately before and after it).")
 
     s = log.sort_values("LogEntry").reset_index(drop=True)
     step = s["LogEntry"].diff()

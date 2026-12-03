@@ -263,7 +263,9 @@ Saved as `output/non_employee_logins.csv` and `output/non_employee_logins_by_cou
 - **Rows present:** 1,292,180
 - **Duplicate LogEntry values:** 0
 - **Out-of-order LogEntry values:** 0
-- **Missing LogEntry IDs (deleted records):** 439
+- **Missing LogEntry numbers (total):** **439**
+- **First / last missing number:** 5,212,408 / 5,654,980
+Full list, sorted ascending: `missing_log_entries.csv` (one row per missing number, with the log rows immediately before and after it).
 - **Number of separate gaps:** 418
 - **Gap sizes (IDs missing : count of gaps):** 1: 399, 2: 17, 3: 2
 
