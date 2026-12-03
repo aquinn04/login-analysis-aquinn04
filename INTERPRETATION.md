@@ -21,7 +21,7 @@ What is suspicious is that Adimin has a 100% failure rate when loging in and EJe
 
 **Inactive accounts (30+ days, not terminated):** One thing that stands out is the 82% on the unable to log in chart shows back up as an inactive acount and has not logged in for 44 days. However he hasnt logged in since 20 days prior to him even being hired at the company. 
 
-**Non-employee logins:** [A sentence or two describing what you found.]
+**Non-employee logins:** The only thing that stands out with this is the admin log ins which are failures and they have ben going for the whole log in period. There also is 0 ipaddresses that are also used by any employes so we know that no employee is accessing this. 
 
 ## Part 4 — Who deleted the records
 
