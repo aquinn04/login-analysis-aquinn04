@@ -120,28 +120,31 @@ Rule: NULL is not zero. Where a join or lookup leaves a field with no value, it 
 
 Full list: `employee_logins.csv`
 
-### Username failure-rate ranking (top)
+### Username failure-rate ranking — top 15 (every username in the log)
 
+Failure rate = failed attempts ÷ total attempts, for each username that appears at least once in the log, whether or not it matches an employee. Sorted highest first.
+- **Usernames ranked:** 472
+- **Of which not in employee_data.csv:** 1
 - **Overall failure rate:** 19.85%
-- **Median user failure rate:** 18.69%
+- **Median username failure rate:** 18.69%
 
-| UserName      |   Attempts |   Successes |   Failures |   FailureRate | IsEmployee   |
-|:--------------|-----------:|------------:|-----------:|--------------:|:-------------|
-| Admin         |       1277 |           0 |       1277 |        1      | False        |
-| EJeanneau51   |      10526 |        1896 |       8630 |        0.8199 | True         |
-| ABragger43    |       2504 |        1075 |       1429 |        0.5707 | True         |
-| LEvennett22   |       1473 |         687 |        786 |        0.5336 | True         |
-| MVedeniktov67 |       2569 |        1351 |       1218 |        0.4741 | True         |
-| GDunstone64   |       2580 |        1365 |       1215 |        0.4709 | True         |
-| MCowdray63    |       1239 |         669 |        570 |        0.46   | True         |
-| EMaclaine19   |       2235 |        1227 |       1008 |        0.451  | True         |
-| SSpeariett40  |       1320 |         740 |        580 |        0.4394 | True         |
-| EDoveston85   |       4220 |        2472 |       1748 |        0.4142 | True         |
-| JGuerra86     |       2266 |        1338 |        928 |        0.4095 | True         |
-| WDeller12     |       1643 |         989 |        654 |        0.3981 | True         |
-| ZGirodias96   |       2090 |        1274 |        816 |        0.3904 | True         |
-| LMaylor89     |       1356 |         846 |        510 |        0.3761 | True         |
-| MForrestor62  |       1161 |         734 |        427 |        0.3678 | True         |
+|   Rank | UserName      |   TotalAttempts |   FailedAttempts | FailureRate   | IsEmployee   |
+|-------:|:--------------|----------------:|-----------------:|:--------------|:-------------|
+|      1 | Admin         |            1277 |             1277 | 100.00%       | False        |
+|      2 | EJeanneau51   |           10526 |             8630 | 81.99%        | True         |
+|      3 | ABragger43    |            2504 |             1429 | 57.07%        | True         |
+|      4 | LEvennett22   |            1473 |              786 | 53.36%        | True         |
+|      5 | MVedeniktov67 |            2569 |             1218 | 47.41%        | True         |
+|      6 | GDunstone64   |            2580 |             1215 | 47.09%        | True         |
+|      7 | MCowdray63    |            1239 |              570 | 46.00%        | True         |
+|      8 | EMaclaine19   |            2235 |             1008 | 45.10%        | True         |
+|      9 | SSpeariett40  |            1320 |              580 | 43.94%        | True         |
+|     10 | EDoveston85   |            4220 |             1748 | 41.42%        | True         |
+|     11 | JGuerra86     |            2266 |              928 | 40.95%        | True         |
+|     12 | WDeller12     |            1643 |              654 | 39.81%        | True         |
+|     13 | ZGirodias96   |            2090 |              816 | 39.04%        | True         |
+|     14 | LMaylor89     |            1356 |              510 | 37.61%        | True         |
+|     15 | MForrestor62  |            1161 |              427 | 36.78%        | True         |
 
 Full list: `output/failure_rate_by_user.csv`
 

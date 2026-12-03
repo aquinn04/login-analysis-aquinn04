@@ -236,6 +236,22 @@ def employee_logins(log, emp):
                            ascending=[False, True]).reset_index(drop=True)
 
 
+def failure_rate_by_username(log, emp):
+    """Failure rate (failed ÷ total attempts) for every username in the log.
+
+    Built from the log side, so usernames with no employee record (e.g. Admin) are
+    included. Sorted by failure rate descending; ties broken by more attempts first,
+    then username. FailureRate is a percentage rounded to 2 decimal places.
+    """
+    u = log.groupby("UserName").agg(TotalAttempts=("LogEntry", "size"),
+                                    FailedAttempts=("LoginSuccess", lambda x: int((x == "Failure").sum())))
+    u["FailureRate"] = (100 * u["FailedAttempts"] / u["TotalAttempts"]).round(2)
+    u["IsEmployee"] = u.index.isin(emp["UserName"])
+    u = u.reset_index()
+    return u.sort_values(["FailureRate", "TotalAttempts", "UserName"],
+                         ascending=[False, False, True]).reset_index(drop=True)
+
+
 def part3_access(log, emp, F):
     F.h("Part 3 — Failure rates and access exceptions")
 
@@ -253,18 +269,20 @@ def part3_access(log, emp, F):
     F.table(el.head(TOP_N))
     F.p("Full list: `employee_logins.csv`")
 
-    # Failure rate by username
-    u = log.groupby("UserName").agg(Attempts=("LogEntry", "size"), Successes=("Success", "sum"))
-    u["Successes"] = u["Successes"].astype(int)
-    u["Failures"] = u["Attempts"] - u["Successes"]
-    u["FailureRate"] = (u["Failures"] / u["Attempts"]).round(4)
-    u["IsEmployee"] = u.index.isin(emp["UserName"])
-    u = u.sort_values(["FailureRate", "Attempts"], ascending=[False, False])
-    u.to_csv(OUT / "failure_rate_by_user.csv")
-    F.h("Username failure-rate ranking (top)", 3)
-    F.kv("Overall failure rate", pct(int(u["Failures"].sum()), int(u["Attempts"].sum())))
-    F.kv("Median user failure rate", f"{100 * u['FailureRate'].median():.2f}%")
-    F.table(u.head(TOP_N), index=True)
+    # Failure rate by username — every username in the log, employee or not
+    u = failure_rate_by_username(log, emp)
+    u.to_csv(OUT / "failure_rate_by_user.csv", index=False)
+    F.h("Username failure-rate ranking — top 15 (every username in the log)", 3)
+    F.p("Failure rate = failed attempts ÷ total attempts, for each username that appears at "
+        "least once in the log, whether or not it matches an employee. Sorted highest first.")
+    F.kv("Usernames ranked", fmt(len(u)))
+    F.kv("Of which not in employee_data.csv", fmt(int((~u["IsEmployee"]).sum())))
+    F.kv("Overall failure rate", pct(int(u["FailedAttempts"].sum()), int(u["TotalAttempts"].sum())))
+    F.kv("Median username failure rate", f"{u['FailureRate'].median():.2f}%")
+    top = u.head(15).copy()
+    top.insert(0, "Rank", range(1, len(top) + 1))
+    top["FailureRate"] = top["FailureRate"].map(lambda v: f"{v:.2f}%")
+    F.table(top)
     F.p("Full list: `output/failure_rate_by_user.csv`")
 
     # Left join: usernames with no employee record keep NULL StartDate/EndDate/Status.
