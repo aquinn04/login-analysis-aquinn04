@@ -252,6 +252,61 @@ def failure_rate_by_username(log, emp):
                          ascending=[False, False, True]).reset_index(drop=True)
 
 
+def failure_rate_chart(u, path, n=15):
+    """Horizontal bar chart of the top-n usernames by failure rate.
+
+    Bars beyond the extreme-outlier fence (Q3 + 3×IQR across ALL usernames) are
+    drawn in an accent color; the rest are gray, so the unusual ones stand out.
+    A non-employee username is called out in its label. Returns the fence value.
+    """
+    q1, q3 = u["FailureRate"].quantile([0.25, 0.75])
+    fence = q3 + 3 * (q3 - q1)
+    median = u["FailureRate"].median()
+    top = u.head(n).iloc[::-1]            # reverse so rank 1 is drawn at the top
+    is_out = top["FailureRate"] > fence
+
+    ACCENT, MUTED, INK, INK2, GRID = "#f47230", "#c4c4c4", "#191919", "#666666", "#e6e6e6"
+    fig, ax = plt.subplots(figsize=(9, 6.5))
+    ax.barh(range(len(top)), top["FailureRate"], height=0.72,
+            color=[ACCENT if o else MUTED for o in is_out], zorder=2)
+
+    labels = [f"{r.UserName}  (not an employee)" if not r.IsEmployee else r.UserName
+              for r in top.itertuples()]
+    ax.set_yticks(range(len(top)), labels)
+    for tick, o in zip(ax.get_yticklabels(), is_out):
+        tick.set_color(INK if o else INK2)
+        tick.set_fontweight("bold" if o else "normal")
+    for i, r in enumerate(top.itertuples()):
+        ax.text(r.FailureRate + 1, i, f"{r.FailureRate:.1f}%", va="center", fontsize=9,
+                color=INK if is_out.iloc[i] else INK2,
+                fontweight="bold" if is_out.iloc[i] else "normal")
+
+    ax.set_ylim(-1.6, len(top) - 0.4)
+    ax.axvline(median, color=INK2, lw=1, zorder=3)
+    ax.text(median + 0.8, -1.1, f"median of all users: {median:.1f}%",
+            fontsize=8, color=INK2, va="center")
+    ax.axvline(fence, color=ACCENT, lw=1, zorder=3)
+    ax.text(fence + 0.8, -1.1, f"outlier line: {fence:.1f}%",
+            fontsize=8, color=INK2, va="center")
+    ax.set_xlim(0, 110)
+    ax.set_xticks(range(0, 101, 20), [f"{t}%" for t in range(0, 101, 20)])
+    ax.xaxis.grid(True, color=GRID, lw=1, zorder=0)
+    ax.tick_params(axis="both", length=0, labelsize=9, colors=INK2)
+    ax.tick_params(axis="y", labelsize=10)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.spines["bottom"].set_color(GRID)
+    ax.set_xlabel("Failure rate (failed ÷ total attempts)", color=INK2, fontsize=9)
+    fig.suptitle("Top 15 usernames by login failure rate", x=0.02, ha="left",
+                 fontsize=13, fontweight="bold", color=INK)
+    ax.set_title(f"Orange = extreme outlier (above {fence:.1f}%, i.e. Q3 + 3×IQR across all "
+                 f"{len(u)} usernames). Gray = high but not extreme.",
+                 loc="left", fontsize=9, color=INK2, pad=10)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150, facecolor="white")
+    plt.close(fig)
+    return fence
+
+
 def part3_access(log, emp, F):
     F.h("Part 3 — Failure rates and access exceptions")
 
@@ -284,6 +339,17 @@ def part3_access(log, emp, F):
     top["FailureRate"] = top["FailureRate"].map(lambda v: f"{v:.2f}%")
     F.table(top)
     F.p("Full list: `output/failure_rate_by_user.csv`")
+    fence = failure_rate_chart(u, OUT / "failure_rate_top15.png")
+    F.p()
+    F.p(f"![Top 15 usernames by failure rate — outliers highlighted]"
+        f"(output/failure_rate_top15.png)")
+    F.p()
+    F.kv("Outlier rule (highlighted in chart)",
+         f"failure rate above Q3 + 3×IQR of all {len(u)} usernames = {fence:.2f}%")
+    outl = u[u["FailureRate"] > fence]
+    F.kv("Usernames above the outlier line",
+         ", ".join(f"{r.UserName} ({r.FailureRate:.2f}%{'' if r.IsEmployee else ', not an employee'})"
+                   for r in outl.itertuples()))
 
     # Left join: usernames with no employee record keep NULL StartDate/EndDate/Status.
     # NULL is not zero — those rows are never filled in, and every date test below

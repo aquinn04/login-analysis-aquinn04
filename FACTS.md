@@ -148,6 +148,11 @@ Failure rate = failed attempts ÷ total attempts, for each username that appears
 
 Full list: `output/failure_rate_by_user.csv`
 
+![Top 15 usernames by failure rate — outliers highlighted](output/failure_rate_top15.png)
+
+- **Outlier rule (highlighted in chart):** failure rate above Q3 + 3×IQR of all 472 usernames = 80.54%
+- **Usernames above the outlier line:** Admin (100.00%, not an employee), EJeanneau51 (81.99%)
+
 ### Post-termination logins
 
 - **Attempts dated after the user's EndDate:** 4,595
