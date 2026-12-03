@@ -379,6 +379,40 @@ def inactive_accounts(log, emp, days=INACTIVE_DAYS):
             never, as_of, len(active))
 
 
+def non_employee_logins(log, emp):
+    """Usernames in the log with no record in employee_data.csv, and where they came from.
+
+    Returns (one row per non-employee username, attempts by country for all of them).
+    """
+    is_emp = log["UserName"].isin(emp["UserName"])
+    non = log[~is_emp]
+    if non.empty:
+        return pd.DataFrame(), pd.DataFrame()
+    emp_ips = set(log.loc[is_emp, "IPAddress"])
+    t = (non.groupby("UserName")
+            .agg(TotalAttempts=("LogEntry", "size"), SuccessfulLogins=("Success", "sum"),
+                 FirstSeen=("Date", "min"), LastSeen=("Date", "max"),
+                 ActiveDays=("Date", "nunique"), AvgAttemptsPerActiveDay=("Date", "size"),
+                 DistinctIPs=("IPAddress", "nunique"),
+                 SharedIPsWithEmployees=("IPAddress", lambda x: len(set(x) & emp_ips)),
+                 Countries=("Country", "nunique"),
+                 USAttempts=("Country", lambda x: int((x == "United States").sum())),
+                 EarliestTime=("LoginTime", "min"), LatestTime=("LoginTime", "max"))
+            .reset_index())
+    t["SuccessfulLogins"] = t["SuccessfulLogins"].astype(int)
+    t["FailedLogins"] = t["TotalAttempts"] - t["SuccessfulLogins"]
+    t["AvgAttemptsPerActiveDay"] = (t["TotalAttempts"] / t["ActiveDays"]).round(2)
+    t["FirstSeen"] = t["FirstSeen"].dt.strftime("%Y-%m-%d")
+    t["LastSeen"] = t["LastSeen"].dt.strftime("%Y-%m-%d")
+    t = t[["UserName", "TotalAttempts", "SuccessfulLogins", "FailedLogins", "FirstSeen", "LastSeen",
+           "ActiveDays", "AvgAttemptsPerActiveDay", "DistinctIPs", "SharedIPsWithEmployees",
+           "Countries", "USAttempts", "EarliestTime", "LatestTime"]]
+    c = (non.groupby("Country").agg(Attempts=("LogEntry", "size"), DistinctIPs=("IPAddress", "nunique"))
+            .reset_index().sort_values(["Attempts", "Country"], ascending=[False, True]))
+    c["ShareOfAttempts"] = (100 * c["Attempts"] / c["Attempts"].sum()).map(lambda v: f"{v:.2f}%")
+    return t.sort_values("TotalAttempts", ascending=False), c
+
+
 def part3_access(log, emp, F):
     F.h("Part 3 — Failure rates and access exceptions")
 
@@ -470,22 +504,22 @@ def part3_access(log, emp, F):
 
     # Non-employee logins
     F.h("Non-employee logins (username not in employee_data.csv)", 3)
-    non = merged[merged["_merge"] == "left_only"]
-    F.kv("Attempts by usernames not on file", fmt(len(non)))
-    F.kv("...of which successful", fmt(int(non["Success"].sum())))
-    F.kv("Distinct non-employee usernames", fmt(non["UserName"].nunique()))
-    if len(non):
-        s = (non.groupby("UserName")
-                .agg(Attempts=("LogEntry", "size"), Successes=("Success", "sum"),
-                     FirstSeen=("Date", "min"), LastSeen=("Date", "max"),
-                     Countries=("Country", lambda x: ", ".join(sorted(x.unique()))))
-                .reset_index().sort_values("Attempts", ascending=False))
-        s["Successes"] = s["Successes"].astype(int)
-        s["FirstSeen"] = s["FirstSeen"].dt.strftime("%Y-%m-%d")
-        s["LastSeen"] = s["LastSeen"].dt.strftime("%Y-%m-%d")
-        s.to_csv(OUT / "non_employee_logins.csv", index=False)
-        F.table(s.head(TOP_N))
-        F.p("Full list: `output/non_employee_logins.csv`")
+    F.p("A non-employee login is any attempt whose UserName has no match in employee_data.csv "
+        "(the left join leaves its employee fields NULL). Matching is exact, as stored.")
+    ne, ne_country = non_employee_logins(log, emp)
+    ne.to_csv(OUT / "non_employee_logins.csv", index=False)
+    ne_country.to_csv(OUT / "non_employee_logins_by_country.csv", index=False)
+    F.kv("Distinct non-employee usernames", fmt(len(ne)))
+    F.kv("Attempts by non-employee usernames", fmt(int(ne["TotalAttempts"].sum()) if len(ne) else 0))
+    F.kv("...successful", fmt(int(ne["SuccessfulLogins"].sum()) if len(ne) else 0))
+    if len(ne):
+        F.table(ne)
+        F.p("Columns: *ActiveDays* = distinct dates with an attempt; *SharedIPsWithEmployees* = "
+            "IP addresses this username used that any employee also used; *USAttempts* = attempts "
+            "geolocated to the United States.")
+        F.h("Non-employee attempts by country", 4)
+        F.table(ne_country)
+    F.p("Saved as `output/non_employee_logins.csv` and `output/non_employee_logins_by_country.csv`.")
 
     # Logins before hire date
     pre = merged[merged["StartDate"].notna() & (merged["Date"] < merged["StartDate"])]

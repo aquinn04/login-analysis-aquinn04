@@ -1,2 +1,2 @@
-UserName,Attempts,Successes,FirstSeen,LastSeen,Countries
-Admin,1277,0,2022-05-01,2022-11-30,"Australia, Austria, Bahamas, Belgium, Brazil, Canada, Chile, China, Colombia, Costa Rica, Czechia, Denmark, Finland, France, Germany, Greece, Guatemala, Hong Kong S.A.R., India, Ireland, Israel, Italy, Japan, Kenya, Malaysia, Mexico, Netherlands, New Zealand, Norway, Philippines, Russia, South Korea, Spain, Sweden, Switzerland, Taiwan, Thailand, Trinidad and Tobago, Turkey, United Kingdom, Uruguay, Vietnam"
+UserName,TotalAttempts,SuccessfulLogins,FailedLogins,FirstSeen,LastSeen,ActiveDays,AvgAttemptsPerActiveDay,DistinctIPs,SharedIPsWithEmployees,Countries,USAttempts,EarliestTime,LatestTime
+Admin,1277,0,1277,2022-05-01,2022-11-30,191,6.69,330,0,42,0,05:51:07,23:39:57

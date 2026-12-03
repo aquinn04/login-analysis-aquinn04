@@ -190,15 +190,66 @@ Columns: *DaysSinceLastSuccess* = as-of date − LastSuccessfulLogin; *AttemptsS
 
 ### Non-employee logins (username not in employee_data.csv)
 
-- **Attempts by usernames not on file:** 1,277
-- **...of which successful:** 0
+A non-employee login is any attempt whose UserName has no match in employee_data.csv (the left join leaves its employee fields NULL). Matching is exact, as stored.
 - **Distinct non-employee usernames:** 1
+- **Attempts by non-employee usernames:** 1,277
+- **...successful:** 0
 
-| UserName   |   Attempts |   Successes | FirstSeen   | LastSeen   | Countries                                                                                                                                                                                                                                                                                                                                                                                                                 |
-|:-----------|-----------:|------------:|:------------|:-----------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Admin      |       1277 |           0 | 2022-05-01  | 2022-11-30 | Australia, Austria, Bahamas, Belgium, Brazil, Canada, Chile, China, Colombia, Costa Rica, Czechia, Denmark, Finland, France, Germany, Greece, Guatemala, Hong Kong S.A.R., India, Ireland, Israel, Italy, Japan, Kenya, Malaysia, Mexico, Netherlands, New Zealand, Norway, Philippines, Russia, South Korea, Spain, Sweden, Switzerland, Taiwan, Thailand, Trinidad and Tobago, Turkey, United Kingdom, Uruguay, Vietnam |
+| UserName   |   TotalAttempts |   SuccessfulLogins |   FailedLogins | FirstSeen   | LastSeen   |   ActiveDays |   AvgAttemptsPerActiveDay |   DistinctIPs |   SharedIPsWithEmployees |   Countries |   USAttempts | EarliestTime   | LatestTime   |
+|:-----------|----------------:|-------------------:|---------------:|:------------|:-----------|-------------:|--------------------------:|--------------:|-------------------------:|------------:|-------------:|:---------------|:-------------|
+| Admin      |            1277 |                  0 |           1277 | 2022-05-01  | 2022-11-30 |          191 |                      6.69 |           330 |                        0 |          42 |            0 | 05:51:07       | 23:39:57     |
 
-Full list: `output/non_employee_logins.csv`
+Columns: *ActiveDays* = distinct dates with an attempt; *SharedIPsWithEmployees* = IP addresses this username used that any employee also used; *USAttempts* = attempts geolocated to the United States.
+
+#### Non-employee attempts by country
+
+
+| Country             |   Attempts |   DistinctIPs | ShareOfAttempts   |
+|:--------------------|-----------:|--------------:|:------------------|
+| China               |        220 |            59 | 17.23%            |
+| Canada              |        168 |            43 | 13.16%            |
+| Germany             |        159 |            39 | 12.45%            |
+| United Kingdom      |         96 |            23 | 7.52%             |
+| Taiwan              |         63 |            17 | 4.93%             |
+| Australia           |         56 |            14 | 4.39%             |
+| Hong Kong S.A.R.    |         55 |            13 | 4.31%             |
+| South Korea         |         51 |            12 | 3.99%             |
+| Netherlands         |         42 |            11 | 3.29%             |
+| Italy               |         40 |            11 | 3.13%             |
+| India               |         39 |            11 | 3.05%             |
+| Japan               |         32 |             8 | 2.51%             |
+| Belgium             |         31 |             7 | 2.43%             |
+| Colombia            |         21 |             5 | 1.64%             |
+| Switzerland         |         20 |             6 | 1.57%             |
+| Israel              |         18 |             4 | 1.41%             |
+| Mexico              |         17 |             4 | 1.33%             |
+| Spain               |         16 |             6 | 1.25%             |
+| Thailand            |         13 |             4 | 1.02%             |
+| Turkey              |         13 |             3 | 1.02%             |
+| Sweden              |         10 |             4 | 0.78%             |
+| France              |          9 |             2 | 0.70%             |
+| New Zealand         |          9 |             3 | 0.70%             |
+| Austria             |          8 |             1 | 0.63%             |
+| Finland             |          6 |             1 | 0.47%             |
+| Russia              |          6 |             2 | 0.47%             |
+| Brazil              |          5 |             1 | 0.39%             |
+| Greece              |          5 |             1 | 0.39%             |
+| Kenya               |          5 |             1 | 0.39%             |
+| Malaysia            |          5 |             1 | 0.39%             |
+| Norway              |          5 |             2 | 0.39%             |
+| Trinidad and Tobago |          5 |             1 | 0.39%             |
+| Bahamas             |          4 |             1 | 0.31%             |
+| Costa Rica          |          4 |             1 | 0.31%             |
+| Czechia             |          4 |             1 | 0.31%             |
+| Guatemala           |          4 |             1 | 0.31%             |
+| Ireland             |          4 |             1 | 0.31%             |
+| Uruguay             |          4 |             1 | 0.31%             |
+| Chile               |          2 |             1 | 0.16%             |
+| Denmark             |          1 |             1 | 0.08%             |
+| Philippines         |          1 |             1 | 0.08%             |
+| Vietnam             |          1 |             1 | 0.08%             |
+
+Saved as `output/non_employee_logins.csv` and `output/non_employee_logins_by_country.csv`.
 
 ### Logins before hire date
 
