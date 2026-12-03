@@ -11,10 +11,11 @@ This file is entirely yours — `bot.py` never reads or writes it. `FACTS.md`, t
 ## Part 3 — The failure-rate list
 
 [What did you notice at the very top of the username failure-rate ranking, and why is it suspicious?]
+What is suspicious is that Adimin has a 100% failure rate when loging in and EJeanneau51 has a 82% more then a third higher then the rest. 
 
-**Post-termination logins:** [A sentence or two describing what you found.]
+**Post-termination logins:** 5 employees continued to log in after there termination date and were sucessful in doing so. one of the emplyees was able to acess it 3,364 after there termination even though they were only employed 1 day 
 
-**Inactive accounts (30+ days, not terminated):** [A sentence or two describing what you found.]
+**Inactive accounts (30+ days, not terminated):** One thing that stands out is the 82% on the unable to log in chart shows back up as an inactive acount and has not logged in for 44 days. However he hasnt logged in since 20 days prior to him even being hired at the company. 
 
 **Non-employee logins:** [A sentence or two describing what you found.]
 
