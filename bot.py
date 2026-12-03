@@ -215,8 +215,43 @@ def part2_day_of_week(log, F):
 # --------------------------------------------------------------------------
 # Part 3 — Failure rates and access-control exceptions
 # --------------------------------------------------------------------------
+def employee_logins(log, emp):
+    """Every employee with total successful and failed logins.
+
+    Joins employee_data.csv to the log with the employee list on the left, so every
+    employee appears exactly once. An employee with no attempts of a given kind made
+    zero such attempts — that is a real count of 0, not a missing value.
+    """
+    counts = (log.groupby("UserName")["LoginSuccess"].value_counts()
+                 .unstack(fill_value=0)
+                 .reindex(columns=["Success", "Failure"], fill_value=0)
+                 .rename(columns={"Success": "SuccessfulLogins", "Failure": "FailedLogins"}))
+    out = emp[["UserName", "FirstName", "LastName"]].merge(
+        counts, left_on="UserName", right_index=True, how="left")
+    out[["SuccessfulLogins", "FailedLogins"]] = (
+        out[["SuccessfulLogins", "FailedLogins"]].fillna(0).astype(int))
+    out["EmployeeName"] = out["FirstName"] + " " + out["LastName"]
+    out = out[["UserName", "EmployeeName", "SuccessfulLogins", "FailedLogins"]]
+    return out.sort_values(["SuccessfulLogins", "UserName"],
+                           ascending=[False, True]).reset_index(drop=True)
+
+
 def part3_access(log, emp, F):
     F.h("Part 3 — Failure rates and access exceptions")
+
+    el = employee_logins(log, emp)
+    el.to_csv(ROOT / "employee_logins.csv", index=False)
+    F.h("Employee logins (employee_data.csv joined to login_log)", 3)
+    F.kv("employee_logins.csv row count", fmt(len(el)))
+    F.kv("Employees with at least one login attempt",
+         fmt(int(((el["SuccessfulLogins"] + el["FailedLogins"]) > 0).sum())))
+    F.kv("Employees with no login attempts in the log (0 successful, 0 failed)",
+         fmt(int(((el["SuccessfulLogins"] + el["FailedLogins"]) == 0).sum())))
+    F.kv("Check: total attempts in file vs. employee attempts in log",
+         f"{fmt(int(el['SuccessfulLogins'].sum() + el['FailedLogins'].sum()))} vs. "
+         f"{fmt(int(log['UserName'].isin(emp['UserName']).sum()))}")
+    F.table(el.head(TOP_N))
+    F.p("Full list: `employee_logins.csv`")
 
     # Failure rate by username
     u = log.groupby("UserName").agg(Attempts=("LogEntry", "size"), Successes=("Success", "sum"))

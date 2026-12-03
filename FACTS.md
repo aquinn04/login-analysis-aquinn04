@@ -93,6 +93,33 @@ Rule: NULL is not zero. Where a join or lookup leaves a field with no value, it 
 ## Part 3 — Failure rates and access exceptions
 
 
+### Employee logins (employee_data.csv joined to login_log)
+
+- **employee_logins.csv row count:** 1,474
+- **Employees with at least one login attempt:** 471
+- **Employees with no login attempts in the log (0 successful, 0 failed):** 1,003
+- **Check: total attempts in file vs. employee attempts in log:** 1,290,903 vs. 1,290,903
+
+| UserName       | EmployeeName       |   SuccessfulLogins |   FailedLogins |
+|:---------------|:-------------------|-------------------:|---------------:|
+| CGonnin6       | Cullie Gonnin      |              10491 |           1074 |
+| NLax62         | Nadeen Lax         |               9301 |            985 |
+| GWhitelock12   | Gil Whitelock      |               8996 |           2402 |
+| SBenito53      | Son Benito         |               8481 |           2235 |
+| GEmons23       | Garrek Emons       |               8469 |           3173 |
+| BFateley41     | Baxie Fateley      |               8291 |            529 |
+| BMacLleese55   | Babbette MacLleese |               8159 |           2716 |
+| GWenban49      | Georgetta Wenban   |               7829 |           1351 |
+| IAbberley18    | Ilyssa Abberley    |               7796 |           1163 |
+| MPhillpot35    | Meagan Phillpot    |               7528 |            781 |
+| CGeri66        | Charmian Geri      |               7420 |           1568 |
+| SCraigmyle23   | Shelley Craigmyle  |               6853 |           1972 |
+| JBachman67     | Jaymee Bachman     |               6745 |            495 |
+| AWaszkiewicz14 | Amata Waszkiewicz  |               6412 |           1292 |
+| AFysh87        | Anneliese Fysh     |               6165 |            559 |
+
+Full list: `employee_logins.csv`
+
 ### Username failure-rate ranking (top)
 
 - **Overall failure rate:** 19.85%
