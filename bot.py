@@ -106,6 +106,11 @@ def load():
     emp = pd.read_csv(DATA / "employee_data.csv")
     emp["StartDate"] = pd.to_datetime(emp["StartDate"], format="%m/%d/%Y")
     emp["EndDate"] = pd.to_datetime(emp["EndDate"], format="%m/%d/%Y")
+    # NULL is not a value: a blank EndDate means "still employed" only when the
+    # record has a StartDate. A record with neither date has unknown status.
+    emp["Status"] = np.select(
+        [emp["EndDate"].notna(), emp["StartDate"].notna()],
+        ["Terminated", "Active"], default="Unknown")
     return log, emp
 
 
@@ -160,10 +165,12 @@ def part1_overview(log, emp, F):
 
     F.p()
     F.kv("Employees on file", fmt(len(emp)))
-    F.kv("Currently employed (blank EndDate)", fmt(int(emp["EndDate"].isna().sum())))
-    F.kv("Terminated", fmt(int(emp["EndDate"].notna().sum())))
-    no_start = emp[emp["StartDate"].isna()]
-    F.kv("Employees with no StartDate", f"{len(no_start)} ({', '.join(no_start['UserName'])})")
+    F.kv("Currently employed (StartDate present, EndDate blank)",
+         fmt(int((emp["Status"] == "Active").sum())))
+    F.kv("Terminated (EndDate present)", fmt(int((emp["Status"] == "Terminated").sum())))
+    unk = emp[emp["Status"] == "Unknown"]
+    F.kv("Unknown status (no StartDate and no EndDate — not counted as employed)",
+         f"{len(unk)} ({', '.join(unk['UserName'])})")
     bad = emp[emp["EndDate"] < emp["StartDate"]]
     F.kv("Employees with EndDate before StartDate", f"{len(bad)} ({', '.join(bad['UserName'])})")
 
@@ -225,6 +232,9 @@ def part3_access(log, emp, F):
     F.table(u.head(TOP_N), index=True)
     F.p("Full list: `output/failure_rate_by_user.csv`")
 
+    # Left join: usernames with no employee record keep NULL StartDate/EndDate/Status.
+    # NULL is not zero — those rows are never filled in, and every date test below
+    # requires the date to be present (.notna()) rather than defaulting it.
     merged = log.merge(emp, on="UserName", how="left", indicator=True)
 
     # Post-termination logins
@@ -252,7 +262,7 @@ def part3_access(log, emp, F):
     F.h(f"Inactive accounts ({INACTIVE_DAYS}+ days without a successful login, not terminated)", 3)
     log_end = log["Date"].max()
     last_ok = log[log["Success"]].groupby("UserName")["Date"].max()
-    active = emp[emp["EndDate"].isna()].copy()
+    active = emp[emp["Status"] == "Active"].copy()
     active["LastSuccessfulLogin"] = active["UserName"].map(last_ok)
     active["DaysSinceLastSuccess"] = (log_end - active["LastSuccessfulLogin"]).dt.days
     never = active[active["LastSuccessfulLogin"].isna()]
@@ -348,7 +358,10 @@ def part4_deleted(log, F):
     w = log[log["Date"].isin(gap_days)]
     # Typical weekday activity for each user on the gap days' weekdays (presence rate)
     total_days = log.groupby("UserName")["Date"].nunique().rename("ActiveDaysTotal")
-    who = pd.concat([total_days, norm, on_gap], axis=1).fillna(0)
+    who = pd.concat([total_days, norm, on_gap], axis=1)
+    # A user absent on every gap day made 0 gap-day attempts (a real count), but a
+    # user with no non-gap days has no "normal" average — leave that NULL, not 0.
+    who[["GapDaysPresent", "AttemptsOnGapDays"]] = who[["GapDaysPresent", "AttemptsOnGapDays"]].fillna(0)
     who["GapDaysPresent"] = who["GapDaysPresent"].astype(int)
     who["AttemptsOnGapDays"] = who["AttemptsOnGapDays"].astype(int)
     who["AvgAttemptsPerGapDayPresent"] = (
@@ -386,6 +399,9 @@ def part5_holidays(log, F):
     rows = []
     for d, name in HOLIDAYS.items():
         d = pd.Timestamp(d)
+        in_range = log["Date"].min() <= d <= log["Date"].max()
+        if not in_range:   # outside the log: no data, not "zero logins"
+            continue
         att = int(daily["Attempts"].get(d, 0))
         ok = int(daily["Successes"].get(d, 0))
         b = base[d.day_name()]
@@ -497,6 +513,9 @@ def main():
     F.p()
     F.p(f"Config: INACTIVE_DAYS={INACTIVE_DAYS}, TRAVEL_MAX_MPH={TRAVEL_MAX_MPH}, "
         f"TRAVEL_MIN_MILES={TRAVEL_MIN_MILES}, holidays={len(HOLIDAYS)}")
+    F.p()
+    F.p("Rule: NULL is not zero. Where a join or lookup leaves a field with no value, it stays "
+        "NULL and is excluded from that calculation — it is never treated as 0.")
 
     part1_overview(log, emp, F)
     part2_day_of_week(log, F)

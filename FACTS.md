@@ -4,6 +4,8 @@ _Generated 2026-12-03 by `python3 bot.py`. Do not hand-edit; re-run the bot._
 
 Config: INACTIVE_DAYS=30, TRAVEL_MAX_MPH=500, TRAVEL_MIN_MILES=100, holidays=7
 
+Rule: NULL is not zero. Where a join or lookup leaves a field with no value, it stays NULL and is excluded from that calculation — it is never treated as 0.
+
 ## Part 1 — Data overview
 
 - **Total login attempts in the data set:** 1,292,180
@@ -17,9 +19,9 @@ Config: INACTIVE_DAYS=30, TRAVEL_MAX_MPH=500, TRAVEL_MIN_MILES=100, holidays=7
 - **Countries:** 44
 
 - **Employees on file:** 1,474
-- **Currently employed (blank EndDate):** 469
-- **Terminated:** 1,005
-- **Employees with no StartDate:** 3 (NNemrow20, ALewis1, DLunt07)
+- **Currently employed (StartDate present, EndDate blank):** 466
+- **Terminated (EndDate present):** 1,005
+- **Unknown status (no StartDate and no EndDate — not counted as employed):** 3 (NNemrow20, ALewis1, DLunt07)
 - **Employees with EndDate before StartDate:** 4 (CMiquelet93, RFibbings28, BNatalie80, EGlossop59)
 
 ### Attempts by country
@@ -136,9 +138,9 @@ Full list: `output/post_termination_logins.csv`
 ### Inactive accounts (30+ days without a successful login, not terminated)
 
 - **Measured as of:** 2022-11-30 (last day of log)
-- **Active employees:** 469
+- **Active employees:** 466
 - **Active employees whose last successful login is 30+ days old:** 2
-- **Active employees with no successful login in the log period:** 3
+- **Active employees with no successful login in the log period:** 0
 
 | UserName    | FirstName   | LastName   | LastSuccessfulLogin   |   DaysSinceLastSuccess |
 |:------------|:------------|:-----------|:----------------------|-----------------------:|
