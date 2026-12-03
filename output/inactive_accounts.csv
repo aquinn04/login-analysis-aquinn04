@@ -1,3 +1,3 @@
-UserName,FirstName,LastName,LastSuccessfulLogin,DaysSinceLastSuccess
-AFilon70,Audre,Filon,2022-08-16,106
-EJeanneau51,Evyn,Jeanneau,2022-10-17,44
+UserName,EmployeeName,StartDate,LastSuccessfulLogin,DaysSinceLastSuccess,LastAttempt,AttemptsSinceLastSuccess,FailedSinceLastSuccess,TotalSuccessful,TotalFailed
+AFilon70,Audre Filon,2016-08-01,2022-08-16,106,2022-08-16,0,0,674,343
+EJeanneau51,Evyn Jeanneau,2010-11-01,2022-10-17,44,2022-10-17,0,0,1896,8630

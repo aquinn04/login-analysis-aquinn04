@@ -175,17 +175,18 @@ Columns: *DaysEmployed* = EndDate − StartDate; *DaysAccessContinued* = last po
 
 ### Inactive accounts (30+ days without a successful login, not terminated)
 
+An inactive account belongs to a current employee (StartDate present, EndDate blank) whose most recent **successful** login is 30 or more days before the last day of the log. Failed attempts do not count as activity. An employee with no successful login at all has a NULL last-login date — they are listed separately, not treated as 0 days.
 - **Measured as of:** 2022-11-30 (last day of log)
-- **Active employees:** 466
-- **Active employees whose last successful login is 30+ days old:** 2
-- **Active employees with no successful login in the log period:** 0
+- **Current employees checked:** 466
+- **Inactive accounts (30+ days):** 2
+- **Current employees with no successful login in the log period:** 0
 
-| UserName    | FirstName   | LastName   | LastSuccessfulLogin   |   DaysSinceLastSuccess |
-|:------------|:------------|:-----------|:----------------------|-----------------------:|
-| AFilon70    | Audre       | Filon      | 2022-08-16            |                    106 |
-| EJeanneau51 | Evyn        | Jeanneau   | 2022-10-17            |                     44 |
+| UserName    | EmployeeName   | StartDate   | LastSuccessfulLogin   |   DaysSinceLastSuccess | LastAttempt   |   AttemptsSinceLastSuccess |   FailedSinceLastSuccess |   TotalSuccessful |   TotalFailed |
+|:------------|:---------------|:------------|:----------------------|-----------------------:|:--------------|---------------------------:|-------------------------:|------------------:|--------------:|
+| AFilon70    | Audre Filon    | 2016-08-01  | 2022-08-16            |                    106 | 2022-08-16    |                          0 |                        0 |               674 |           343 |
+| EJeanneau51 | Evyn Jeanneau  | 2010-11-01  | 2022-10-17            |                     44 | 2022-10-17    |                          0 |                        0 |              1896 |          8630 |
 
-Full lists: `output/inactive_accounts.csv`, `output/active_never_logged_in.csv`
+Columns: *DaysSinceLastSuccess* = as-of date − LastSuccessfulLogin; *AttemptsSinceLastSuccess* / *FailedSinceLastSuccess* = attempts dated after the last success. Saved as `output/inactive_accounts.csv` (never-logged-in list: `output/active_never_logged_in.csv`).
 
 ### Non-employee logins (username not in employee_data.csv)
 

@@ -337,6 +337,48 @@ def post_termination_logins(merged):
     return t.sort_values(["SuccessfulLogins", "UserName"], ascending=[False, True]), same_day
 
 
+def inactive_accounts(log, emp, days=INACTIVE_DAYS):
+    """Current employees whose last successful login is `days`+ days before the log end.
+
+    Current employee = Status "Active" (StartDate present, EndDate blank). An employee
+    with no successful login has a NULL LastSuccessfulLogin; they are returned in a
+    separate list rather than given a made-up day count.
+    Returns (inactive_table, never_logged_in_table, as_of_date, n_current_employees).
+    """
+    as_of = log["Date"].max()
+    active = emp[emp["Status"] == "Active"].copy()
+    a = log[log["UserName"].isin(active["UserName"])]
+    last_ok = a[a["Success"]].groupby("UserName")["Date"].max().rename("LastSuccessfulLogin")
+    t = active.merge(last_ok, left_on="UserName", right_index=True, how="left")
+    never = t[t["LastSuccessfulLogin"].isna()]
+    t = t[t["LastSuccessfulLogin"].notna()].copy()
+    t["DaysSinceLastSuccess"] = (as_of - t["LastSuccessfulLogin"]).dt.days
+    t = t[t["DaysSinceLastSuccess"] >= days].copy()
+
+    stats = a.groupby("UserName").agg(LastAttempt=("Date", "max"),
+                                      TotalSuccessful=("Success", "sum"),
+                                      TotalAttempts=("LogEntry", "size"))
+    t = t.merge(stats, left_on="UserName", right_index=True, how="left")
+    after = a.merge(t[["UserName", "LastSuccessfulLogin"]], on="UserName")
+    after = after[after["Date"] > after["LastSuccessfulLogin"]]
+    t["AttemptsSinceLastSuccess"] = t["UserName"].map(after.groupby("UserName").size()).fillna(0).astype(int)
+    t["FailedSinceLastSuccess"] = t["UserName"].map(
+        after[~after["Success"]].groupby("UserName").size()).fillna(0).astype(int)
+    t["TotalSuccessful"] = t["TotalSuccessful"].astype(int)
+    t["TotalFailed"] = t["TotalAttempts"] - t["TotalSuccessful"]
+    t["EmployeeName"] = t["FirstName"] + " " + t["LastName"]
+    for c in ("StartDate", "LastSuccessfulLogin", "LastAttempt"):
+        t[c] = t[c].dt.strftime("%Y-%m-%d")
+    t = t[["UserName", "EmployeeName", "StartDate", "LastSuccessfulLogin", "DaysSinceLastSuccess",
+           "LastAttempt", "AttemptsSinceLastSuccess", "FailedSinceLastSuccess",
+           "TotalSuccessful", "TotalFailed"]]
+    never = never.assign(EmployeeName=never["FirstName"] + " " + never["LastName"],
+                         StartDate=never["StartDate"].dt.strftime("%Y-%m-%d"))[
+        ["UserName", "EmployeeName", "StartDate"]]
+    return (t.sort_values(["DaysSinceLastSuccess", "UserName"], ascending=[False, True]),
+            never, as_of, len(active))
+
+
 def part3_access(log, emp, F):
     F.h("Part 3 — Failure rates and access exceptions")
 
@@ -407,27 +449,24 @@ def part3_access(log, emp, F):
 
     # Inactive active-employee accounts
     F.h(f"Inactive accounts ({INACTIVE_DAYS}+ days without a successful login, not terminated)", 3)
-    log_end = log["Date"].max()
-    last_ok = log[log["Success"]].groupby("UserName")["Date"].max()
-    active = emp[emp["Status"] == "Active"].copy()
-    active["LastSuccessfulLogin"] = active["UserName"].map(last_ok)
-    active["DaysSinceLastSuccess"] = (log_end - active["LastSuccessfulLogin"]).dt.days
-    never = active[active["LastSuccessfulLogin"].isna()]
-    stale = active[active["DaysSinceLastSuccess"] >= INACTIVE_DAYS].sort_values(
-        "DaysSinceLastSuccess", ascending=False)
-    F.kv("Measured as of", f"{log_end:%Y-%m-%d} (last day of log)")
-    F.kv("Active employees", fmt(len(active)))
-    F.kv(f"Active employees whose last successful login is {INACTIVE_DAYS}+ days old", fmt(len(stale)))
-    F.kv("Active employees with no successful login in the log period", fmt(len(never)))
-    out = stale.copy()
-    out["LastSuccessfulLogin"] = out["LastSuccessfulLogin"].dt.strftime("%Y-%m-%d")
-    out = out[["UserName", "FirstName", "LastName", "LastSuccessfulLogin", "DaysSinceLastSuccess"]]
-    out.to_csv(OUT / "inactive_accounts.csv", index=False)
-    never[["UserName", "FirstName", "LastName", "StartDate"]].to_csv(
-        OUT / "active_never_logged_in.csv", index=False)
-    if len(out):
-        F.table(out.head(TOP_N))
-    F.p("Full lists: `output/inactive_accounts.csv`, `output/active_never_logged_in.csv`")
+    ia, never, as_of, n_active = inactive_accounts(log, emp)
+    F.p(f"An inactive account belongs to a current employee (StartDate present, EndDate blank) "
+        f"whose most recent **successful** login is {INACTIVE_DAYS} or more days before the last "
+        f"day of the log. Failed attempts do not count as activity. An employee with no "
+        f"successful login at all has a NULL last-login date — they are listed separately, "
+        f"not treated as 0 days.")
+    F.kv("Measured as of", f"{as_of:%Y-%m-%d} (last day of log)")
+    F.kv("Current employees checked", fmt(n_active))
+    F.kv(f"Inactive accounts ({INACTIVE_DAYS}+ days)", fmt(len(ia)))
+    F.kv("Current employees with no successful login in the log period", fmt(len(never)))
+    ia.to_csv(OUT / "inactive_accounts.csv", index=False)
+    never.to_csv(OUT / "active_never_logged_in.csv", index=False)
+    if len(ia):
+        F.table(ia)
+    F.p("Columns: *DaysSinceLastSuccess* = as-of date − LastSuccessfulLogin; "
+        "*AttemptsSinceLastSuccess* / *FailedSinceLastSuccess* = attempts dated after the last "
+        "success. Saved as `output/inactive_accounts.csv` "
+        "(never-logged-in list: `output/active_never_logged_in.csv`).")
 
     # Non-employee logins
     F.h("Non-employee logins (username not in employee_data.csv)", 3)
