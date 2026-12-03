@@ -1,0 +1,482 @@
+"""
+bot.py — automated login-control audit bot.
+
+Reads data/login_log.csv.gz and data/employee_data.csv, runs rule-based tests,
+and writes:
+  FACTS.md     every computed fact (regenerated on every run; never hand-edit)
+  output/*.csv supporting detail tables
+  output/*.png charts
+
+Thresholds for the judgment questions are set in the CONFIG block below so they
+can be changed and defended without touching the test logic.
+
+Run:  python3 bot.py
+"""
+
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+# --------------------------------------------------------------------------
+# CONFIG — judgment thresholds (change these, then re-run)
+# --------------------------------------------------------------------------
+INACTIVE_DAYS = 30            # Part 3: no successful login for this many days
+TOP_N = 15                    # rows shown in FACTS.md ranking tables
+
+# Part 5: US federal holidays falling inside the log period (May–Nov 2022).
+HOLIDAYS = {
+    "2022-05-30": "Memorial Day",
+    "2022-06-20": "Juneteenth (observed)",
+    "2022-07-04": "Independence Day",
+    "2022-09-05": "Labor Day",
+    "2022-10-10": "Columbus Day",
+    "2022-11-11": "Veterans Day",
+    "2022-11-24": "Thanksgiving",
+}
+
+# Part 6: "impossible travel" between consecutive successful logins by a user.
+TRAVEL_MAX_MPH = 500          # faster than a commercial flight => flag
+TRAVEL_MIN_MILES = 100        # ignore smaller jumps (IP geolocation noise)
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data"
+OUT = ROOT / "output"
+FACTS = ROOT / "FACTS.md"
+
+DAY_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+
+# --------------------------------------------------------------------------
+# Helpers
+# --------------------------------------------------------------------------
+class Facts:
+    """Accumulates markdown for FACTS.md."""
+
+    def __init__(self):
+        self.lines = []
+
+    def h(self, text, level=2):
+        self.lines += ["", "#" * level + " " + text, ""]
+
+    def p(self, text=""):
+        self.lines.append(text)
+
+    def kv(self, key, value):
+        self.lines.append(f"- **{key}:** {value}")
+
+    def table(self, df, index=False):
+        self.lines += ["", df.to_markdown(index=index), ""]
+
+    def write(self, path):
+        path.write_text("\n".join(self.lines).lstrip() + "\n")
+
+
+def fmt(n):
+    return f"{n:,}" if isinstance(n, (int, np.integer)) else f"{n:,.2f}"
+
+
+def pct(a, b):
+    return f"{100 * a / b:.2f}%" if b else "n/a"
+
+
+def haversine_miles(lat1, lon1, lat2, lon2):
+    lat1, lon1, lat2, lon2 = map(np.radians, (lat1, lon1, lat2, lon2))
+    a = (np.sin((lat2 - lat1) / 2) ** 2
+         + np.cos(lat1) * np.cos(lat2) * np.sin((lon2 - lon1) / 2) ** 2)
+    return 3958.8 * 2 * np.arcsin(np.sqrt(a))
+
+
+# --------------------------------------------------------------------------
+# Load
+# --------------------------------------------------------------------------
+def load():
+    log = pd.read_csv(DATA / "login_log.csv.gz")
+    log["Date"] = pd.to_datetime(log["Date"], format="%Y-%m-%d")
+    log["Timestamp"] = pd.to_datetime(
+        log["Date"].dt.strftime("%Y-%m-%d") + " " + log["LoginTime"], format="%Y-%m-%d %H:%M:%S")
+    log["Success"] = log["LoginSuccess"].eq("Success")
+    log["DayOfWeek"] = log["Date"].dt.day_name()
+
+    emp = pd.read_csv(DATA / "employee_data.csv")
+    emp["StartDate"] = pd.to_datetime(emp["StartDate"], format="%m/%d/%Y")
+    emp["EndDate"] = pd.to_datetime(emp["EndDate"], format="%m/%d/%Y")
+    return log, emp
+
+
+# --------------------------------------------------------------------------
+# Part 1 — Data overview & integrity
+# --------------------------------------------------------------------------
+def part1_overview(log, emp, F):
+    F.h("Part 1 — Data overview")
+    n = len(log)
+    succ = int(log["Success"].sum())
+    F.kv("Login attempts", fmt(n))
+    F.kv("Successful", f"{fmt(succ)} ({pct(succ, n)})")
+    F.kv("Failed", f"{fmt(n - succ)} ({pct(n - succ, n)})")
+    F.kv("Date range", f"{log['Date'].min():%Y-%m-%d} to {log['Date'].max():%Y-%m-%d} "
+                       f"({log['Date'].nunique()} distinct days)")
+    F.kv("Distinct usernames in log", fmt(log["UserName"].nunique()))
+    F.kv("Distinct IP addresses", fmt(log["IPAddress"].nunique()))
+    F.kv("Countries", fmt(log["Country"].nunique()))
+
+    F.p()
+    F.kv("Employees on file", fmt(len(emp)))
+    F.kv("Currently employed (blank EndDate)", fmt(int(emp["EndDate"].isna().sum())))
+    F.kv("Terminated", fmt(int(emp["EndDate"].notna().sum())))
+    no_start = emp[emp["StartDate"].isna()]
+    F.kv("Employees with no StartDate", f"{len(no_start)} ({', '.join(no_start['UserName'])})")
+    bad = emp[emp["EndDate"] < emp["StartDate"]]
+    F.kv("Employees with EndDate before StartDate", f"{len(bad)} ({', '.join(bad['UserName'])})")
+
+    F.h("Attempts by country", 3)
+    c = log.groupby("Country").agg(Attempts=("LogEntry", "size"),
+                                   Successes=("Success", "sum")).sort_values("Attempts", ascending=False)
+    c["Successes"] = c["Successes"].astype(int)
+    c.to_csv(OUT / "country_counts.csv")
+    F.table(c, index=True)
+
+
+# --------------------------------------------------------------------------
+# Part 2 — Logins by day of week
+# --------------------------------------------------------------------------
+def part2_day_of_week(log, F):
+    F.h("Part 2 — Logins by day of week")
+    dow = (log.groupby("DayOfWeek")
+              .agg(Attempts=("LogEntry", "size"), Successes=("Success", "sum"))
+              .reindex(DAY_ORDER))
+    dow["Successes"] = dow["Successes"].astype(int)
+    dow["Failures"] = dow["Attempts"] - dow["Successes"]
+    dow["FailureRate"] = (dow["Failures"] / dow["Attempts"]).round(4)
+    days_per = log.drop_duplicates("Date").groupby("DayOfWeek").size().reindex(DAY_ORDER)
+    dow["DaysInPeriod"] = days_per
+    dow["AvgAttemptsPerDay"] = (dow["Attempts"] / dow["DaysInPeriod"]).round(1)
+    dow.to_csv(OUT / "logins_by_day_of_week.csv")
+    F.table(dow, index=True)
+
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    ax.bar(dow.index, dow["Successes"], label="Success", color="#4C78A8")
+    ax.bar(dow.index, dow["Failures"], bottom=dow["Successes"], label="Failure", color="#E45756")
+    ax.set_title("Login attempts by day of week (May–Nov 2022)")
+    ax.set_ylabel("Attempts")
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
+    ax.legend(frameon=False)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(OUT / "logins_by_day_of_week.png", dpi=150)
+    plt.close(fig)
+    F.p("Chart: `output/logins_by_day_of_week.png`")
+
+
+# --------------------------------------------------------------------------
+# Part 3 — Failure rates and access-control exceptions
+# --------------------------------------------------------------------------
+def part3_access(log, emp, F):
+    F.h("Part 3 — Failure rates and access exceptions")
+
+    # Failure rate by username
+    u = log.groupby("UserName").agg(Attempts=("LogEntry", "size"), Successes=("Success", "sum"))
+    u["Successes"] = u["Successes"].astype(int)
+    u["Failures"] = u["Attempts"] - u["Successes"]
+    u["FailureRate"] = (u["Failures"] / u["Attempts"]).round(4)
+    u["IsEmployee"] = u.index.isin(emp["UserName"])
+    u = u.sort_values(["FailureRate", "Attempts"], ascending=[False, False])
+    u.to_csv(OUT / "failure_rate_by_user.csv")
+    F.h("Username failure-rate ranking (top)", 3)
+    F.kv("Overall failure rate", pct(int(u["Failures"].sum()), int(u["Attempts"].sum())))
+    F.kv("Median user failure rate", f"{100 * u['FailureRate'].median():.2f}%")
+    F.table(u.head(TOP_N), index=True)
+    F.p("Full list: `output/failure_rate_by_user.csv`")
+
+    merged = log.merge(emp, on="UserName", how="left", indicator=True)
+
+    # Post-termination logins
+    F.h("Post-termination logins", 3)
+    post = merged[merged["EndDate"].notna() & (merged["Date"] > merged["EndDate"])]
+    post_s = post[post["Success"]]
+    F.kv("Attempts dated after the user's EndDate", fmt(len(post)))
+    F.kv("...of which successful", fmt(len(post_s)))
+    F.kv("Distinct terminated users with any post-termination attempt", fmt(post["UserName"].nunique()))
+    F.kv("Distinct terminated users with a successful post-termination login",
+         fmt(post_s["UserName"].nunique()))
+    if len(post):
+        s = (post.groupby(["UserName", "FirstName", "LastName", "EndDate"])
+                 .agg(Attempts=("LogEntry", "size"), Successes=("Success", "sum"),
+                      FirstAfter=("Date", "min"), LastAfter=("Date", "max"))
+                 .reset_index().sort_values("Attempts", ascending=False))
+        s["Successes"] = s["Successes"].astype(int)
+        for col in ("EndDate", "FirstAfter", "LastAfter"):
+            s[col] = s[col].dt.strftime("%Y-%m-%d")
+        s.to_csv(OUT / "post_termination_logins.csv", index=False)
+        F.table(s.head(TOP_N))
+        F.p("Full list: `output/post_termination_logins.csv`")
+
+    # Inactive active-employee accounts
+    F.h(f"Inactive accounts ({INACTIVE_DAYS}+ days without a successful login, not terminated)", 3)
+    log_end = log["Date"].max()
+    last_ok = log[log["Success"]].groupby("UserName")["Date"].max()
+    active = emp[emp["EndDate"].isna()].copy()
+    active["LastSuccessfulLogin"] = active["UserName"].map(last_ok)
+    active["DaysSinceLastSuccess"] = (log_end - active["LastSuccessfulLogin"]).dt.days
+    never = active[active["LastSuccessfulLogin"].isna()]
+    stale = active[active["DaysSinceLastSuccess"] >= INACTIVE_DAYS].sort_values(
+        "DaysSinceLastSuccess", ascending=False)
+    F.kv("Measured as of", f"{log_end:%Y-%m-%d} (last day of log)")
+    F.kv("Active employees", fmt(len(active)))
+    F.kv(f"Active employees whose last successful login is {INACTIVE_DAYS}+ days old", fmt(len(stale)))
+    F.kv("Active employees with no successful login in the log period", fmt(len(never)))
+    out = stale.copy()
+    out["LastSuccessfulLogin"] = out["LastSuccessfulLogin"].dt.strftime("%Y-%m-%d")
+    out = out[["UserName", "FirstName", "LastName", "LastSuccessfulLogin", "DaysSinceLastSuccess"]]
+    out.to_csv(OUT / "inactive_accounts.csv", index=False)
+    never[["UserName", "FirstName", "LastName", "StartDate"]].to_csv(
+        OUT / "active_never_logged_in.csv", index=False)
+    if len(out):
+        F.table(out.head(TOP_N))
+    F.p("Full lists: `output/inactive_accounts.csv`, `output/active_never_logged_in.csv`")
+
+    # Non-employee logins
+    F.h("Non-employee logins (username not in employee_data.csv)", 3)
+    non = merged[merged["_merge"] == "left_only"]
+    F.kv("Attempts by usernames not on file", fmt(len(non)))
+    F.kv("...of which successful", fmt(int(non["Success"].sum())))
+    F.kv("Distinct non-employee usernames", fmt(non["UserName"].nunique()))
+    if len(non):
+        s = (non.groupby("UserName")
+                .agg(Attempts=("LogEntry", "size"), Successes=("Success", "sum"),
+                     FirstSeen=("Date", "min"), LastSeen=("Date", "max"),
+                     Countries=("Country", lambda x: ", ".join(sorted(x.unique()))))
+                .reset_index().sort_values("Attempts", ascending=False))
+        s["Successes"] = s["Successes"].astype(int)
+        s["FirstSeen"] = s["FirstSeen"].dt.strftime("%Y-%m-%d")
+        s["LastSeen"] = s["LastSeen"].dt.strftime("%Y-%m-%d")
+        s.to_csv(OUT / "non_employee_logins.csv", index=False)
+        F.table(s.head(TOP_N))
+        F.p("Full list: `output/non_employee_logins.csv`")
+
+    # Logins before hire date
+    pre = merged[merged["StartDate"].notna() & (merged["Date"] < merged["StartDate"])]
+    F.h("Logins before hire date", 3)
+    F.kv("Attempts dated before the user's StartDate", fmt(len(pre)))
+    F.kv("Distinct users", fmt(pre["UserName"].nunique()))
+
+
+# --------------------------------------------------------------------------
+# Part 4 — Deleted records (gaps in LogEntry)
+# --------------------------------------------------------------------------
+def part4_deleted(log, F):
+    F.h("Part 4 — Deleted records (gaps in LogEntry)")
+    ids = log["LogEntry"]
+    lo, hi = int(ids.min()), int(ids.max())
+    expected = hi - lo + 1
+    missing = expected - ids.nunique()
+    F.kv("LogEntry range", f"{fmt(lo)} to {fmt(hi)}")
+    F.kv("Rows expected if no gaps", fmt(expected))
+    F.kv("Rows present", fmt(len(log)))
+    F.kv("Duplicate LogEntry values", fmt(int(ids.duplicated().sum())))
+    F.kv("Out-of-order LogEntry values", fmt(int((ids.diff() < 0).sum())))
+    F.kv("Missing LogEntry IDs (deleted records)", fmt(missing))
+
+    s = log.sort_values("LogEntry").reset_index(drop=True)
+    step = s["LogEntry"].diff()
+    after_idx = s.index[step > 1]
+    gaps = pd.DataFrame({
+        "FirstMissingID": (s.loc[after_idx - 1, "LogEntry"].values + 1),
+        "LastMissingID": (s.loc[after_idx, "LogEntry"].values - 1),
+        "Date": s.loc[after_idx, "Date"].dt.strftime("%Y-%m-%d").values,
+        "TimeBefore": s.loc[after_idx - 1, "LoginTime"].values,
+        "TimeAfter": s.loc[after_idx, "LoginTime"].values,
+        "UserBefore": s.loc[after_idx - 1, "UserName"].values,
+        "UserAfter": s.loc[after_idx, "UserName"].values,
+    })
+    gaps["IDsMissing"] = gaps["LastMissingID"] - gaps["FirstMissingID"] + 1
+    gaps.to_csv(OUT / "logentry_gaps.csv", index=False)
+    F.kv("Number of separate gaps", fmt(len(gaps)))
+    F.kv("Gap sizes (IDs missing : count of gaps)",
+         ", ".join(f"{k}: {v}" for k, v in gaps["IDsMissing"].value_counts().sort_index().items()))
+
+    F.h("Gaps by date", 3)
+    by_day = gaps.groupby("Date").agg(Gaps=("IDsMissing", "size"), IDsMissing=("IDsMissing", "sum"))
+    by_day["DayOfWeek"] = pd.to_datetime(by_day.index).day_name()
+    F.table(by_day, index=True)
+    F.p("Every gap with surrounding rows: `output/logentry_gaps.csv`")
+
+    # Raw material for "who": on each gap day, how do users' visible logins compare to their norm?
+    gap_days = pd.to_datetime(by_day.index)
+    daily = log.groupby(["UserName", "Date"]).size().rename("n").reset_index()
+    daily["GapDay"] = daily["Date"].isin(gap_days)
+    norm = daily[~daily["GapDay"]].groupby("UserName")["n"].mean().rename("AvgAttemptsOtherActiveDays")
+    on_gap = daily[daily["GapDay"]].groupby("UserName").agg(
+        GapDaysPresent=("Date", "nunique"), AttemptsOnGapDays=("n", "sum"))
+    w = log[log["Date"].isin(gap_days)]
+    # Typical weekday activity for each user on the gap days' weekdays (presence rate)
+    total_days = log.groupby("UserName")["Date"].nunique().rename("ActiveDaysTotal")
+    who = pd.concat([total_days, norm, on_gap], axis=1).fillna(0)
+    who["GapDaysPresent"] = who["GapDaysPresent"].astype(int)
+    who["AttemptsOnGapDays"] = who["AttemptsOnGapDays"].astype(int)
+    who["AvgAttemptsPerGapDayPresent"] = (
+        who["AttemptsOnGapDays"] / who["GapDaysPresent"].replace(0, np.nan)).round(2)
+    who["GapDayVsNormalRatio"] = (
+        who["AvgAttemptsPerGapDayPresent"] / who["AvgAttemptsOtherActiveDays"].replace(0, np.nan)).round(3)
+    who["AvgAttemptsOtherActiveDays"] = who["AvgAttemptsOtherActiveDays"].round(2)
+    who = who.sort_values(["GapDaysPresent", "AttemptsOnGapDays"], ascending=[True, True])
+    who.to_csv(OUT / "user_activity_on_gap_days.csv")
+    F.p()
+    F.kv("Gap days", len(gap_days))
+    F.kv("Users with at least one attempt on any gap day", fmt(int((who['GapDaysPresent'] > 0).sum())))
+    all_days = who[who["GapDaysPresent"] == len(gap_days)]
+    F.kv("Users with an attempt on every gap day",
+         f"{len(all_days)} ({', '.join(all_days.index)})" if len(all_days) else "0")
+    if len(all_days):
+        F.table(all_days, index=True)
+    F.p("Per-user activity on gap days vs. other days: `output/user_activity_on_gap_days.csv`")
+    _ = w  # kept for clarity; gap-day subset of the log
+
+
+# --------------------------------------------------------------------------
+# Part 5 — Holidays
+# --------------------------------------------------------------------------
+def part5_holidays(log, F):
+    F.h("Part 5 — Holiday logins")
+    daily = log.groupby("Date").agg(Attempts=("LogEntry", "size"), Successes=("Success", "sum"))
+    daily["Successes"] = daily["Successes"].astype(int)
+    daily["DayOfWeek"] = daily.index.day_name()
+    hol_dates = pd.to_datetime(list(HOLIDAYS))
+    daily["Holiday"] = [HOLIDAYS.get(f"{d:%Y-%m-%d}", "") for d in daily.index]
+
+    # Baseline: average of the same weekday on non-holiday dates
+    base = daily[daily["Holiday"] == ""].groupby("DayOfWeek")["Attempts"].mean()
+    rows = []
+    for d, name in HOLIDAYS.items():
+        d = pd.Timestamp(d)
+        att = int(daily["Attempts"].get(d, 0))
+        ok = int(daily["Successes"].get(d, 0))
+        b = base[d.day_name()]
+        rows.append({"Date": f"{d:%Y-%m-%d}", "Holiday": name, "DayOfWeek": d.day_name(),
+                     "Attempts": att, "Successes": ok,
+                     "SameWeekdayBaseline": round(b, 1),
+                     "PctOfBaseline": f"{100 * att / b:.1f}%"})
+    h = pd.DataFrame(rows)
+    h.to_csv(OUT / "holiday_logins.csv", index=False)
+    F.p("Baseline = mean attempts on the same weekday across all non-holiday dates in the log.")
+    F.table(h)
+    F.kv("Total attempts on holidays", fmt(int(h["Attempts"].sum())))
+    F.kv("Total successful logins on holidays", fmt(int(h["Successes"].sum())))
+    F.kv("Mean attempts per weekday (Mon–Fri, non-holiday)",
+         fmt(daily[(daily["Holiday"] == "") & (~daily["DayOfWeek"].isin(["Saturday", "Sunday"]))]
+             ["Attempts"].mean()))
+    F.kv("Mean attempts per weekend day",
+         fmt(daily[daily["DayOfWeek"].isin(["Saturday", "Sunday"])]["Attempts"].mean()))
+
+    hu = (log[log["Date"].isin(hol_dates) & log["Success"]]
+          .groupby("UserName").agg(HolidaySuccesses=("LogEntry", "size"),
+                                   HolidaysWorked=("Date", "nunique"))
+          .sort_values("HolidaySuccesses", ascending=False))
+    hu.to_csv(OUT / "holiday_logins_by_user.csv")
+    F.kv("Distinct users with a successful holiday login", fmt(len(hu)))
+    F.table(hu.head(TOP_N), index=True)
+    F.p("Full lists: `output/holiday_logins.csv`, `output/holiday_logins_by_user.csv`")
+
+
+# --------------------------------------------------------------------------
+# Part 6 — Travel distance (impossible travel)
+# --------------------------------------------------------------------------
+def part6_travel(log, F):
+    F.h("Part 6 — Travel distance between consecutive logins")
+    s = log[log["Success"]].sort_values(["UserName", "Timestamp", "LogEntry"]).copy()
+    g = s.groupby("UserName")
+    s["PrevTime"] = g["Timestamp"].shift()
+    s["PrevLat"] = g["Latitude"].shift()
+    s["PrevLon"] = g["Longitude"].shift()
+    s["PrevState"] = g["State"].shift()
+    s["PrevCountry"] = g["Country"].shift()
+    s["PrevIP"] = g["IPAddress"].shift()
+    s = s[s["PrevTime"].notna()]
+    s["Miles"] = haversine_miles(s["PrevLat"], s["PrevLon"], s["Latitude"], s["Longitude"]).round(1)
+    s["Hours"] = ((s["Timestamp"] - s["PrevTime"]).dt.total_seconds() / 3600).round(3)
+    s["MPH"] = (s["Miles"] / s["Hours"].replace(0, np.nan)).round(1)
+    s.loc[(s["Hours"] == 0) & (s["Miles"] > 0), "MPH"] = np.inf
+
+    flag = s[(s["Miles"] >= TRAVEL_MIN_MILES) & (s["MPH"] > TRAVEL_MAX_MPH)]
+    cols = ["UserName", "PrevTime", "PrevState", "PrevCountry", "PrevIP",
+            "Timestamp", "State", "Country", "IPAddress", "Miles", "Hours", "MPH"]
+    flag = flag[cols].sort_values("MPH", ascending=False)
+    flag.to_csv(OUT / "impossible_travel.csv", index=False)
+
+    F.p(f"Rule: consecutive **successful** logins by the same user at least "
+        f"{TRAVEL_MIN_MILES} miles apart with implied speed above {TRAVEL_MAX_MPH} mph.")
+    F.kv("Consecutive login pairs evaluated", fmt(len(s)))
+    F.kv("Pairs with any location change", fmt(int((s["Miles"] > 0).sum())))
+    F.kv(f"Pairs ≥ {TRAVEL_MIN_MILES} miles apart", fmt(int((s["Miles"] >= TRAVEL_MIN_MILES).sum())))
+    F.kv("Pairs flagged", fmt(len(flag)))
+    F.kv("Distinct users flagged", fmt(flag["UserName"].nunique()))
+    if len(flag):
+        cc = (flag["PrevCountry"] + " → " + flag["Country"]).value_counts().head(10)
+        F.h("Flagged pairs by route (country)", 3)
+        F.table(cc.rename("Pairs").to_frame(), index=True)
+        F.h("Flagged users", 3)
+        fu = flag.groupby("UserName").agg(Pairs=("MPH", "size"), MaxMiles=("Miles", "max"))
+        F.table(fu.sort_values("Pairs", ascending=False).head(TOP_N), index=True)
+    F.p("Full list: `output/impossible_travel.csv`")
+
+    # Sensitivity: how the count moves with the speed threshold
+    F.h("Sensitivity to the speed threshold", 3)
+    far = s[s["Miles"] >= TRAVEL_MIN_MILES]
+    sens = pd.DataFrame({"MPH threshold": t, "Pairs flagged": int((far["MPH"] > t).sum())}
+                        for t in (100, 250, 500, 750, 1000, 2000))
+    F.table(sens)
+
+
+# --------------------------------------------------------------------------
+# Part 7 — Extra raw material for independent exploration
+# --------------------------------------------------------------------------
+def part7_extra(log, F):
+    F.h("Part 7 — Additional raw material")
+    hours = log["Timestamp"].dt.hour
+    hr = log.groupby(hours).agg(Attempts=("LogEntry", "size"), Successes=("Success", "sum"))
+    hr.index.name = "Hour"
+    hr["Successes"] = hr["Successes"].astype(int)
+    hr["FailureRate"] = (1 - hr["Successes"] / hr["Attempts"]).round(4)
+    hr.to_csv(OUT / "logins_by_hour.csv")
+    F.h("Attempts by hour of day", 3)
+    F.table(hr, index=True)
+
+    ip = (log.groupby("IPAddress").agg(Users=("UserName", "nunique"), Attempts=("LogEntry", "size"),
+                                       Country=("Country", "first"))
+          .sort_values("Users", ascending=False))
+    ip.to_csv(OUT / "ip_address_summary.csv")
+    F.h("IP addresses used by the most distinct usernames", 3)
+    F.table(ip.head(TOP_N), index=True)
+
+
+# --------------------------------------------------------------------------
+def main():
+    OUT.mkdir(exist_ok=True)
+    log, emp = load()
+    F = Facts()
+    F.p("# FACTS — computed by bot.py")
+    F.p()
+    F.p(f"_Generated {date.today():%Y-%m-%d} by `python3 bot.py`. Do not hand-edit; re-run the bot._")
+    F.p()
+    F.p(f"Config: INACTIVE_DAYS={INACTIVE_DAYS}, TRAVEL_MAX_MPH={TRAVEL_MAX_MPH}, "
+        f"TRAVEL_MIN_MILES={TRAVEL_MIN_MILES}, holidays={len(HOLIDAYS)}")
+
+    part1_overview(log, emp, F)
+    part2_day_of_week(log, F)
+    part3_access(log, emp, F)
+    part4_deleted(log, F)
+    part5_holidays(log, F)
+    part6_travel(log, F)
+    part7_extra(log, F)
+
+    F.write(FACTS)
+    print(f"Wrote {FACTS.name} and {len(list(OUT.iterdir()))} files in {OUT.name}/")
+
+
+if __name__ == "__main__":
+    main()

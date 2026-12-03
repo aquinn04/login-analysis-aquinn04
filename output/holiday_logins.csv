@@ -1,0 +1,8 @@
+Date,Holiday,DayOfWeek,Attempts,Successes,SameWeekdayBaseline,PctOfBaseline
+2022-05-30,Memorial Day,Monday,164,134,8087.3,2.0%
+2022-06-20,Juneteenth (observed),Monday,8448,6825,8087.3,104.5%
+2022-07-04,Independence Day,Monday,8533,75,8087.3,105.5%
+2022-09-05,Labor Day,Monday,169,139,8087.3,2.1%
+2022-10-10,Columbus Day,Monday,7936,6361,8087.3,98.1%
+2022-11-11,Veterans Day,Friday,8040,6489,8011.5,100.4%
+2022-11-24,Thanksgiving,Thursday,180,139,8003.7,2.2%

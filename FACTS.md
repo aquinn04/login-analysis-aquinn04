@@ -1,0 +1,320 @@
+# FACTS — computed by bot.py
+
+_Generated 2026-12-03 by `python3 bot.py`. Do not hand-edit; re-run the bot._
+
+Config: INACTIVE_DAYS=30, TRAVEL_MAX_MPH=500, TRAVEL_MIN_MILES=100, holidays=7
+
+## Part 1 — Data overview
+
+- **Login attempts:** 1,292,180
+- **Successful:** 1,035,745 (80.15%)
+- **Failed:** 256,435 (19.85%)
+- **Date range:** 2022-05-01 to 2022-11-30 (214 distinct days)
+- **Distinct usernames in log:** 472
+- **Distinct IP addresses:** 838
+- **Countries:** 44
+
+- **Employees on file:** 1,474
+- **Currently employed (blank EndDate):** 469
+- **Terminated:** 1,005
+- **Employees with no StartDate:** 3 (NNemrow20, ALewis1, DLunt07)
+- **Employees with EndDate before StartDate:** 4 (CMiquelet93, RFibbings28, BNatalie80, EGlossop59)
+
+### Attempts by country
+
+
+| Country             |   Attempts |   Successes |
+|:--------------------|-----------:|------------:|
+| United States       |    1282459 |     1035745 |
+| North Korea         |       8444 |           0 |
+| China               |        220 |           0 |
+| Canada              |        168 |           0 |
+| Germany             |        159 |           0 |
+| United Kingdom      |         96 |           0 |
+| Taiwan              |         63 |           0 |
+| Australia           |         56 |           0 |
+| Hong Kong S.A.R.    |         55 |           0 |
+| South Korea         |         51 |           0 |
+| Netherlands         |         42 |           0 |
+| Italy               |         40 |           0 |
+| India               |         39 |           0 |
+| Japan               |         32 |           0 |
+| Belgium             |         31 |           0 |
+| Colombia            |         21 |           0 |
+| Switzerland         |         20 |           0 |
+| Israel              |         18 |           0 |
+| Mexico              |         17 |           0 |
+| Spain               |         16 |           0 |
+| Turkey              |         13 |           0 |
+| Thailand            |         13 |           0 |
+| Sweden              |         10 |           0 |
+| New Zealand         |          9 |           0 |
+| France              |          9 |           0 |
+| Austria             |          8 |           0 |
+| Russia              |          6 |           0 |
+| Finland             |          6 |           0 |
+| Trinidad and Tobago |          5 |           0 |
+| Norway              |          5 |           0 |
+| Malaysia            |          5 |           0 |
+| Kenya               |          5 |           0 |
+| Greece              |          5 |           0 |
+| Brazil              |          5 |           0 |
+| Bahamas             |          4 |           0 |
+| Czechia             |          4 |           0 |
+| Guatemala           |          4 |           0 |
+| Uruguay             |          4 |           0 |
+| Costa Rica          |          4 |           0 |
+| Ireland             |          4 |           0 |
+| Chile               |          2 |           0 |
+| Denmark             |          1 |           0 |
+| Philippines         |          1 |           0 |
+| Vietnam             |          1 |           0 |
+
+
+## Part 2 — Logins by day of week
+
+
+| DayOfWeek   |   Attempts |   Successes |   Failures |   FailureRate |   DaysInPeriod |   AvgAttemptsPerDay |
+|:------------|-----------:|------------:|-----------:|--------------:|---------------:|--------------------:|
+| Monday      |     235521 |      183300 |      52221 |        0.2217 |             31 |              7597.5 |
+| Tuesday     |     252117 |      203708 |      48409 |        0.192  |             31 |              8132.8 |
+| Wednesday   |     249695 |      201196 |      48499 |        0.1942 |             31 |              8054.7 |
+| Thursday    |     232287 |      187297 |      44990 |        0.1937 |             30 |              7742.9 |
+| Friday      |     240374 |      193903 |      46471 |        0.1933 |             30 |              8012.5 |
+| Saturday    |      59952 |       48427 |      11525 |        0.1922 |             30 |              1998.4 |
+| Sunday      |      22234 |       17914 |       4320 |        0.1943 |             31 |               717.2 |
+
+Chart: `output/logins_by_day_of_week.png`
+
+## Part 3 — Failure rates and access exceptions
+
+
+### Username failure-rate ranking (top)
+
+- **Overall failure rate:** 19.85%
+- **Median user failure rate:** 18.69%
+
+| UserName      |   Attempts |   Successes |   Failures |   FailureRate | IsEmployee   |
+|:--------------|-----------:|------------:|-----------:|--------------:|:-------------|
+| Admin         |       1277 |           0 |       1277 |        1      | False        |
+| EJeanneau51   |      10526 |        1896 |       8630 |        0.8199 | True         |
+| ABragger43    |       2504 |        1075 |       1429 |        0.5707 | True         |
+| LEvennett22   |       1473 |         687 |        786 |        0.5336 | True         |
+| MVedeniktov67 |       2569 |        1351 |       1218 |        0.4741 | True         |
+| GDunstone64   |       2580 |        1365 |       1215 |        0.4709 | True         |
+| MCowdray63    |       1239 |         669 |        570 |        0.46   | True         |
+| EMaclaine19   |       2235 |        1227 |       1008 |        0.451  | True         |
+| SSpeariett40  |       1320 |         740 |        580 |        0.4394 | True         |
+| EDoveston85   |       4220 |        2472 |       1748 |        0.4142 | True         |
+| JGuerra86     |       2266 |        1338 |        928 |        0.4095 | True         |
+| WDeller12     |       1643 |         989 |        654 |        0.3981 | True         |
+| ZGirodias96   |       2090 |        1274 |        816 |        0.3904 | True         |
+| LMaylor89     |       1356 |         846 |        510 |        0.3761 | True         |
+| MForrestor62  |       1161 |         734 |        427 |        0.3678 | True         |
+
+Full list: `output/failure_rate_by_user.csv`
+
+### Post-termination logins
+
+- **Attempts dated after the user's EndDate:** 4,595
+- **...of which successful:** 3,413
+- **Distinct terminated users with any post-termination attempt:** 5
+- **Distinct terminated users with a successful post-termination login:** 5
+
+| UserName      | FirstName   | LastName   | EndDate    |   Attempts |   Successes | FirstAfter   | LastAfter   |
+|:--------------|:------------|:-----------|:-----------|-----------:|------------:|:-------------|:------------|
+| KMathwen54    | Kameko      | Mathwen    | 2013-09-14 |       3255 |        2289 | 2022-05-02   | 2022-11-30  |
+| BAldington1   | Bancroft    | Aldington  | 2022-10-04 |        458 |         379 | 2022-10-05   | 2022-11-29  |
+| DOlech99      | Dennie      | Olech      | 2022-09-28 |        440 |         409 | 2022-09-29   | 2022-11-30  |
+| HMacMenamin51 | Hugues      | MacMenamin | 2022-11-18 |        319 |         239 | 2022-11-21   | 2022-11-30  |
+| RGiannoni72   | Richard     | Giannoni   | 2022-11-22 |        123 |          97 | 2022-11-23   | 2022-11-30  |
+
+Full list: `output/post_termination_logins.csv`
+
+### Inactive accounts (30+ days without a successful login, not terminated)
+
+- **Measured as of:** 2022-11-30 (last day of log)
+- **Active employees:** 469
+- **Active employees whose last successful login is 30+ days old:** 2
+- **Active employees with no successful login in the log period:** 3
+
+| UserName    | FirstName   | LastName   | LastSuccessfulLogin   |   DaysSinceLastSuccess |
+|:------------|:------------|:-----------|:----------------------|-----------------------:|
+| AFilon70    | Audre       | Filon      | 2022-08-16            |                    106 |
+| EJeanneau51 | Evyn        | Jeanneau   | 2022-10-17            |                     44 |
+
+Full lists: `output/inactive_accounts.csv`, `output/active_never_logged_in.csv`
+
+### Non-employee logins (username not in employee_data.csv)
+
+- **Attempts by usernames not on file:** 1,277
+- **...of which successful:** 0
+- **Distinct non-employee usernames:** 1
+
+| UserName   |   Attempts |   Successes | FirstSeen   | LastSeen   | Countries                                                                                                                                                                                                                                                                                                                                                                                                                 |
+|:-----------|-----------:|------------:|:------------|:-----------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Admin      |       1277 |           0 | 2022-05-01  | 2022-11-30 | Australia, Austria, Bahamas, Belgium, Brazil, Canada, Chile, China, Colombia, Costa Rica, Czechia, Denmark, Finland, France, Germany, Greece, Guatemala, Hong Kong S.A.R., India, Ireland, Israel, Italy, Japan, Kenya, Malaysia, Mexico, Netherlands, New Zealand, Norway, Philippines, Russia, South Korea, Spain, Sweden, Switzerland, Taiwan, Thailand, Trinidad and Tobago, Turkey, United Kingdom, Uruguay, Vietnam |
+
+Full list: `output/non_employee_logins.csv`
+
+### Logins before hire date
+
+- **Attempts dated before the user's StartDate:** 0
+- **Distinct users:** 0
+
+## Part 4 — Deleted records (gaps in LogEntry)
+
+- **LogEntry range:** 5,042,020 to 6,334,638
+- **Rows expected if no gaps:** 1,292,619
+- **Rows present:** 1,292,180
+- **Duplicate LogEntry values:** 0
+- **Out-of-order LogEntry values:** 0
+- **Missing LogEntry IDs (deleted records):** 439
+- **Number of separate gaps:** 418
+- **Gap sizes (IDs missing : count of gaps):** 1: 399, 2: 17, 3: 2
+
+### Gaps by date
+
+
+| Date       |   Gaps |   IDsMissing | DayOfWeek   |
+|:-----------|-------:|-------------:|:------------|
+| 2022-05-28 |     34 |           36 | Saturday    |
+| 2022-05-30 |      1 |            1 | Monday      |
+| 2022-05-31 |     19 |           20 | Tuesday     |
+| 2022-06-01 |     53 |           56 | Wednesday   |
+| 2022-06-02 |     32 |           32 | Thursday    |
+| 2022-06-07 |     31 |           32 | Tuesday     |
+| 2022-08-02 |     24 |           24 | Tuesday     |
+| 2022-08-03 |     42 |           44 | Wednesday   |
+| 2022-08-04 |     58 |           63 | Thursday    |
+| 2022-08-05 |     11 |           12 | Friday      |
+| 2022-08-06 |     15 |           16 | Saturday    |
+| 2022-08-08 |     56 |           58 | Monday      |
+| 2022-08-09 |     42 |           45 | Tuesday     |
+
+Every gap with surrounding rows: `output/logentry_gaps.csv`
+
+- **Gap days:** 13
+- **Users with at least one attempt on any gap day:** 471
+- **Users with an attempt on every gap day:** 1 (ABovaird72)
+
+| UserName   |   ActiveDaysTotal |   AvgAttemptsOtherActiveDays |   GapDaysPresent |   AttemptsOnGapDays |   AvgAttemptsPerGapDayPresent |   GapDayVsNormalRatio |
+|:-----------|------------------:|-----------------------------:|-----------------:|--------------------:|------------------------------:|----------------------:|
+| ABovaird72 |               143 |                        48.95 |               13 |                 741 |                            57 |                 1.165 |
+
+Per-user activity on gap days vs. other days: `output/user_activity_on_gap_days.csv`
+
+## Part 5 — Holiday logins
+
+Baseline = mean attempts on the same weekday across all non-holiday dates in the log.
+
+| Date       | Holiday               | DayOfWeek   |   Attempts |   Successes |   SameWeekdayBaseline | PctOfBaseline   |
+|:-----------|:----------------------|:------------|-----------:|------------:|----------------------:|:----------------|
+| 2022-05-30 | Memorial Day          | Monday      |        164 |         134 |                8087.3 | 2.0%            |
+| 2022-06-20 | Juneteenth (observed) | Monday      |       8448 |        6825 |                8087.3 | 104.5%          |
+| 2022-07-04 | Independence Day      | Monday      |       8533 |          75 |                8087.3 | 105.5%          |
+| 2022-09-05 | Labor Day             | Monday      |        169 |         139 |                8087.3 | 2.1%            |
+| 2022-10-10 | Columbus Day          | Monday      |       7936 |        6361 |                8087.3 | 98.1%           |
+| 2022-11-11 | Veterans Day          | Friday      |       8040 |        6489 |                8011.5 | 100.4%          |
+| 2022-11-24 | Thanksgiving          | Thursday    |        180 |         139 |                8003.7 | 2.2%            |
+
+- **Total attempts on holidays:** 33,470
+- **Total successful logins on holidays:** 20,162
+- **Mean attempts per weekday (Mon–Fri, non-holiday):** 8,058.38
+- **Mean attempts per weekend day:** 1,347.31
+- **Distinct users with a successful holiday login:** 470
+
+| UserName       |   HolidaySuccesses |   HolidaysWorked |
+|:---------------|-------------------:|-----------------:|
+| CGeri66        |                291 |                4 |
+| AWaszkiewicz14 |                232 |                4 |
+| SBenito53      |                211 |                5 |
+| NLax62         |                200 |                5 |
+| GEmons23       |                192 |                6 |
+| MPhillpot35    |                191 |                6 |
+| SCraigmyle23   |                167 |                6 |
+| BMacLleese55   |                161 |                7 |
+| PSpadazzi8     |                143 |                7 |
+| HJosephson14   |                142 |                5 |
+| ETupman99      |                142 |                6 |
+| LBakesef34     |                141 |                3 |
+| AEnbury35      |                140 |                5 |
+| DElson29       |                135 |                6 |
+| GWhitelock12   |                132 |                5 |
+
+Full lists: `output/holiday_logins.csv`, `output/holiday_logins_by_user.csv`
+
+## Part 6 — Travel distance between consecutive logins
+
+Rule: consecutive **successful** logins by the same user at least 100 miles apart with implied speed above 500 mph.
+- **Consecutive login pairs evaluated:** 1,035,274
+- **Pairs with any location change:** 40,901
+- **Pairs ≥ 100 miles apart:** 936
+- **Pairs flagged:** 0
+- **Distinct users flagged:** 0
+Full list: `output/impossible_travel.csv`
+
+### Sensitivity to the speed threshold
+
+
+|   MPH threshold |   Pairs flagged |
+|----------------:|----------------:|
+|             100 |              31 |
+|             250 |               0 |
+|             500 |               0 |
+|             750 |               0 |
+|            1000 |               0 |
+|            2000 |               0 |
+
+
+## Part 7 — Additional raw material
+
+
+### Attempts by hour of day
+
+
+|   Hour |   Attempts |   Successes |   FailureRate |
+|-------:|-----------:|------------:|--------------:|
+|      4 |       2940 |           0 |        1      |
+|      5 |       8952 |        4533 |        0.4936 |
+|      6 |      20291 |       15092 |        0.2562 |
+|      7 |      36821 |       29493 |        0.199  |
+|      8 |      81873 |       65547 |        0.1994 |
+|      9 |     133146 |      107306 |        0.1941 |
+|     10 |     142254 |      113957 |        0.1989 |
+|     11 |     138513 |      111299 |        0.1965 |
+|     12 |     135018 |      108592 |        0.1957 |
+|     13 |     123052 |       99187 |        0.1939 |
+|     14 |     113405 |       91148 |        0.1963 |
+|     15 |      94800 |       76576 |        0.1922 |
+|     16 |      73685 |       59728 |        0.1894 |
+|     17 |      56685 |       46131 |        0.1862 |
+|     18 |      43054 |       35086 |        0.1851 |
+|     19 |      31464 |       25744 |        0.1818 |
+|     20 |      22597 |       18555 |        0.1789 |
+|     21 |      14894 |       12281 |        0.1754 |
+|     22 |      11030 |        9140 |        0.1714 |
+|     23 |       7706 |        6350 |        0.176  |
+
+
+### IP addresses used by the most distinct usernames
+
+
+| IPAddress      |   Users |   Attempts | Country       |
+|:---------------|--------:|-----------:|:--------------|
+| 99.20.143.159  |     274 |      43857 | United States |
+| 24.15.48.169   |     274 |      40976 | United States |
+| 24.15.48.163   |     274 |      43815 | United States |
+| 172.2.80.54    |     274 |      42718 | United States |
+| 216.171.10.132 |     274 |      40404 | United States |
+| 73.211.180.12  |     274 |      42044 | United States |
+| 98.212.152.210 |     274 |      43867 | United States |
+| 165.254.183.26 |     274 |      41762 | United States |
+| 216.171.10.27  |     273 |      43302 | United States |
+| 67.162.113.134 |     273 |      42104 | United States |
+| 67.173.96.119  |     273 |      41684 | United States |
+| 73.8.166.79    |     273 |      43849 | United States |
+| 73.8.164.218   |     273 |      43938 | United States |
+| 73.246.117.19  |     273 |      43037 | United States |
+| 50.244.53.59   |     273 |      42952 | United States |
+
