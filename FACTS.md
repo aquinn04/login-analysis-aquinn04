@@ -6,7 +6,7 @@ Config: INACTIVE_DAYS=30, TRAVEL_MAX_MPH=500, TRAVEL_MIN_MILES=100, holidays=7
 
 ## Part 1 — Data overview
 
-- **Login attempts:** 1,292,180
+- **Total login attempts in the data set:** 1,292,180
 - **Successful:** 1,035,745 (80.15%)
 - **Failed:** 256,435 (19.85%)
 - **Date range:** 2022-05-01 to 2022-11-30 (214 distinct days)

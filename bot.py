@@ -112,11 +112,16 @@ def load():
 # --------------------------------------------------------------------------
 # Part 1 — Data overview & integrity
 # --------------------------------------------------------------------------
+def total_login_attempts(log):
+    """Total number of login attempts (one row per attempt) in the data set."""
+    return int(len(log))
+
+
 def part1_overview(log, emp, F):
     F.h("Part 1 — Data overview")
-    n = len(log)
+    n = total_login_attempts(log)
     succ = int(log["Success"].sum())
-    F.kv("Login attempts", fmt(n))
+    F.kv("Total login attempts in the data set", fmt(n))
     F.kv("Successful", f"{fmt(succ)} ({pct(succ, n)})")
     F.kv("Failed", f"{fmt(n - succ)} ({pct(n - succ, n)})")
     F.kv("Date range", f"{log['Date'].min():%Y-%m-%d} to {log['Date'].max():%Y-%m-%d} "
