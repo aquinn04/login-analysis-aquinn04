@@ -307,6 +307,36 @@ def failure_rate_chart(u, path, n=15):
     return fence
 
 
+def post_termination_logins(merged):
+    """One row per terminated employee with login attempts dated after their EndDate.
+
+    `merged` is the log left-joined to employee_data. Rows with a NULL EndDate are
+    excluded (not terminated / no record), never defaulted. Returns the table, sorted
+    by SuccessfulLogins descending, and the count of attempts on the EndDate itself.
+    """
+    has_end = merged[merged["EndDate"].notna()]
+    same_day = int((has_end["Date"] == has_end["EndDate"]).sum())
+    post = has_end[has_end["Date"] > has_end["EndDate"]]
+    if post.empty:
+        return pd.DataFrame(), same_day
+    t = (post.groupby(["UserName", "FirstName", "LastName", "StartDate", "EndDate"], dropna=False)
+             .agg(FirstLoginAfter=("Date", "min"), LastLoginAfter=("Date", "max"),
+                  ActiveDaysAfter=("Date", "nunique"),
+                  SuccessfulLogins=("Success", "sum"), TotalAttempts=("LogEntry", "size"))
+             .reset_index())
+    t["SuccessfulLogins"] = t["SuccessfulLogins"].astype(int)
+    t["FailedLogins"] = t["TotalAttempts"] - t["SuccessfulLogins"]
+    t["EmployeeName"] = t["FirstName"] + " " + t["LastName"]
+    t["DaysEmployed"] = (t["EndDate"] - t["StartDate"]).dt.days      # NULL if StartDate NULL
+    t["DaysAccessContinued"] = (t["LastLoginAfter"] - t["EndDate"]).dt.days
+    for c in ("StartDate", "EndDate", "FirstLoginAfter", "LastLoginAfter"):
+        t[c] = t[c].dt.strftime("%Y-%m-%d")
+    t = t[["UserName", "EmployeeName", "StartDate", "EndDate", "DaysEmployed",
+           "FirstLoginAfter", "LastLoginAfter", "DaysAccessContinued", "ActiveDaysAfter",
+           "SuccessfulLogins", "FailedLogins", "TotalAttempts"]]
+    return t.sort_values(["SuccessfulLogins", "UserName"], ascending=[False, True]), same_day
+
+
 def part3_access(log, emp, F):
     F.h("Part 3 — Failure rates and access exceptions")
 
@@ -358,24 +388,22 @@ def part3_access(log, emp, F):
 
     # Post-termination logins
     F.h("Post-termination logins", 3)
-    post = merged[merged["EndDate"].notna() & (merged["Date"] > merged["EndDate"])]
-    post_s = post[post["Success"]]
-    F.kv("Attempts dated after the user's EndDate", fmt(len(post)))
-    F.kv("...of which successful", fmt(len(post_s)))
-    F.kv("Distinct terminated users with any post-termination attempt", fmt(post["UserName"].nunique()))
-    F.kv("Distinct terminated users with a successful post-termination login",
-         fmt(post_s["UserName"].nunique()))
-    if len(post):
-        s = (post.groupby(["UserName", "FirstName", "LastName", "EndDate"])
-                 .agg(Attempts=("LogEntry", "size"), Successes=("Success", "sum"),
-                      FirstAfter=("Date", "min"), LastAfter=("Date", "max"))
-                 .reset_index().sort_values("Attempts", ascending=False))
-        s["Successes"] = s["Successes"].astype(int)
-        for col in ("EndDate", "FirstAfter", "LastAfter"):
-            s[col] = s[col].dt.strftime("%Y-%m-%d")
-        s.to_csv(OUT / "post_termination_logins.csv", index=False)
-        F.table(s.head(TOP_N))
-        F.p("Full list: `output/post_termination_logins.csv`")
+    F.p("A post-termination login is any attempt dated **after** the employee's EndDate "
+        "(the termination day itself is not counted). Employees with a blank EndDate are "
+        "never included — NULL is not a termination date.")
+    pt, same_day = post_termination_logins(merged)
+    pt.to_csv(OUT / "post_termination_logins.csv", index=False)
+    F.kv("Terminated employees with post-termination attempts", fmt(len(pt)))
+    F.kv("...of whom logged in successfully", fmt(int((pt["SuccessfulLogins"] > 0).sum())))
+    F.kv("Total post-termination attempts", fmt(int(pt["TotalAttempts"].sum())))
+    F.kv("...successful", fmt(int(pt["SuccessfulLogins"].sum())))
+    F.kv("...failed", fmt(int(pt["FailedLogins"].sum())))
+    F.kv("Attempts on the termination day itself (not counted above)", fmt(same_day))
+    if len(pt):
+        F.table(pt)
+    F.p("Columns: *DaysEmployed* = EndDate − StartDate; *DaysAccessContinued* = last "
+        "post-termination attempt − EndDate; *ActiveDaysAfter* = distinct dates with an attempt "
+        "after termination. Saved as `output/post_termination_logins.csv`.")
 
     # Inactive active-employee accounts
     F.h(f"Inactive accounts ({INACTIVE_DAYS}+ days without a successful login, not terminated)", 3)

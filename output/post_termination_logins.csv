@@ -1,6 +1,6 @@
-UserName,FirstName,LastName,EndDate,Attempts,Successes,FirstAfter,LastAfter
-KMathwen54,Kameko,Mathwen,2013-09-14,3255,2289,2022-05-02,2022-11-30
-BAldington1,Bancroft,Aldington,2022-10-04,458,379,2022-10-05,2022-11-29
-DOlech99,Dennie,Olech,2022-09-28,440,409,2022-09-29,2022-11-30
-HMacMenamin51,Hugues,MacMenamin,2022-11-18,319,239,2022-11-21,2022-11-30
-RGiannoni72,Richard,Giannoni,2022-11-22,123,97,2022-11-23,2022-11-30
+UserName,EmployeeName,StartDate,EndDate,DaysEmployed,FirstLoginAfter,LastLoginAfter,DaysAccessContinued,ActiveDaysAfter,SuccessfulLogins,FailedLogins,TotalAttempts
+KMathwen54,Kameko Mathwen,2013-09-13,2013-09-14,1,2022-05-02,2022-11-30,3364,137,2289,966,3255
+DOlech99,Dennie Olech,2018-12-11,2022-09-28,1387,2022-09-29,2022-11-30,63,40,409,31,440
+BAldington1,Bancroft Aldington,2012-07-10,2022-10-04,3738,2022-10-05,2022-11-29,56,37,379,79,458
+HMacMenamin51,Hugues MacMenamin,2011-12-29,2022-11-18,3977,2022-11-21,2022-11-30,12,7,239,80,319
+RGiannoni72,Richard Giannoni,2017-12-29,2022-11-22,1789,2022-11-23,2022-11-30,8,5,97,26,123

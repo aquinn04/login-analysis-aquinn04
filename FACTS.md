@@ -155,20 +155,23 @@ Full list: `output/failure_rate_by_user.csv`
 
 ### Post-termination logins
 
-- **Attempts dated after the user's EndDate:** 4,595
-- **...of which successful:** 3,413
-- **Distinct terminated users with any post-termination attempt:** 5
-- **Distinct terminated users with a successful post-termination login:** 5
+A post-termination login is any attempt dated **after** the employee's EndDate (the termination day itself is not counted). Employees with a blank EndDate are never included — NULL is not a termination date.
+- **Terminated employees with post-termination attempts:** 5
+- **...of whom logged in successfully:** 5
+- **Total post-termination attempts:** 4,595
+- **...successful:** 3,413
+- **...failed:** 1,182
+- **Attempts on the termination day itself (not counted above):** 88
 
-| UserName      | FirstName   | LastName   | EndDate    |   Attempts |   Successes | FirstAfter   | LastAfter   |
-|:--------------|:------------|:-----------|:-----------|-----------:|------------:|:-------------|:------------|
-| KMathwen54    | Kameko      | Mathwen    | 2013-09-14 |       3255 |        2289 | 2022-05-02   | 2022-11-30  |
-| BAldington1   | Bancroft    | Aldington  | 2022-10-04 |        458 |         379 | 2022-10-05   | 2022-11-29  |
-| DOlech99      | Dennie      | Olech      | 2022-09-28 |        440 |         409 | 2022-09-29   | 2022-11-30  |
-| HMacMenamin51 | Hugues      | MacMenamin | 2022-11-18 |        319 |         239 | 2022-11-21   | 2022-11-30  |
-| RGiannoni72   | Richard     | Giannoni   | 2022-11-22 |        123 |          97 | 2022-11-23   | 2022-11-30  |
+| UserName      | EmployeeName       | StartDate   | EndDate    |   DaysEmployed | FirstLoginAfter   | LastLoginAfter   |   DaysAccessContinued |   ActiveDaysAfter |   SuccessfulLogins |   FailedLogins |   TotalAttempts |
+|:--------------|:-------------------|:------------|:-----------|---------------:|:------------------|:-----------------|----------------------:|------------------:|-------------------:|---------------:|----------------:|
+| KMathwen54    | Kameko Mathwen     | 2013-09-13  | 2013-09-14 |              1 | 2022-05-02        | 2022-11-30       |                  3364 |               137 |               2289 |            966 |            3255 |
+| DOlech99      | Dennie Olech       | 2018-12-11  | 2022-09-28 |           1387 | 2022-09-29        | 2022-11-30       |                    63 |                40 |                409 |             31 |             440 |
+| BAldington1   | Bancroft Aldington | 2012-07-10  | 2022-10-04 |           3738 | 2022-10-05        | 2022-11-29       |                    56 |                37 |                379 |             79 |             458 |
+| HMacMenamin51 | Hugues MacMenamin  | 2011-12-29  | 2022-11-18 |           3977 | 2022-11-21        | 2022-11-30       |                    12 |                 7 |                239 |             80 |             319 |
+| RGiannoni72   | Richard Giannoni   | 2017-12-29  | 2022-11-22 |           1789 | 2022-11-23        | 2022-11-30       |                     8 |                 5 |                 97 |             26 |             123 |
 
-Full list: `output/post_termination_logins.csv`
+Columns: *DaysEmployed* = EndDate − StartDate; *DaysAccessContinued* = last post-termination attempt − EndDate; *ActiveDaysAfter* = distinct dates with an attempt after termination. Saved as `output/post_termination_logins.csv`.
 
 ### Inactive accounts (30+ days without a successful login, not terminated)
 
