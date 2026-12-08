@@ -317,12 +317,12 @@ Per-user activity on gap days vs. other days: `output/user_activity_on_gap_days.
 The company is closed on Memorial Day (5/30), Independence Day (7/4), Labor Day (9/5), Thanksgiving (11/24).
 **Expectation:** far fewer logins than an ordinary day. **Baseline used:** the mean number of attempts on the same weekday across every other date in the log, with the closed holidays excluded (e.g. Memorial Day vs. the other Mondays). The average Sunday is shown as a closed-day reference. Foreign attempts are split out because no employee ever logged in successfully from outside the United States.
 
-| Holiday          | Date       | DayOfWeek   |   ActualAttempts |   ActualSuccessful |   ActualFailed |   ForeignAttempts |   USAttempts |   UsersWithSuccessfulLogin |   MissingLogEntries |   BaselineAttempts |   BaselineSuccessful |   BaselineDaysAveraged |   PctOfBaseline |   USPctOfBaseline |   SundayReferenceAttempts |
-|:-----------------|:-----------|:------------|-----------------:|-------------------:|---------------:|------------------:|-------------:|---------------------------:|--------------------:|-------------------:|---------------------:|-----------------------:|----------------:|------------------:|--------------------------:|
-| Memorial Day     | 2022-05-30 | Monday      |              164 |                134 |             30 |                 0 |          164 |                        102 |                   1 |            8094.82 |              6534    |                     28 |            2.03 |              2.03 |                    717.23 |
-| Independence Day | 2022-07-04 | Monday      |             8533 |                 75 |           8458 |              8444 |           89 |                         64 |                   0 |            8094.82 |              6534    |                     28 |          105.41 |              1.1  |                    717.23 |
-| Labor Day        | 2022-09-05 | Monday      |              169 |                139 |             30 |                 0 |          169 |                        108 |                   0 |            8094.82 |              6534    |                     28 |            2.09 |              2.09 |                    717.23 |
-| Thanksgiving     | 2022-11-24 | Thursday    |              180 |                139 |             41 |                 0 |          180 |                        104 |                   0 |            8003.69 |              6453.72 |                     29 |            2.25 |              2.25 |                    717.23 |
+| Holiday          | Date       | DayOfWeek   |   ActualAttempts |   ActualSuccessful |   ActualFailed |   ForeignAttempts |   USAttempts |   UsersWithSuccessfulLogin |   MissingLogEntries |   BaselineAttempts |   BaselineSuccessful |   BaselineDaysAveraged |   PctOfBaseline |   USPctOfBaseline |   SundayReferenceAttempts |   DistinctUsernames |   DistinctIPs |   Countries | TopCountry    |   TopCountryAttempts | MostFailedUser   |   MostFailedUserFailures |   MostFailedUserShareOfFailures |   FailureRatePct | BusiestHour   |   BusiestHourAttempts | FirstAttempt   | LastAttempt   |
+|:-----------------|:-----------|:------------|-----------------:|-------------------:|---------------:|------------------:|-------------:|---------------------------:|--------------------:|-------------------:|---------------------:|-----------------------:|----------------:|------------------:|--------------------------:|--------------------:|--------------:|------------:|:--------------|---------------------:|:-----------------|-------------------------:|--------------------------------:|-----------------:|:--------------|----------------------:|:---------------|:--------------|
+| Memorial Day     | 2022-05-30 | Monday      |              164 |                134 |             30 |                 0 |          164 |                        102 |                   1 |            8094.82 |              6534    |                     28 |            2.03 |              2.03 |                    717.23 |                 114 |            54 |           1 | United States |                  164 | AFullicks10      |                        2 |                            6.67 |            18.29 | 11:00         |                    21 | 06:27:23       | 23:47:47      |
+| Independence Day | 2022-07-04 | Monday      |             8533 |                 75 |           8458 |              8444 |           89 |                         64 |                   0 |            8094.82 |              6534    |                     28 |          105.41 |              1.1  |                    717.23 |                  73 |           144 |           2 | North Korea   |                 8444 | EJeanneau51      |                     8444 |                           99.83 |            99.12 | 05:00         |                  3601 | 04:11:00       | 23:32:07      |
+| Labor Day        | 2022-09-05 | Monday      |              169 |                139 |             30 |                 0 |          169 |                        108 |                   0 |            8094.82 |              6534    |                     28 |            2.09 |              2.09 |                    717.23 |                 119 |            54 |           1 | United States |                  169 | MDreng5          |                        2 |                            6.67 |            17.75 | 13:00         |                    21 | 05:53:07       | 23:57:25      |
+| Thanksgiving     | 2022-11-24 | Thursday    |              180 |                139 |             41 |                 0 |          180 |                        104 |                   0 |            8003.69 |              6453.72 |                     29 |            2.25 |              2.25 |                    717.23 |                 124 |            60 |           1 | United States |                  180 | SBenito53        |                        3 |                            7.32 |            22.78 | 12:00         |                    22 | 06:55:07       | 23:00:37      |
 
 ![Closed-holiday logins vs. same-weekday baseline](output/holiday_logins_vs_baseline.png)
 
@@ -351,6 +351,83 @@ The company is closed on Memorial Day (5/30), Independence Day (7/4), Labor Day 
 | AHodcroft46    |                         4 |                        2 |
 | BBlint37       |                         4 |                        3 |
 | BMacLleese55   |                         4 |                        4 |
+
+
+### Breakdown: who, where from, and when
+
+Added because the summary alone shows Independence Day does not match the expectation but not why. These break each closed holiday down by user, by country and by hour.
+
+| Holiday          |   DistinctUsernames |   DistinctIPs |   Countries | TopCountry    |   TopCountryAttempts | MostFailedUser   |   MostFailedUserFailures |   MostFailedUserShareOfFailures |   FailureRatePct | BusiestHour   |   BusiestHourAttempts | FirstAttempt   | LastAttempt   |
+|:-----------------|--------------------:|--------------:|------------:|:--------------|---------------------:|:-----------------|-------------------------:|--------------------------------:|-----------------:|:--------------|----------------------:|:---------------|:--------------|
+| Memorial Day     |                 114 |            54 |           1 | United States |                  164 | AFullicks10      |                        2 |                            6.67 |            18.29 | 11:00         |                    21 | 06:27:23       | 23:47:47      |
+| Independence Day |                  73 |           144 |           2 | North Korea   |                 8444 | EJeanneau51      |                     8444 |                           99.83 |            99.12 | 05:00         |                  3601 | 04:11:00       | 23:32:07      |
+| Labor Day        |                 119 |            54 |           1 | United States |                  169 | MDreng5          |                        2 |                            6.67 |            17.75 | 13:00         |                    21 | 05:53:07       | 23:57:25      |
+| Thanksgiving     |                 124 |            60 |           1 | United States |                  180 | SBenito53        |                        3 |                            7.32 |            22.78 | 12:00         |                    22 | 06:55:07       | 23:00:37      |
+
+
+#### Attempts by country on each closed holiday
+
+
+| Country       |   Memorial Day |   Independence Day |   Labor Day |   Thanksgiving |
+|:--------------|---------------:|-------------------:|------------:|---------------:|
+| North Korea   |              0 |               8444 |           0 |              0 |
+| United States |            164 |                 89 |         169 |            180 |
+
+
+#### Top 5 usernames by attempts on each closed holiday
+
+
+| Holiday          | UserName      |   Attempts |   Successful |   Failed |
+|:-----------------|:--------------|-----------:|-------------:|---------:|
+| Memorial Day     | JMace47       |          6 |            5 |        1 |
+| Memorial Day     | AFullicks10   |          4 |            2 |        2 |
+| Memorial Day     | JBachman67    |          4 |            4 |        0 |
+| Memorial Day     | RLonie25      |          4 |            3 |        1 |
+| Memorial Day     | SBenito53     |          4 |            3 |        1 |
+| Independence Day | EJeanneau51   |       8445 |            1 |     8444 |
+| Independence Day | CBeames92     |          3 |            2 |        1 |
+| Independence Day | NLax62        |          3 |            2 |        1 |
+| Independence Day | ABruckmann49  |          2 |            1 |        1 |
+| Independence Day | AEnbury35     |          2 |            2 |        0 |
+| Labor Day        | SBenito53     |          5 |            4 |        1 |
+| Labor Day        | DVitet93      |          4 |            2 |        2 |
+| Labor Day        | BGheeorghie50 |          3 |            3 |        0 |
+| Labor Day        | CGonnin6      |          3 |            3 |        0 |
+| Labor Day        | GEmons23      |          3 |            2 |        1 |
+| Thanksgiving     | CBelvin7      |          5 |            3 |        2 |
+| Thanksgiving     | EDoveston85   |          5 |            3 |        2 |
+| Thanksgiving     | GWhitelock12  |          5 |            4 |        1 |
+| Thanksgiving     | AAkett29      |          3 |            1 |        2 |
+| Thanksgiving     | AHodcroft46   |          3 |            3 |        0 |
+
+
+#### Attempts by hour of day on each closed holiday
+
+
+|   Hour |   Memorial Day |   Independence Day |   Labor Day |   Thanksgiving |
+|-------:|---------------:|-------------------:|------------:|---------------:|
+|      4 |              0 |               2940 |           0 |              0 |
+|      5 |              0 |               3601 |           1 |              0 |
+|      6 |              3 |               1906 |           8 |              2 |
+|      7 |              3 |                  1 |           7 |              5 |
+|      8 |              5 |                  5 |          15 |             17 |
+|      9 |             15 |                  5 |          16 |             14 |
+|     10 |             19 |                 15 |          11 |             17 |
+|     11 |             21 |                 12 |          15 |             20 |
+|     12 |             15 |                  7 |          18 |             22 |
+|     13 |             19 |                  8 |          21 |             18 |
+|     14 |             16 |                  7 |          11 |             15 |
+|     15 |             10 |                  9 |          14 |             15 |
+|     16 |              6 |                  5 |           9 |             13 |
+|     17 |              5 |                  2 |           7 |              5 |
+|     18 |              6 |                  2 |           2 |              4 |
+|     19 |              7 |                  5 |           4 |              5 |
+|     20 |              6 |                  2 |           4 |              3 |
+|     21 |              4 |                  0 |           1 |              4 |
+|     22 |              1 |                  0 |           2 |              0 |
+|     23 |              3 |                  1 |           3 |              1 |
+
+Breakdowns saved as `output/holiday_breakdown_by_user.csv`, `output/holiday_breakdown_by_country.csv` and `output/holiday_breakdown_by_hour.csv`.
 
 Saved as `holiday_summary.csv` (with the baseline used) and `output/holiday_logins_by_user.csv`.
 

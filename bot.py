@@ -668,6 +668,63 @@ def part4_deleted(log, F):
 # --------------------------------------------------------------------------
 # Part 5 — Holidays
 # --------------------------------------------------------------------------
+def holiday_detail(log, d):
+    """Per-holiday breakdown columns: who, where from, and when (added after review).
+
+    These answer what the summary alone cannot: whether a holiday's traffic is staff
+    working or something else (one targeted account, foreign sources, odd hours).
+    """
+    day = log[log["Date"] == d]
+    if day.empty:
+        return {}
+    fails = day[~day["Success"]]
+    top_fail_user = fails["UserName"].value_counts()
+    countries = day["Country"].value_counts()
+    hours = day["Timestamp"].dt.hour.value_counts()
+    return {
+        "DistinctUsernames": int(day["UserName"].nunique()),
+        "DistinctIPs": int(day["IPAddress"].nunique()),
+        "Countries": int(day["Country"].nunique()),
+        "TopCountry": countries.index[0],
+        "TopCountryAttempts": int(countries.iloc[0]),
+        "MostFailedUser": top_fail_user.index[0] if len(top_fail_user) else None,
+        "MostFailedUserFailures": int(top_fail_user.iloc[0]) if len(top_fail_user) else 0,
+        "MostFailedUserShareOfFailures": (round(100 * top_fail_user.iloc[0] / len(fails), 2)
+                                          if len(fails) else None),
+        "FailureRatePct": round(100 * len(fails) / len(day), 2),
+        "BusiestHour": f"{int(hours.index[0]):02d}:00",
+        "BusiestHourAttempts": int(hours.iloc[0]),
+        "FirstAttempt": day["LoginTime"].min(),
+        "LastAttempt": day["LoginTime"].max(),
+    }
+
+
+def holiday_breakdowns(log):
+    """Long-form breakdowns of every closed holiday by user, by country and by hour."""
+    hol = log[log["Date"].isin(pd.to_datetime(list(HOLIDAYS)))].copy()
+    hol["Holiday"] = hol["Date"].dt.strftime("%Y-%m-%d").map(HOLIDAYS)
+    hol["Hour"] = hol["Timestamp"].dt.hour
+    order = list(HOLIDAYS.values())
+
+    def agg(keys):
+        t = (hol.groupby(["Holiday"] + keys)
+                .agg(Attempts=("LogEntry", "size"), Successful=("Success", "sum"))
+                .reset_index())
+        t["Successful"] = t["Successful"].astype(int)
+        t["Failed"] = t["Attempts"] - t["Successful"]
+        t["Holiday"] = pd.Categorical(t["Holiday"], order, ordered=True)
+        return t
+
+    by_user = agg(["UserName"]).sort_values(["Holiday", "Attempts", "UserName"],
+                                            ascending=[True, False, True])
+    by_country = agg(["Country"]).sort_values(["Holiday", "Attempts", "Country"],
+                                              ascending=[True, False, True])
+    by_hour = (hol.pivot_table(index="Hour", columns="Holiday", values="LogEntry",
+                               aggfunc="size", observed=False)
+                  .reindex(columns=order).reindex(range(24)).fillna(0).astype(int))
+    return by_user, by_country, by_hour
+
+
 def holiday_summary(log):
     """Logins on each closed holiday versus what an ordinary day would bring.
 
@@ -724,6 +781,7 @@ def holiday_summary(log):
             "PctOfBaseline": round(100 * att / b, 2),
             "USPctOfBaseline": round(100 * (att - foreign) / b, 2),
             "SundayReferenceAttempts": round(float(sunday), 2),
+            **holiday_detail(log, d),
         })
     return pd.DataFrame(rows)
 
@@ -816,6 +874,29 @@ def part5_holidays(log, F):
     F.kv("Users who logged in on all four closed holidays",
          ", ".join(hu.index[hu["ClosedHolidaysLoggedIn"] == len(h)]) or "none")
     F.table(hu.head(TOP_N), index=True)
+    F.h("Breakdown: who, where from, and when", 3)
+    F.p("Added because the summary alone shows Independence Day does not match the expectation "
+        "but not why. These break each closed holiday down by user, by country and by hour.")
+    by_user, by_country, by_hour = holiday_breakdowns(log)
+    by_user.to_csv(OUT / "holiday_breakdown_by_user.csv", index=False)
+    by_country.to_csv(OUT / "holiday_breakdown_by_country.csv", index=False)
+    by_hour.to_csv(OUT / "holiday_breakdown_by_hour.csv")
+    F.table(h[["Holiday", "DistinctUsernames", "DistinctIPs", "Countries", "TopCountry",
+               "TopCountryAttempts", "MostFailedUser", "MostFailedUserFailures",
+               "MostFailedUserShareOfFailures", "FailureRatePct", "BusiestHour",
+               "BusiestHourAttempts", "FirstAttempt", "LastAttempt"]])
+    F.h("Attempts by country on each closed holiday", 4)
+    bc = (by_country.pivot_table(index="Country", columns="Holiday", values="Attempts",
+                                 aggfunc="sum", observed=False)
+                    .reindex(columns=list(HOLIDAYS.values())).fillna(0).astype(int))
+    F.table(bc.loc[bc.sum(axis=1).sort_values(ascending=False).index], index=True)
+    F.h("Top 5 usernames by attempts on each closed holiday", 4)
+    F.table(by_user.groupby("Holiday", observed=True).head(5))
+    F.h("Attempts by hour of day on each closed holiday", 4)
+    F.table(by_hour[by_hour.sum(axis=1) > 0], index=True)
+    F.p("Breakdowns saved as `output/holiday_breakdown_by_user.csv`, "
+        "`output/holiday_breakdown_by_country.csv` and `output/holiday_breakdown_by_hour.csv`.")
+    F.p()
     F.p("Saved as `holiday_summary.csv` (with the baseline used) and "
         "`output/holiday_logins_by_user.csv`.")
 
