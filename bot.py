@@ -47,6 +47,16 @@ TRAVEL_DRIVE_MPH = 65         # sustained highway speed, no stops: fastest reali
 TRAVEL_FLIGHT_MPH = 500       # commercial jet cruising speed
 TRAVEL_FLIGHT_OVERHEAD_H = 3  # getting to/through/from airports
 
+US_STATES = {
+    "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut",
+    "Delaware", "District of Columbia", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois",
+    "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts",
+    "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada",
+    "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota",
+    "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina",
+    "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington",
+    "West Virginia", "Wisconsin", "Wyoming"}
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 OUT = ROOT / "output"
@@ -1073,23 +1083,193 @@ def part6_travel(log, F):
 # --------------------------------------------------------------------------
 # Part 7 — Extra raw material for independent exploration
 # --------------------------------------------------------------------------
-def part7_extra(log, F):
-    F.h("Part 7 — Additional raw material")
+def locations_without_employees(log, emp):
+    """Every country, and every U.S. state, with its login activity and employee presence.
+
+    The employee file has no location, so "where the company has employees" is measured
+    from the log: a location has employees if at least one employee username logged in
+    SUCCESSFULLY from there. A location with none has no employee presence.
+    """
+    l = log.assign(IsEmployee=log["UserName"].isin(emp["UserName"]))
+    l["EmpOK"] = l["IsEmployee"] & l["Success"]
+
+    def summarise(df, key):
+        t = df.groupby(key).agg(
+            Attempts=("LogEntry", "size"), Successful=("Success", "sum"),
+            Usernames=("UserName", "nunique"),
+            EmployeesWithSuccessfulLogin=("UserName", lambda u: int(df.loc[u.index][df.loc[u.index, "EmpOK"]]["UserName"].nunique())),
+            IPAddresses=("IPAddress", "nunique"),
+            FirstSeen=("Date", "min"), LastSeen=("Date", "max"),
+            TargetedUsernames=("UserName", lambda u: ", ".join(u.value_counts().index[:3])))
+        t["Successful"] = t["Successful"].astype(int)
+        t["Failed"] = t["Attempts"] - t["Successful"]
+        t["HasEmployees"] = t["EmployeesWithSuccessfulLogin"] > 0
+        t["FirstSeen"] = t["FirstSeen"].dt.strftime("%Y-%m-%d")
+        t["LastSeen"] = t["LastSeen"].dt.strftime("%Y-%m-%d")
+        return t.reset_index().sort_values(["HasEmployees", "Attempts", key], ascending=[True, False, True])
+
+    countries = summarise(l, "Country")
+    states = summarise(l[l["Country"] == "United States"], "State")
+    return countries, states
+
+
+def global_impossible_travel(log):
+    """Consecutive attempts by the same username, any country, that no traveller could make.
+
+    Flag when the two attempts are TRAVEL_MIN_MILES+ apart and the time between them is
+    shorter than flying there: TRAVEL_FLIGHT_OVERHEAD_H hours + distance / TRAVEL_FLIGHT_MPH.
+    """
+    s = log.sort_values(["UserName", "Timestamp", "LogEntry"])
+    g = s.groupby("UserName")
+    p = pd.DataFrame({
+        "UserName": s["UserName"],
+        "PrevLogEntry": g["LogEntry"].shift(), "PrevTimestamp": g["Timestamp"].shift(),
+        "PrevCountry": g["Country"].shift(), "PrevState": g["State"].shift(),
+        "PrevIPAddress": g["IPAddress"].shift(), "PrevLoginSuccess": g["LoginSuccess"].shift(),
+        "PrevLat": g["Latitude"].shift(), "PrevLon": g["Longitude"].shift(),
+        "LogEntry": s["LogEntry"], "Timestamp": s["Timestamp"], "Country": s["Country"],
+        "State": s["State"], "IPAddress": s["IPAddress"], "LoginSuccess": s["LoginSuccess"],
+        "Lat": s["Latitude"], "Lon": s["Longitude"],
+    }).dropna(subset=["PrevLogEntry"])
+    p["DistanceMiles"] = haversine_miles(p["PrevLat"], p["PrevLon"], p["Lat"], p["Lon"]).round(1)
+    p["ElapsedMinutes"] = ((p["Timestamp"] - p["PrevTimestamp"]).dt.total_seconds() / 60).round(1)
+    p["FlightMinutesNeeded"] = (60 * (TRAVEL_FLIGHT_OVERHEAD_H + p["DistanceMiles"] / TRAVEL_FLIGHT_MPH)).round(1)
+    p["ImpliedMPH"] = (p["DistanceMiles"] / (p["ElapsedMinutes"] / 60).replace(0, np.nan)).round(1)
+    p["SameDay"] = p["PrevTimestamp"].dt.date == p["Timestamp"].dt.date
+    f = p[(p["DistanceMiles"] >= TRAVEL_MIN_MILES) & (p["ElapsedMinutes"] < p["FlightMinutesNeeded"])].copy()
+    f["PrevLogEntry"] = f["PrevLogEntry"].astype(int)
+    f["PrevDate"] = f["PrevTimestamp"].dt.strftime("%Y-%m-%d")
+    f["PrevTime"] = f["PrevTimestamp"].dt.strftime("%H:%M:%S")
+    f["Date"] = f["Timestamp"].dt.strftime("%Y-%m-%d")
+    f["Time"] = f["Timestamp"].dt.strftime("%H:%M:%S")
+    cols = ["UserName", "PrevLogEntry", "PrevDate", "PrevTime", "PrevCountry", "PrevState",
+            "PrevIPAddress", "PrevLoginSuccess", "LogEntry", "Date", "Time", "Country", "State",
+            "IPAddress", "LoginSuccess", "DistanceMiles", "ElapsedMinutes", "FlightMinutesNeeded",
+            "ImpliedMPH", "SameDay"]
+    return f[cols].sort_values(["UserName", "PrevDate", "PrevTime"]).reset_index(drop=True)
+
+
+def ip_sharing(log, emp):
+    """Usernames per IP address, and IP addresses per username, with failure rates."""
+    ip = (log.groupby("IPAddress")
+             .agg(Usernames=("UserName", "nunique"), Attempts=("LogEntry", "size"),
+                  Successful=("Success", "sum"), Country=("Country", "first"),
+                  State=("State", "first"), Countries=("Country", "nunique"))
+             .reset_index())
+    ip["Successful"] = ip["Successful"].astype(int)
+    ip["FailureRatePct"] = (100 * (1 - ip["Successful"] / ip["Attempts"])).round(2)
+    ip = ip.sort_values(["Usernames", "Attempts", "IPAddress"], ascending=[False, False, True])
+    us = (log.groupby("UserName")
+             .agg(IPAddresses=("IPAddress", "nunique"), Attempts=("LogEntry", "size"),
+                  Successful=("Success", "sum"), Countries=("Country", "nunique"),
+                  ForeignIPs=("IPAddress", lambda x: int(log.loc[x.index][log.loc[x.index, "Country"] != "United States"]["IPAddress"].nunique())))
+             .reset_index())
+    us["Successful"] = us["Successful"].astype(int)
+    us["FailureRatePct"] = (100 * (1 - us["Successful"] / us["Attempts"])).round(2)
+    us["IsEmployee"] = us["UserName"].isin(emp["UserName"])
+    us = us.sort_values(["IPAddresses", "UserName"], ascending=[False, True])
+    return ip, us
+
+
+def part7_own(log, emp, F):
+    F.h("Part 7 — Our own checks")
+
+    # 1. Locations with no employees ------------------------------------------------
+    F.h("7a. Logins from places where the company has no employees", 3)
+    F.p("The employee file has no locations, so a place counts as having employees if at "
+        "least one employee username logged in **successfully** from it.")
+    countries, states = locations_without_employees(log, emp)
+    countries.to_csv(OUT / "part7_locations_by_country.csv", index=False)
+    states.to_csv(OUT / "part7_locations_by_us_state.csv", index=False)
+    none_c = countries[~countries["HasEmployees"]]
+    F.kv("Countries in the log", fmt(len(countries)))
+    F.kv("Countries with no employees", f"{fmt(len(none_c))} — {fmt(int(none_c['Attempts'].sum()))} "
+         f"attempts, {fmt(int(none_c['Successful'].sum()))} successful")
+    F.kv("U.S. states in the log", fmt(len(states)))
+    F.kv("U.S. states with no employees", fmt(int((~states["HasEmployees"]).sum())))
+    nonstd = sorted(set(states["State"]) - US_STATES)
+    F.kv("U.S. 'State' values that are not a state or D.C.", ", ".join(nonstd) or "none")
+    F.kv("Usernames behind the no-employee-country attempts",
+         ", ".join(f"{u} ({fmt(n)})" for u, n in
+                   log[log["Country"].isin(none_c["Country"])]["UserName"].value_counts().items()))
+    F.table(none_c.drop(columns=["HasEmployees"]).head(TOP_N))
+    F.p(f"Top {TOP_N} shown. All countries: `output/part7_locations_by_country.csv`; U.S. states: "
+        "`output/part7_locations_by_us_state.csv`.")
+
+    # 2. Impossible travel (any country) ---------------------------------------------
+    F.h("7b. Impossible travel — any country", 3)
+    F.p(f"Consecutive attempts by the same username, in any country, at least {TRAVEL_MIN_MILES} "
+        f"miles apart with less time between them than a flight would take "
+        f"({TRAVEL_FLIGHT_OVERHEAD_H} h of airport time + {TRAVEL_FLIGHT_MPH} mph). Unlike Part 6, "
+        "foreign attempts are included and the test is *impossible even by air*.")
+    it = global_impossible_travel(log)
+    it.to_csv(OUT / "part7_impossible_travel.csv", index=False)
+    F.kv("Pairs flagged", fmt(len(it)))
+    F.kv("...on the same day", fmt(int(it["SameDay"].sum())))
+    F.kv("...between two different countries", fmt(int((it["PrevCountry"] != it["Country"]).sum())))
+    if len(it):
+        F.kv("Median minutes between the two attempts", f"{it['ElapsedMinutes'].median():.1f}")
+        F.kv("Median distance", f"{it['DistanceMiles'].median():,.0f} miles")
+        by = (it.groupby("UserName")
+                .agg(Pairs=("LogEntry", "size"), SameDay=("SameDay", "sum"),
+                     MedianMinutes=("ElapsedMinutes", "median"), MaxMiles=("DistanceMiles", "max"),
+                     SuccessfulAfterJump=("LoginSuccess", lambda x: int((x == "Success").sum())))
+                .sort_values("Pairs", ascending=False))
+        by["SameDay"] = by["SameDay"].astype(int)
+        F.table(by, index=True)
+        single = it[it["UserName"].map(it["UserName"].value_counts()) <= 3]
+        if len(single):
+            F.p("Users with only a few flagged pairs:")
+            F.table(single[["UserName", "PrevDate", "PrevTime", "PrevCountry", "PrevState",
+                            "PrevLoginSuccess", "Date", "Time", "Country", "State",
+                            "LoginSuccess", "DistanceMiles", "ElapsedMinutes",
+                            "FlightMinutesNeeded"]])
+    F.p("Full list: `output/part7_impossible_travel.csv`")
+
+    # 3. IP sharing -----------------------------------------------------------------
+    F.h("7c. One IP used by many usernames / one username from many IPs", 3)
+    ip, us = ip_sharing(log, emp)
+    ip.to_csv(OUT / "part7_usernames_per_ip.csv", index=False)
+    us.to_csv(OUT / "part7_ips_per_username.csv", index=False)
+    med = float(us["IPAddresses"].median())
+    typical_max = int(us.loc[us["IPAddresses"] <= 2 * med, "IPAddresses"].max())
+    F.kv("IP addresses in the log", fmt(len(ip)))
+    F.kv("IPs used by exactly one username", fmt(int((ip["Usernames"] == 1).sum())))
+    big = ip[ip["Usernames"] >= 100]
+    F.kv("IPs used by 100+ usernames",
+         f"{len(big)} — all in {', '.join(big['State'].unique())}, failure rates "
+         f"{big['FailureRatePct'].min():.2f}–{big['FailureRatePct'].max():.2f}% (overall "
+         f"{failed_login_percentage(log):.2f}%)")
+    F.kv("IPs with a 100% failure rate", f"{fmt(int((ip['FailureRatePct'] == 100).sum()))} "
+         f"(countries: {', '.join(sorted(ip.loc[ip['FailureRatePct'] == 100, 'Country'].unique())[:6])}…)")
+    F.kv("U.S. IPs with a 100% failure rate", fmt(int(((ip["FailureRatePct"] == 100) & (ip["Country"] == "United States")).sum())))
+    F.kv("IPs that appear in more than one country", fmt(int((ip["Countries"] > 1).sum())))
+    bins = pd.cut(ip["Usernames"], [0, 1, 2, 5, 10, 50, 100, 1000],
+                  labels=["1", "2", "3–5", "6–10", "11–50", "51–100", "100+"])
+    dist = (ip.groupby(bins, observed=False)
+              .agg(IPs=("IPAddress", "size"), Attempts=("Attempts", "sum"),
+                   Successful=("Successful", "sum")))
+    dist["FailureRatePct"] = (100 * (1 - dist["Successful"] / dist["Attempts"])).round(2)
+    dist.index.name = "Usernames per IP"
+    F.table(dist, index=True)
+    F.p()
+    F.kv("Median IP addresses per username", f"{med:.0f}")
+    F.kv("Most IPs used by any ordinary username", fmt(typical_max))
+    outl = us[us["IPAddresses"] > 2 * med]
+    F.kv(f"Usernames with more than twice the median ({2 * med:.0f}+ IPs)", fmt(len(outl)))
+    F.table(outl[["UserName", "IsEmployee", "IPAddresses", "ForeignIPs", "Countries",
+                  "Attempts", "Successful", "FailureRatePct"]])
+    F.p("Full lists: `output/part7_usernames_per_ip.csv`, `output/part7_ips_per_username.csv`")
+
+    # Context: hour of day
     hours = log["Timestamp"].dt.hour
     hr = log.groupby(hours).agg(Attempts=("LogEntry", "size"), Successes=("Success", "sum"))
     hr.index.name = "Hour"
     hr["Successes"] = hr["Successes"].astype(int)
     hr["FailureRate"] = (1 - hr["Successes"] / hr["Attempts"]).round(4)
     hr.to_csv(OUT / "logins_by_hour.csv")
-    F.h("Attempts by hour of day", 3)
+    F.h("Context: attempts by hour of day", 3)
     F.table(hr, index=True)
-
-    ip = (log.groupby("IPAddress").agg(Users=("UserName", "nunique"), Attempts=("LogEntry", "size"),
-                                       Country=("Country", "first"))
-          .sort_values("Users", ascending=False))
-    ip.to_csv(OUT / "ip_address_summary.csv")
-    F.h("IP addresses used by the most distinct usernames", 3)
-    F.table(ip.head(TOP_N), index=True)
 
 
 # --------------------------------------------------------------------------
@@ -1114,7 +1294,7 @@ def main():
     part4_deleted(log, F)
     part5_holidays(log, F)
     part6_travel(log, F)
-    part7_extra(log, F)
+    part7_own(log, emp, F)
 
     F.write(FACTS)
     print(f"Wrote {FACTS.name} and {len(list(OUT.iterdir()))} files in {OUT.name}/")

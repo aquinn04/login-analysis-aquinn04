@@ -1,0 +1,21 @@
+State,Attempts,Successful,Usernames,EmployeesWithSuccessfulLogin,IPAddresses,FirstSeen,LastSeen,TargetedUsernames,Failed,HasEmployees
+Illinois,947074,767794,357,357,117,2022-05-01,2022-11-30,"CGonnin6, BMacLleese55, SBenito53",179280,True
+Utah,123049,98960,41,41,19,2022-05-01,2022-11-30,"GWhitelock12, CFilyakov36, PSpadazzi8",24089,True
+California,67977,54237,19,19,44,2022-05-01,2022-11-30,"GEmons23, NLax62, GBuxton45",13740,True
+Kansas,27894,24115,12,12,18,2022-05-02,2022-11-30,"AFysh87, GSparsholt49, IGhelardoni30",3779,True
+New Jersey,24572,19466,12,12,18,2022-05-01,2022-11-30,"ANewbury32, CStanett70, MKid2",5106,True
+District of Columbia,19745,15118,6,6,14,2022-05-02,2022-11-30,"AAkett29, HJosephson14, CMaryin48",4627,True
+Michigan,14858,11253,7,7,19,2022-05-02,2022-11-30,"FGoult65, AMilington67, JGuerra86",3605,True
+Minnesota,11096,8980,6,6,18,2022-05-01,2022-11-30,"MAlsina51, PGullefant29, GFancourt97",2116,True
+Texas,9284,7318,3,3,18,2022-05-02,2022-11-30,"ATippett11, RBearcock4, BMeech63",1966,True
+Washington,7154,5179,2,2,17,2022-05-01,2022-11-30,"BYallop25, LWaller-Bridge70",1975,True
+Missouri,5887,4781,4,4,13,2022-05-02,2022-11-30,"JHulburt56, ABruckmann49, BMillan66",1106,True
+Massachusetts,5869,4526,3,3,18,2022-05-02,2022-11-30,"HPenella98, MGolland10, MBrion74",1343,True
+Pennsylvania,4537,3777,2,2,11,2022-05-04,2022-11-30,"DSketch54, UWoolward96",760,True
+Maryland,4173,3188,6,6,5,2022-05-02,2022-11-29,"AAkett29, HJosephson14, CMaryin48",985,True
+Florida,2681,1940,1,1,17,2022-05-02,2022-11-30,IStiddard11,741,True
+Colorado,2224,1458,2,2,16,2022-05-01,2022-11-30,"PExcell8, AFilon70",766,True
+Connecticut,2118,1612,10,10,7,2022-05-04,2022-11-30,"HPenella98, MKid2, MHawkes38",506,True
+Arizona,1594,1490,1,1,17,2022-05-02,2022-11-30,SEager35,104,True
+Delaware,530,465,2,2,1,2022-05-09,2022-11-21,"UWoolward96, DSketch54",65,True
+Denver,143,88,2,2,1,2022-05-05,2022-10-28,"PExcell8, AFilon70",55,True

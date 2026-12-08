@@ -1,0 +1,45 @@
+Country,Attempts,Successful,Usernames,EmployeesWithSuccessfulLogin,IPAddresses,FirstSeen,LastSeen,TargetedUsernames,Failed,HasEmployees
+North Korea,8444,0,1,0,100,2022-07-04,2022-07-04,EJeanneau51,8444,False
+China,220,0,1,0,59,2022-05-01,2022-11-30,Admin,220,False
+Canada,168,0,1,0,43,2022-05-02,2022-11-30,Admin,168,False
+Germany,159,0,1,0,39,2022-05-02,2022-11-30,Admin,159,False
+United Kingdom,96,0,1,0,23,2022-05-02,2022-11-27,Admin,96,False
+Taiwan,63,0,1,0,17,2022-05-02,2022-11-28,Admin,63,False
+Australia,56,0,1,0,14,2022-05-11,2022-11-28,Admin,56,False
+Hong Kong S.A.R.,55,0,1,0,13,2022-05-03,2022-11-29,Admin,55,False
+South Korea,51,0,1,0,12,2022-05-03,2022-11-29,Admin,51,False
+Netherlands,42,0,1,0,11,2022-05-02,2022-11-30,Admin,42,False
+Italy,40,0,1,0,11,2022-05-04,2022-11-30,Admin,40,False
+India,39,0,1,0,11,2022-05-03,2022-11-30,Admin,39,False
+Japan,32,0,1,0,8,2022-05-02,2022-11-30,Admin,32,False
+Belgium,31,0,1,0,7,2022-05-19,2022-11-23,Admin,31,False
+Colombia,21,0,1,0,5,2022-05-03,2022-11-30,Admin,21,False
+Switzerland,20,0,1,0,6,2022-05-11,2022-11-16,Admin,20,False
+Israel,18,0,1,0,4,2022-05-09,2022-11-29,Admin,18,False
+Mexico,17,0,1,0,4,2022-05-10,2022-11-30,Admin,17,False
+Spain,16,0,1,0,6,2022-05-10,2022-11-23,Admin,16,False
+Thailand,13,0,1,0,4,2022-05-10,2022-11-23,Admin,13,False
+Turkey,13,0,1,0,3,2022-05-02,2022-11-14,Admin,13,False
+Sweden,10,0,1,0,4,2022-06-21,2022-11-19,Admin,10,False
+France,9,0,1,0,2,2022-05-02,2022-11-30,Admin,9,False
+New Zealand,9,0,1,0,3,2022-06-13,2022-11-04,Admin,9,False
+Austria,8,0,1,0,1,2022-08-02,2022-11-02,Admin,8,False
+Finland,6,0,1,0,1,2022-05-06,2022-11-30,Admin,6,False
+Russia,6,0,1,0,2,2022-06-02,2022-10-04,Admin,6,False
+Brazil,5,0,1,0,1,2022-08-02,2022-11-12,Admin,5,False
+Greece,5,0,1,0,1,2022-05-03,2022-11-22,Admin,5,False
+Kenya,5,0,1,0,1,2022-05-25,2022-11-22,Admin,5,False
+Malaysia,5,0,1,0,1,2022-05-05,2022-09-08,Admin,5,False
+Norway,5,0,1,0,2,2022-06-01,2022-11-21,Admin,5,False
+Trinidad and Tobago,5,0,1,0,1,2022-05-10,2022-11-14,Admin,5,False
+Bahamas,4,0,1,0,1,2022-05-26,2022-09-20,Admin,4,False
+Costa Rica,4,0,1,0,1,2022-05-19,2022-11-14,Admin,4,False
+Czechia,4,0,1,0,1,2022-05-02,2022-11-15,Admin,4,False
+Guatemala,4,0,1,0,1,2022-05-26,2022-10-21,Admin,4,False
+Ireland,4,0,1,0,1,2022-07-07,2022-11-15,Admin,4,False
+Uruguay,4,0,1,0,1,2022-08-16,2022-11-23,Admin,4,False
+Chile,2,0,1,0,1,2022-05-17,2022-07-05,Admin,2,False
+Denmark,1,0,1,0,1,2022-11-11,2022-11-11,Admin,1,False
+Philippines,1,0,1,0,1,2022-11-21,2022-11-21,Admin,1,False
+Vietnam,1,0,1,0,1,2022-06-13,2022-06-13,Admin,1,False
+United States,1282459,1035745,471,471,408,2022-05-01,2022-11-30,"GEmons23, CGonnin6, GWhitelock12",246714,True

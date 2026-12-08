@@ -1,0 +1,1077 @@
+UserName,PrevLogEntry,PrevDate,PrevTime,PrevCountry,PrevState,PrevIPAddress,PrevLoginSuccess,LogEntry,Date,Time,Country,State,IPAddress,LoginSuccess,DistanceMiles,ElapsedMinutes,FlightMinutesNeeded,ImpliedMPH,SameDay
+Admin,5042681,2022-05-02,07:07:53,United Kingdom,England,80.168.129.226,Failure,5042905,2022-05-02,08:01:11,Czechia,Prague,94.112.192.132,Failure,643.9,53.3,257.3,724.8,True
+Admin,5042905,2022-05-02,08:01:11,Czechia,Prague,94.112.192.132,Failure,5043270,2022-05-02,08:50:38,China,Minhang District,101.88.93.53,Failure,5275.3,49.4,813.0,6407.2,True
+Admin,5043270,2022-05-02,08:50:38,China,Minhang District,101.88.93.53,Failure,5044292,2022-05-02,09:52:54,France,Brittany,81.53.79.207,Failure,5932.0,62.3,891.8,5713.0,True
+Admin,5044292,2022-05-02,09:52:54,France,Brittany,81.53.79.207,Failure,5045478,2022-05-02,11:01:20,Germany,Lower Saxony,62.225.70.231,Failure,606.8,68.4,252.8,532.3,True
+Admin,5045478,2022-05-02,11:01:20,Germany,Lower Saxony,62.225.70.231,Failure,5045525,2022-05-02,11:03:58,Taiwan,Kaohsiung City,220.142.48.215,Failure,5773.6,2.6,872.8,133236.9,True
+Admin,5045525,2022-05-02,11:03:58,Taiwan,Kaohsiung City,220.142.48.215,Failure,5046126,2022-05-02,11:39:41,Netherlands,North Holland,83.81.21.208,Failure,5983.0,35.7,898.0,10055.5,True
+Admin,5046126,2022-05-02,11:39:41,Netherlands,North Holland,83.81.21.208,Failure,5047187,2022-05-02,12:37:47,United Kingdom,England,80.176.134.49,Failure,207.6,58.1,204.9,214.4,True
+Admin,5047187,2022-05-02,12:37:47,United Kingdom,England,80.176.134.49,Failure,5049234,2022-05-02,14:43:24,China,Mianyang City,171.93.231.199,Failure,5105.3,125.6,792.6,2438.8,True
+Admin,5049234,2022-05-02,14:43:24,China,Mianyang City,171.93.231.199,Failure,5049742,2022-05-02,15:27:44,Japan,Tokyo,113.37.212.112,Failure,2038.5,44.3,424.6,2760.9,True
+Admin,5049742,2022-05-02,15:27:44,Japan,Tokyo,113.37.212.112,Failure,5050090,2022-05-02,16:07:11,Canada,Alberta,136.159.215.39,Failure,4960.3,39.4,775.2,7553.8,True
+Admin,5050090,2022-05-02,16:07:11,Canada,Alberta,136.159.215.39,Failure,5050259,2022-05-02,16:34:36,Turkey,Ankara Province,139.179.93.203,Failure,5842.1,27.4,881.1,12792.9,True
+Admin,5050259,2022-05-02,16:34:36,Turkey,Ankara Province,139.179.93.203,Failure,5050490,2022-05-02,17:47:38,Taiwan,Kaohsiung City,218.166.226.155,Failure,5103.5,73.0,792.4,4194.7,True
+Admin,5050490,2022-05-02,17:47:38,Taiwan,Kaohsiung City,218.166.226.155,Failure,5051035,2022-05-03,07:53:22,Canada,British Columbia,137.82.163.131,Failure,6127.5,845.7,915.3,434.7,False
+Admin,5051035,2022-05-03,07:53:22,Canada,British Columbia,137.82.163.131,Failure,5051831,2022-05-03,09:10:40,Canada,Quebec,70.29.204.218,Failure,2280.1,77.3,453.6,1769.8,True
+Admin,5051831,2022-05-03,09:10:40,Canada,Quebec,70.29.204.218,Failure,5052179,2022-05-03,09:41:21,Hong Kong S.A.R.,Hong Kong Island,137.189.75.126,Failure,7724.1,30.7,1106.9,15096.0,True
+Admin,5052179,2022-05-03,09:41:21,Hong Kong S.A.R.,Hong Kong Island,137.189.75.126,Failure,5052802,2022-05-03,10:20:23,South Korea,Hwaseong-si,221.153.1.186,Failure,1279.0,39.0,333.5,1967.7,True
+Admin,5052802,2022-05-03,10:20:23,South Korea,Hwaseong-si,221.153.1.186,Failure,5053127,2022-05-03,10:44:00,Greece,Attica,79.129.45.200,Failure,5303.1,23.6,816.4,13482.5,True
+Admin,5053127,2022-05-03,10:44:00,Greece,Attica,79.129.45.200,Failure,5053408,2022-05-03,11:03:11,Germany,Hesse,83.136.73.85,Failure,1118.9,19.2,314.3,3496.6,True
+Admin,5053408,2022-05-03,11:03:11,Germany,Hesse,83.136.73.85,Failure,5053525,2022-05-03,11:11:03,Canada,Ontario,184.151.37.208,Failure,3921.4,7.9,650.6,29782.8,True
+Admin,5053525,2022-05-03,11:11:03,Canada,Ontario,184.151.37.208,Failure,5054197,2022-05-03,11:58:55,Colombia,Bogota,152.201.8.70,Failure,2750.8,47.9,510.1,3445.7,True
+Admin,5054197,2022-05-03,11:58:55,Colombia,Bogota,152.201.8.70,Failure,5055709,2022-05-03,13:54:40,India,Mumbai,49.36.20.166,Failure,9657.7,115.8,1338.9,5004.0,True
+Admin,5055709,2022-05-03,13:54:40,India,Mumbai,49.36.20.166,Failure,5056737,2022-05-03,15:16:12,Netherlands,North Holland,80.57.99.254,Failure,4257.7,81.5,690.9,3134.5,True
+Admin,5056737,2022-05-03,15:16:12,Netherlands,North Holland,80.57.99.254,Failure,5057297,2022-05-03,16:15:05,China,Gongshu District,210.32.9.175,Failure,5524.4,58.9,842.9,5627.6,True
+Admin,5057297,2022-05-03,16:15:05,China,Gongshu District,210.32.9.175,Failure,5058515,2022-05-03,20:52:25,Germany,Hesse,80.226.24.2,Failure,5438.1,277.3,832.6,1176.7,True
+Admin,5063108,2022-05-04,13:05:28,United Kingdom,England,5.67.194.149,Failure,5063159,2022-05-04,13:07:54,Taiwan,Taichung,114.33.67.118,Failure,6118.6,2.4,914.2,152965.0,True
+Admin,5063159,2022-05-04,13:07:54,Taiwan,Taichung,114.33.67.118,Failure,5065530,2022-05-04,16:54:29,United Kingdom,England,195.82.39.15,Failure,6102.9,226.6,912.3,1615.9,True
+Admin,5065530,2022-05-04,16:54:29,United Kingdom,England,195.82.39.15,Failure,5065953,2022-05-04,18:01:45,India,Mumbai,27.106.87.198,Failure,4471.5,67.3,716.6,3986.5,True
+Admin,5068281,2022-05-05,09:49:21,Italy,Basilicata,2.199.65.201,Failure,5069082,2022-05-05,10:40:39,China,Shanghai,210.13.73.186,Failure,5576.1,51.3,849.1,6521.8,True
+Admin,5069082,2022-05-05,10:40:39,China,Shanghai,210.13.73.186,Failure,5069493,2022-05-05,11:10:05,Hong Kong S.A.R.,Hong Kong Island,143.89.57.80,Failure,752.4,29.4,270.3,1535.5,True
+Admin,5069493,2022-05-05,11:10:05,Hong Kong S.A.R.,Hong Kong Island,143.89.57.80,Failure,5069810,2022-05-05,11:33:10,Turkey,Aegean Region,88.250.194.3,Failure,5122.2,23.1,794.7,13304.4,True
+Admin,5069810,2022-05-05,11:33:10,Turkey,Aegean Region,88.250.194.3,Failure,5070014,2022-05-05,11:48:37,Hong Kong S.A.R.,Hong Kong Island,61.15.97.100,Failure,5122.2,15.4,794.7,19956.6,True
+Admin,5070014,2022-05-05,11:48:37,Hong Kong S.A.R.,Hong Kong Island,61.15.97.100,Failure,5071408,2022-05-05,13:26:08,Taiwan,Taipei,203.66.65.134,Failure,504.6,97.5,240.6,310.5,True
+Admin,5071408,2022-05-05,13:26:08,Taiwan,Taipei,203.66.65.134,Failure,5071562,2022-05-05,13:37:35,South Korea,Seoul,14.39.48.5,Failure,924.4,11.4,290.9,4865.3,True
+Admin,5071562,2022-05-05,13:37:35,South Korea,Seoul,14.39.48.5,Failure,5072335,2022-05-05,14:35:08,Canada,Ontario,142.1.14.104,Failure,6584.4,57.6,970.1,6858.7,True
+Admin,5072335,2022-05-05,14:35:08,Canada,Ontario,142.1.14.104,Failure,5073003,2022-05-05,15:36:37,Malaysia,Selangor,175.143.254.119,Failure,9211.2,61.5,1285.3,8986.5,True
+Admin,5073003,2022-05-05,15:36:37,Malaysia,Selangor,175.143.254.119,Failure,5073077,2022-05-05,15:44:53,Japan,Chiyoda,103.68.223.227,Failure,3318.9,8.3,578.3,23992.0,True
+Admin,5073077,2022-05-05,15:44:53,Japan,Chiyoda,103.68.223.227,Failure,5073146,2022-05-05,15:52:34,Netherlands,South Holland,130.115.196.237,Failure,5808.7,7.7,877.0,45262.6,True
+Admin,5073146,2022-05-05,15:52:34,Netherlands,South Holland,130.115.196.237,Failure,5074386,2022-05-05,19:28:59,China,Hong Kong Island,203.218.249.92,Failure,5796.0,216.4,875.5,1607.0,True
+Admin,5075834,2022-05-06,09:05:07,India,Mumbai,27.106.50.153,Failure,5077173,2022-05-06,10:41:33,Canada,Nunavut,205.150.123.10,Failure,6937.4,96.4,1012.5,4317.9,True
+Admin,5077173,2022-05-06,10:41:33,Canada,Nunavut,205.150.123.10,Failure,5077436,2022-05-06,10:58:07,China,Hong Kong Island,112.118.190.83,Failure,6518.7,16.6,962.2,23561.6,True
+Admin,5079028,2022-05-06,12:43:58,China,Hong Kong Island,43.245.222.13,Failure,5079051,2022-05-06,12:45:00,Italy,Lombardy,193.205.23.67,Failure,5810.5,1.0,877.3,348630.0,True
+Admin,5079051,2022-05-06,12:45:00,Italy,Lombardy,193.205.23.67,Failure,5079120,2022-05-06,12:49:47,China,Zhengzhou,47.57.9.78,Failure,5168.9,4.8,800.3,64611.2,True
+Admin,5079120,2022-05-06,12:49:47,China,Zhengzhou,47.57.9.78,Failure,5079284,2022-05-06,13:01:56,Germany,Hesse,80.226.24.2,Failure,4963.1,12.2,775.6,24408.7,True
+Admin,5079284,2022-05-06,13:01:56,Germany,Hesse,80.226.24.2,Failure,5082187,2022-05-06,17:37:52,Finland,Mainland Finland,128.214.103.59,Failure,883.9,275.9,286.1,192.2,True
+Admin,5087902,2022-05-09,10:23:55,China,Minhang District,180.158.55.145,Failure,5088037,2022-05-09,10:32:24,Israel,Center District,109.186.173.236,Failure,4933.3,8.5,772.0,34823.3,True
+Admin,5088037,2022-05-09,10:32:24,Israel,Center District,109.186.173.236,Failure,5089030,2022-05-09,11:41:46,China,Hong Kong Island,58.152.172.126,Failure,4810.4,69.4,757.2,4158.8,True
+Admin,5089030,2022-05-09,11:41:46,China,Hong Kong Island,58.152.172.126,Failure,5089328,2022-05-09,11:59:34,Canada,Alberta,142.244.202.238,Failure,6478.1,17.8,957.4,21836.3,True
+Admin,5089328,2022-05-09,11:59:34,Canada,Alberta,142.244.202.238,Failure,5093007,2022-05-09,17:40:18,Germany,North Rhine-Westphalia,195.49.224.20,Failure,4418.4,340.7,710.2,778.1,True
+Admin,5093007,2022-05-09,17:40:18,Germany,North Rhine-Westphalia,195.49.224.20,Failure,5093374,2022-05-09,18:56:03,United Kingdom,England,5.67.194.149,Failure,306.6,75.8,216.8,242.7,True
+Admin,5093374,2022-05-09,18:56:03,United Kingdom,England,5.67.194.149,Failure,5094515,2022-05-10,08:27:44,Thailand,Bangkok,49.49.234.141,Failure,5934.8,811.7,892.2,438.7,False
+Admin,5094515,2022-05-10,08:27:44,Thailand,Bangkok,49.49.234.141,Failure,5095649,2022-05-10,09:54:12,Germany,Bavaria,141.13.2.149,Failure,5478.3,86.5,837.4,3800.0,True
+Admin,5095649,2022-05-10,09:54:12,Germany,Bavaria,141.13.2.149,Failure,5096359,2022-05-10,10:39:17,Israel,Tel Aviv District,132.66.237.152,Failure,1736.8,45.1,388.4,2310.6,True
+Admin,5096359,2022-05-10,10:39:17,Israel,Tel Aviv District,132.66.237.152,Failure,5096639,2022-05-10,10:58:04,Germany,Bavaria,88.217.180.117,Failure,1642.0,18.8,377.0,5240.4,True
+Admin,5096639,2022-05-10,10:58:04,Germany,Bavaria,88.217.180.117,Failure,5097384,2022-05-10,11:50:11,Trinidad and Tobago,San Fernando,190.83.174.123,Failure,4909.1,52.1,769.1,5653.5,True
+Admin,5097384,2022-05-10,11:50:11,Trinidad and Tobago,San Fernando,190.83.174.123,Failure,5098251,2022-05-10,12:48:52,Colombia,Bogotá,186.28.38.43,Failure,947.8,58.7,293.7,968.8,True
+Admin,5098251,2022-05-10,12:48:52,Colombia,Bogotá,186.28.38.43,Failure,5099173,2022-05-10,14:06:09,China,Hong Kong Island,18.163.121.207,Failure,10495.4,77.3,1439.4,8146.5,True
+Admin,5099173,2022-05-10,14:06:09,China,Hong Kong Island,18.163.121.207,Failure,5100306,2022-05-10,16:04:08,Spain,Catalonia,193.145.56.241,Failure,6254.1,118.0,930.5,3180.1,True
+Admin,5100306,2022-05-10,16:04:08,Spain,Catalonia,193.145.56.241,Failure,5100484,2022-05-10,16:30:50,United Kingdom,England,129.67.118.148,Failure,733.3,26.7,268.0,1647.9,True
+Admin,5100484,2022-05-10,16:30:50,United Kingdom,England,129.67.118.148,Failure,5100759,2022-05-10,17:10:24,Germany,North Rhine-Westphalia,46.114.107.128,Failure,358.2,39.6,223.0,542.7,True
+Admin,5100759,2022-05-10,17:10:24,Germany,North Rhine-Westphalia,46.114.107.128,Failure,5100887,2022-05-10,17:31:59,Mexico,Ciudad de México,200.52.70.146,Failure,5847.3,21.6,881.7,16242.5,True
+Admin,5100887,2022-05-10,17:31:59,Mexico,Ciudad de México,200.52.70.146,Failure,5101791,2022-05-10,22:09:10,China,Hong Kong Island,18.163.121.207,Failure,8782.6,277.2,1233.9,1901.0,True
+Admin,5101791,2022-05-10,22:09:10,China,Hong Kong Island,18.163.121.207,Failure,5102094,2022-05-11,07:08:16,Australia,New South Wales,54.66.185.187,Failure,4580.9,539.1,729.7,509.8,False
+Admin,5102094,2022-05-11,07:08:16,Australia,New South Wales,54.66.185.187,Failure,5102751,2022-05-11,08:58:04,China,Gongshu District,210.32.9.242,Failure,4873.5,109.8,764.8,2663.1,True
+Admin,5102751,2022-05-11,08:58:04,China,Gongshu District,210.32.9.242,Failure,5103541,2022-05-11,09:53:02,Hong Kong S.A.R.,Hong Kong Island,137.189.74.24,Failure,666.8,55.0,260.0,727.4,True
+Admin,5103541,2022-05-11,09:53:02,Hong Kong S.A.R.,Hong Kong Island,137.189.74.24,Failure,5103689,2022-05-11,10:01:58,Malaysia,Selangor,175.143.254.119,Failure,1574.2,8.9,368.9,10612.6,True
+Admin,5103689,2022-05-11,10:01:58,Malaysia,Selangor,175.143.254.119,Failure,5108470,2022-05-11,16:09:37,Germany,Hesse,165.225.72.119,Failure,6147.6,367.6,917.7,1003.4,True
+Admin,5108470,2022-05-11,16:09:37,Germany,Hesse,165.225.72.119,Failure,5108559,2022-05-11,16:22:03,Switzerland,Vaud,85.3.14.59,Failure,353.7,12.4,222.4,1711.5,True
+Admin,5108559,2022-05-11,16:22:03,Switzerland,Vaud,85.3.14.59,Failure,5108600,2022-05-11,16:26:25,China,Hong Kong Island,203.218.249.92,Failure,5889.2,4.4,886.7,80307.3,True
+Admin,5108600,2022-05-11,16:26:25,China,Hong Kong Island,203.218.249.92,Failure,5109668,2022-05-11,21:17:17,Italy,Lombardy,193.205.23.67,Failure,5810.5,290.9,877.3,1198.5,True
+Admin,5109668,2022-05-11,21:17:17,Italy,Lombardy,193.205.23.67,Failure,5109685,2022-05-11,21:31:21,China,Minhang District,101.94.188.193,Failure,5660.1,14.1,859.2,24085.5,True
+Admin,5111045,2022-05-12,09:23:00,South Korea,Seoul,14.39.48.5,Failure,5111564,2022-05-12,10:02:25,Hong Kong S.A.R.,Hong Kong Island,158.182.91.121,Failure,1304.6,39.4,336.6,1986.7,True
+Admin,5111564,2022-05-12,10:02:25,Hong Kong S.A.R.,Hong Kong Island,158.182.91.121,Failure,5112443,2022-05-12,11:00:59,China,Xicheng District,117.65.76.9,Failure,1226.2,58.6,327.1,1255.5,True
+Admin,5112443,2022-05-12,11:00:59,China,Xicheng District,117.65.76.9,Failure,5114938,2022-05-12,14:08:09,China,Shanghai,61.170.220.7,Failure,675.1,187.2,261.0,216.4,True
+Admin,5114938,2022-05-12,14:08:09,China,Shanghai,61.170.220.7,Failure,5115191,2022-05-12,14:30:54,Canada,Ontario,174.113.249.101,Failure,7110.4,22.8,1033.2,18711.6,True
+Admin,5115191,2022-05-12,14:30:54,Canada,Ontario,174.113.249.101,Failure,5116260,2022-05-12,16:20:11,United Kingdom,England,155.245.54.14,Failure,3551.4,109.3,606.2,1949.5,True
+Admin,5121612,2022-05-13,12:31:03,Germany,Lower Saxony,62.225.70.231,Failure,5121742,2022-05-13,12:39:03,Japan,Chiyoda,103.209.101.144,Failure,5634.7,8.0,856.2,42260.2,True
+Admin,5121742,2022-05-13,12:39:03,Japan,Chiyoda,103.209.101.144,Failure,5122413,2022-05-13,13:27:26,Germany,North Rhine-Westphalia,62.143.132.153,Failure,5766.4,48.4,872.0,7148.4,True
+Admin,5122413,2022-05-13,13:27:26,Germany,North Rhine-Westphalia,62.143.132.153,Failure,5122500,2022-05-13,13:34:12,Hong Kong S.A.R.,Hong Kong Island,113.254.169.203,Failure,5703.1,6.8,864.4,50321.5,True
+Admin,5122500,2022-05-13,13:34:12,Hong Kong S.A.R.,Hong Kong Island,113.254.169.203,Failure,5123072,2022-05-13,14:12:53,Switzerland,Vaud,85.3.14.59,Failure,5889.1,38.7,886.7,9130.4,True
+Admin,5123072,2022-05-13,14:12:53,Switzerland,Vaud,85.3.14.59,Failure,5123264,2022-05-13,14:27:45,China,Gongshu District,60.180.240.152,Failure,5708.1,14.9,865.0,22985.6,True
+Admin,5129239,2022-05-16,07:52:27,China,Tongshan District,223.66.149.156,Failure,5129488,2022-05-16,08:29:52,Germany,Baden-Württemberg,212.65.1.131,Failure,5197.4,37.4,803.7,8338.1,True
+Admin,5129488,2022-05-16,08:29:52,Germany,Baden-Württemberg,212.65.1.131,Failure,5129608,2022-05-16,08:50:23,Germany,Bavaria,141.13.2.149,Failure,110.0,20.5,193.2,322.0,True
+Admin,5129608,2022-05-16,08:50:23,Germany,Bavaria,141.13.2.149,Failure,5130616,2022-05-16,10:02:21,India,Mumbai,106.194.54.109,Failure,3983.0,72.0,658.0,3319.2,True
+Admin,5130616,2022-05-16,10:02:21,India,Mumbai,106.194.54.109,Failure,5132575,2022-05-16,12:22:13,Mexico,Chihuahua,170.70.83.137,Failure,9162.4,139.9,1279.5,3929.5,True
+Admin,5132575,2022-05-16,12:22:13,Mexico,Chihuahua,170.70.83.137,Failure,5135991,2022-05-16,17:58:17,Germany,North Rhine-Westphalia,195.49.224.20,Failure,5621.4,336.1,854.6,1003.5,True
+Admin,5135991,2022-05-16,17:58:17,Germany,North Rhine-Westphalia,195.49.224.20,Failure,5137531,2022-05-17,08:49:44,Australia,New South Wales,110.20.212.174,Failure,10296.4,891.4,1415.6,693.0,False
+Admin,5137531,2022-05-17,08:49:44,Australia,New South Wales,110.20.212.174,Failure,5137914,2022-05-17,09:10:29,China,Xicheng District,221.216.48.151,Failure,5565.0,20.8,847.8,16052.9,True
+Admin,5137917,2022-05-17,09:10:41,China,Xicheng District,123.118.29.172,Failure,5137980,2022-05-17,09:16:13,Canada,Ontario,128.100.40.248,Failure,6578.2,5.5,969.4,71762.2,True
+Admin,5137980,2022-05-17,09:16:13,Canada,Ontario,128.100.40.248,Failure,5138002,2022-05-17,09:18:33,China,Hong Kong Island,218.102.122.180,Failure,7800.6,2.3,1116.1,203493.9,True
+Admin,5138002,2022-05-17,09:18:33,China,Hong Kong Island,218.102.122.180,Failure,5138488,2022-05-17,09:55:00,Germany,Hesse,91.235.236.101,Failure,5706.7,36.4,864.8,9406.6,True
+Admin,5139828,2022-05-17,11:23:08,Germany,Hesse,165.225.73.24,Failure,5139897,2022-05-17,11:28:17,Chile,Metropolitana,201.214.87.132,Failure,7526.0,5.2,1083.1,86838.5,True
+Admin,5139897,2022-05-17,11:28:17,Chile,Metropolitana,201.214.87.132,Failure,5139933,2022-05-17,11:31:03,China,Xicheng District,123.118.29.172,Failure,11843.1,2.8,1601.2,253780.7,True
+Admin,5139933,2022-05-17,11:31:03,China,Xicheng District,123.118.29.172,Failure,5141861,2022-05-17,13:45:59,Canada,Alberta,142.244.202.238,Failure,5329.9,134.9,819.6,2370.6,True
+Admin,5141861,2022-05-17,13:45:59,Canada,Alberta,142.244.202.238,Failure,5141882,2022-05-17,13:47:43,Taiwan,Kaohsiung City,220.142.48.215,Failure,6276.1,1.7,933.1,221509.4,True
+Admin,5141882,2022-05-17,13:47:43,Taiwan,Kaohsiung City,220.142.48.215,Failure,5142610,2022-05-17,14:43:37,China,Tung Lo Wan,123.203.179.178,Failure,391.6,55.9,227.0,420.3,True
+Admin,5142610,2022-05-17,14:43:37,China,Tung Lo Wan,123.203.179.178,Failure,5143943,2022-05-17,17:14:58,Australia,Queensland,130.102.82.9,Failure,4311.2,151.4,697.3,1708.5,True
+Admin,5143943,2022-05-17,17:14:58,Australia,Queensland,130.102.82.9,Failure,5143952,2022-05-17,17:16:32,United Kingdom,England,80.176.134.49,Failure,10269.3,1.6,1412.3,385098.7,True
+Admin,5143952,2022-05-17,17:16:32,United Kingdom,England,80.176.134.49,Failure,5144165,2022-05-17,17:56:39,Malaysia,Selangor,175.143.254.119,Failure,6556.9,40.1,966.8,9810.8,True
+Admin,5144165,2022-05-17,17:56:39,Malaysia,Selangor,175.143.254.119,Failure,5145288,2022-05-18,07:16:33,Mexico,Chihuahua,170.70.83.137,Failure,9557.6,799.9,1326.9,716.9,False
+Admin,5145288,2022-05-18,07:16:33,Mexico,Chihuahua,170.70.83.137,Failure,5148155,2022-05-18,11:49:48,Germany,Hesse,165.225.73.54,Failure,5735.9,273.2,868.3,1259.7,True
+Admin,5148155,2022-05-18,11:49:48,Germany,Hesse,165.225.73.54,Failure,5148898,2022-05-18,12:43:02,China,Chancheng District,113.71.214.96,Failure,5609.7,53.2,853.2,6326.7,True
+Admin,5148898,2022-05-18,12:43:02,China,Chancheng District,113.71.214.96,Failure,5150304,2022-05-18,14:47:39,Taiwan,Taipei,210.59.240.222,Failure,547.8,124.6,245.7,263.8,True
+Admin,5150304,2022-05-18,14:47:39,Taiwan,Taipei,210.59.240.222,Failure,5150848,2022-05-18,15:43:39,Thailand,Bangkok,58.137.188.82,Failure,1573.7,56.0,368.8,1686.1,True
+Admin,5150848,2022-05-18,15:43:39,Thailand,Bangkok,58.137.188.82,Failure,5151272,2022-05-18,16:36:50,South Korea,Hwaseong-si,221.153.1.186,Failure,2292.3,53.2,455.1,2585.3,True
+Admin,5151272,2022-05-18,16:36:50,South Korea,Hwaseong-si,221.153.1.186,Failure,5152452,2022-05-18,23:10:15,United Kingdom,England,129.12.27.90,Failure,5502.4,393.4,840.3,839.2,True
+Admin,5152452,2022-05-18,23:10:15,United Kingdom,England,129.12.27.90,Failure,5153263,2022-05-19,08:52:37,Canada,Ontario,129.97.23.237,Failure,3657.3,582.4,618.9,376.8,False
+Admin,5153263,2022-05-19,08:52:37,Canada,Ontario,129.97.23.237,Failure,5154384,2022-05-19,10:05:00,Switzerland,Vaud,85.218.20.244,Failure,4036.3,72.4,664.4,3345.0,True
+Admin,5154384,2022-05-19,10:05:00,Switzerland,Vaud,85.218.20.244,Failure,5155067,2022-05-19,10:48:54,Belgium,Flemish Region,193.191.128.18,Failure,337.1,43.9,220.5,460.7,True
+Admin,5155067,2022-05-19,10:48:54,Belgium,Flemish Region,193.191.128.18,Failure,5155861,2022-05-19,11:44:11,Germany,Hesse,165.225.73.54,Failure,225.1,55.3,207.0,244.2,True
+Admin,5155861,2022-05-19,11:44:11,Germany,Hesse,165.225.73.54,Failure,5159905,2022-05-19,18:21:50,Costa Rica,San Jose Province,186.15.152.166,Failure,5814.4,397.6,877.7,877.4,True
+Admin,5159905,2022-05-19,18:21:50,Costa Rica,San Jose Province,186.15.152.166,Failure,5161456,2022-05-20,08:52:09,China,Xicheng District,123.118.29.172,Failure,8749.2,870.3,1229.9,603.2,False
+Admin,5161456,2022-05-20,08:52:09,China,Xicheng District,123.118.29.172,Failure,5161554,2022-05-20,08:58:25,Canada,Ontario,129.97.180.200,Failure,6580.0,6.3,969.6,62666.7,True
+Admin,5161554,2022-05-20,08:58:25,Canada,Ontario,129.97.180.200,Failure,5162106,2022-05-20,09:42:24,Germany,Rhineland-Palatinate,212.184.196.203,Failure,3937.1,44.0,652.5,5368.8,True
+Admin,5162106,2022-05-20,09:42:24,Germany,Rhineland-Palatinate,212.184.196.203,Failure,5162450,2022-05-20,10:04:42,Canada,Manitoba,24.79.96.199,Failure,4217.6,22.3,686.1,11347.8,True
+Admin,5162450,2022-05-20,10:04:42,Canada,Manitoba,24.79.96.199,Failure,5163417,2022-05-20,11:18:31,Canada,Ontario,130.63.234.99,Failure,932.5,73.8,291.9,758.1,True
+Admin,5163417,2022-05-20,11:18:31,Canada,Ontario,130.63.234.99,Failure,5163934,2022-05-20,11:59:10,Germany,Lower Saxony,93.218.102.59,Failure,3895.2,40.6,647.4,5756.5,True
+Admin,5163934,2022-05-20,11:59:10,Germany,Lower Saxony,93.218.102.59,Failure,5167302,2022-05-20,17:29:29,India,Mumbai,183.87.140.254,Failure,4059.8,330.3,667.2,737.5,True
+Admin,5167302,2022-05-20,17:29:29,India,Mumbai,183.87.140.254,Failure,5167975,2022-05-20,20:10:29,Canada,Alberta,96.52.229.128,Failure,7412.7,161.0,1069.5,2762.5,True
+Admin,5170305,2022-05-21,19:12:02,Mexico,Arboledas,187.153.63.181,Failure,5170637,2022-05-22,10:59:19,China,Gongshu District,210.32.9.175,Failure,8457.9,947.3,1194.9,535.7,False
+Admin,5171364,2022-05-23,07:44:49,China,Xicheng District,111.196.130.171,Failure,5171592,2022-05-23,08:10:41,Germany,Hesse,83.136.73.85,Failure,4832.5,25.9,759.9,11195.0,True
+Admin,5171592,2022-05-23,08:10:41,Germany,Hesse,83.136.73.85,Failure,5172148,2022-05-23,09:08:21,South Korea,Hwaseong-si,221.153.1.186,Failure,5330.5,57.7,819.7,5543.0,True
+Admin,5172148,2022-05-23,09:08:21,South Korea,Hwaseong-si,221.153.1.186,Failure,5172694,2022-05-23,09:50:30,Netherlands,North Holland,145.108.137.177,Failure,5336.6,42.2,820.4,7587.6,True
+Admin,5172694,2022-05-23,09:50:30,Netherlands,North Holland,145.108.137.177,Failure,5173801,2022-05-23,11:00:34,China,Minhang District,101.80.32.25,Failure,5522.4,70.1,842.7,4726.7,True
+Admin,5173801,2022-05-23,11:00:34,China,Minhang District,101.80.32.25,Failure,5173831,2022-05-23,11:02:33,Australia,Western Australia,130.95.110.109,Failure,4370.3,2.0,704.4,131109.0,True
+Admin,5173831,2022-05-23,11:02:33,Australia,Western Australia,130.95.110.109,Failure,5174410,2022-05-23,11:41:18,Germany,Lower Saxony,89.183.233.12,Failure,8582.8,38.8,1209.9,13272.4,True
+Admin,5174410,2022-05-23,11:41:18,Germany,Lower Saxony,89.183.233.12,Failure,5174922,2022-05-23,12:12:27,Netherlands,North Holland,80.57.99.254,Failure,204.8,31.2,204.6,393.8,True
+Admin,5174922,2022-05-23,12:12:27,Netherlands,North Holland,80.57.99.254,Failure,5175574,2022-05-23,12:55:50,Canada,British Columbia,207.23.194.216,Failure,4779.6,43.4,753.6,6607.7,True
+Admin,5175574,2022-05-23,12:55:50,Canada,British Columbia,207.23.194.216,Failure,5175788,2022-05-23,13:11:45,Germany,Baden-Württemberg,212.65.1.131,Failure,5028.4,15.9,783.4,18975.1,True
+Admin,5175788,2022-05-23,13:11:45,Germany,Baden-Württemberg,212.65.1.131,Failure,5176348,2022-05-23,13:56:33,Taiwan,Taipei,203.66.65.134,Failure,5855.8,44.8,882.7,7842.6,True
+Admin,5176348,2022-05-23,13:56:33,Taiwan,Taipei,203.66.65.134,Failure,5178860,2022-05-23,19:03:47,Germany,Hesse,83.136.73.85,Failure,5824.7,307.2,879.0,1137.6,True
+Admin,5179833,2022-05-24,08:07:19,Spain,Andalusia,83.44.179.195,Failure,5180990,2022-05-24,09:57:53,Canada,Alberta,67.210.212.54,Failure,4906.7,110.6,768.8,2661.9,True
+Admin,5180990,2022-05-24,09:57:53,Canada,Alberta,67.210.212.54,Failure,5182943,2022-05-24,12:17:13,China,Hong Kong Island,58.152.172.126,Failure,6482.0,139.3,957.8,2792.0,True
+Admin,5182943,2022-05-24,12:17:13,China,Hong Kong Island,58.152.172.126,Failure,5183703,2022-05-24,13:13:15,India,Mumbai,49.36.20.166,Failure,2668.4,56.0,500.2,2859.0,True
+Admin,5183703,2022-05-24,13:13:15,India,Mumbai,49.36.20.166,Failure,5186789,2022-05-24,19:05:22,Germany,Hamburg,185.190.194.24,Failure,4057.5,352.1,666.9,691.4,True
+Admin,5189620,2022-05-25,10:34:37,Hong Kong S.A.R.,Hong Kong Island,143.89.57.23,Failure,5190289,2022-05-25,11:18:28,Germany,Baden-Württemberg,134.155.62.38,Failure,5719.2,43.8,866.3,7834.5,True
+Admin,5190289,2022-05-25,11:18:28,Germany,Baden-Württemberg,134.155.62.38,Failure,5191180,2022-05-25,12:12:09,Canada,Alberta,142.244.5.129,Failure,4560.3,53.7,727.2,5095.3,True
+Admin,5191180,2022-05-25,12:12:09,Canada,Alberta,142.244.5.129,Failure,5193537,2022-05-25,15:06:24,Kenya,Samburu,105.230.235.148,Failure,8330.2,174.2,1179.6,2869.2,True
+Admin,5193537,2022-05-25,15:06:24,Kenya,Samburu,105.230.235.148,Failure,5194275,2022-05-25,16:23:57,Colombia,Chía,179.33.3.84,Failure,7730.2,77.6,1107.6,5977.0,True
+Admin,5196195,2022-05-26,07:07:14,United Kingdom,England,158.143.212.178,Failure,5196574,2022-05-26,08:32:20,United Kingdom,Scotland,82.40.223.148,Failure,331.2,85.1,219.7,233.5,True
+Admin,5196574,2022-05-26,08:32:20,United Kingdom,Scotland,82.40.223.148,Failure,5196801,2022-05-26,08:55:23,Canada,Ontario,129.97.180.60,Failure,3370.6,23.0,584.5,8792.9,True
+Admin,5196801,2022-05-26,08:55:23,Canada,Ontario,129.97.180.60,Failure,5197250,2022-05-26,09:31:50,Israel,Tel Aviv District,132.66.234.242,Failure,5812.9,36.4,877.5,9581.7,True
+Admin,5197250,2022-05-26,09:31:50,Israel,Tel Aviv District,132.66.234.242,Failure,5198740,2022-05-26,11:17:36,Canada,Ontario,129.97.180.89,Failure,5812.9,105.8,877.5,3296.5,True
+Admin,5198740,2022-05-26,11:17:36,Canada,Ontario,129.97.180.89,Failure,5198996,2022-05-26,11:36:52,United Kingdom,England,5.67.194.149,Failure,3602.2,19.3,612.3,11198.5,True
+Admin,5198996,2022-05-26,11:36:52,United Kingdom,England,5.67.194.149,Failure,5199239,2022-05-26,11:53:18,China,Hong Kong Island,193.110.202.23,Failure,5996.1,16.4,899.5,21937.0,True
+Admin,5199239,2022-05-26,11:53:18,China,Hong Kong Island,193.110.202.23,Failure,5200187,2022-05-26,13:02:40,Guatemala,Guatemala Department,190.148.182.175,Failure,9388.9,69.4,1306.7,8117.2,True
+Admin,5200187,2022-05-26,13:02:40,Guatemala,Guatemala Department,190.148.182.175,Failure,5202685,2022-05-26,17:06:13,Bahamas,Nassau,24.244.142.180,Failure,1119.2,243.6,314.3,275.7,True
+Admin,5202685,2022-05-26,17:06:13,Bahamas,Nassau,24.244.142.180,Failure,5203006,2022-05-26,17:58:02,Italy,Lazio,160.80.51.37,Failure,5074.0,51.8,788.9,5877.2,True
+Admin,5203006,2022-05-26,17:58:02,Italy,Lazio,160.80.51.37,Failure,5203805,2022-05-26,23:39:57,Guatemala,Guatemala Department,190.148.182.175,Failure,6192.9,341.9,923.1,1086.8,True
+Admin,5203805,2022-05-26,23:39:57,Guatemala,Guatemala Department,190.148.182.175,Failure,5206639,2022-05-27,11:25:04,China,Hong Kong Island,193.110.202.161,Failure,9388.9,705.1,1306.7,798.9,False
+Admin,5206639,2022-05-27,11:25:04,China,Hong Kong Island,193.110.202.161,Failure,5206706,2022-05-27,11:28:57,Canada,Alberta,142.244.5.129,Failure,6478.1,3.9,957.4,99663.1,True
+Admin,5206706,2022-05-27,11:28:57,Canada,Alberta,142.244.5.129,Failure,5206948,2022-05-27,11:47:25,Hong Kong S.A.R.,Hong Kong Island,143.89.57.23,Failure,6477.7,18.5,957.3,21008.8,True
+Admin,5207029,2022-05-27,11:51:41,Hong Kong S.A.R.,Hong Kong Island,143.89.57.80,Failure,5207342,2022-05-27,12:13:36,Germany,North Rhine-Westphalia,93.132.120.86,Failure,5714.9,21.9,865.8,15657.3,True
+Admin,5207342,2022-05-27,12:13:36,Germany,North Rhine-Westphalia,93.132.120.86,Failure,5209118,2022-05-27,14:27:38,Australia,New South Wales,54.66.185.187,Failure,10280.8,134.0,1413.7,4603.3,True
+Admin,5209118,2022-05-27,14:27:38,Australia,New South Wales,54.66.185.187,Failure,5209320,2022-05-27,14:45:00,Canada,Alberta,136.159.215.39,Failure,8182.3,17.4,1161.9,28214.8,True
+Admin,5209320,2022-05-27,14:45:00,Canada,Alberta,136.159.215.39,Failure,5210155,2022-05-27,16:09:39,China,Xicheng District,106.121.165.216,Failure,5451.0,84.6,834.1,3866.0,True
+Admin,5215516,2022-05-31,08:55:16,China,Mianyang City,171.93.231.199,Failure,5216409,2022-05-31,10:00:44,Italy,Lombardy,93.57.11.66,Failure,4930.9,65.5,771.7,4516.9,True
+Admin,5216409,2022-05-31,10:00:44,Italy,Lombardy,93.57.11.66,Failure,5219079,2022-05-31,13:16:29,Canada,Saskatchewan,174.2.172.119,Failure,4696.7,195.8,743.6,1439.2,True
+Admin,5219079,2022-05-31,13:16:29,Canada,Saskatchewan,174.2.172.119,Failure,5220563,2022-05-31,15:27:24,Germany,Berlin,91.65.217.64,Failure,4418.7,130.9,710.2,2025.4,True
+Admin,5220563,2022-05-31,15:27:24,Germany,Berlin,91.65.217.64,Failure,5221689,2022-05-31,18:31:18,China,Hong Kong Island,18.163.121.207,Failure,5442.2,183.9,833.1,1775.6,True
+Admin,5221689,2022-05-31,18:31:18,China,Hong Kong Island,18.163.121.207,Failure,5221917,2022-05-31,19:37:09,Thailand,Chai Nat Province,49.231.13.100,Failure,1052.9,65.8,306.3,960.1,True
+Admin,5223477,2022-06-01,09:14:52,China,Hong Kong Island,112.118.190.83,Failure,5224049,2022-06-01,09:57:18,Kenya,Samburu,105.230.235.148,Failure,5307.2,42.4,816.9,7510.2,True
+Admin,5224049,2022-06-01,09:57:18,Kenya,Samburu,105.230.235.148,Failure,5224245,2022-06-01,10:08:37,Norway,Oslo,188.95.241.143,Failure,4323.2,11.3,698.8,22955.0,True
+Admin,5224245,2022-06-01,10:08:37,Norway,Oslo,188.95.241.143,Failure,5225070,2022-06-01,11:02:15,China,Gongshu District,60.180.240.152,Failure,5042.8,53.6,785.1,5644.9,True
+Admin,5225070,2022-06-01,11:02:15,China,Gongshu District,60.180.240.152,Failure,5226531,2022-06-01,12:38:46,United Kingdom,England,158.143.212.178,Failure,5727.9,96.5,867.3,3561.4,True
+Admin,5226531,2022-06-01,12:38:46,United Kingdom,England,158.143.212.178,Failure,5227286,2022-06-01,13:32:50,Switzerland,Zurich,62.240.192.35,Failure,482.6,54.1,237.9,535.2,True
+Admin,5227286,2022-06-01,13:32:50,Switzerland,Zurich,62.240.192.35,Failure,5227793,2022-06-01,14:09:49,Germany,Hesse,165.225.72.124,Failure,275.6,37.0,213.1,446.9,True
+Admin,5227793,2022-06-01,14:09:49,Germany,Hesse,165.225.72.124,Failure,5228489,2022-06-01,15:07:21,Belgium,Flemish Region,193.191.128.18,Failure,247.0,57.5,209.6,257.7,True
+Admin,5228489,2022-06-01,15:07:21,Belgium,Flemish Region,193.191.128.18,Failure,5229234,2022-06-01,16:20:57,Germany,North Rhine-Westphalia,37.201.224.60,Failure,130.2,73.6,195.6,106.1,True
+Admin,5230984,2022-06-02,06:02:44,Russia,Moscow,178.140.2.19,Failure,5231840,2022-06-02,09:05:40,Taiwan,Kaohsiung City,36.238.117.223,Failure,4658.7,182.9,739.0,1528.3,True
+Admin,5231840,2022-06-02,09:05:40,Taiwan,Kaohsiung City,36.238.117.223,Failure,5232088,2022-06-02,09:28:43,Hong Kong S.A.R.,Hong Kong Island,143.89.57.23,Failure,394.3,23.0,227.3,1028.6,True
+Admin,5232088,2022-06-02,09:28:43,Hong Kong S.A.R.,Hong Kong Island,143.89.57.23,Failure,5232248,2022-06-02,09:44:52,Australia,New South Wales,110.20.99.134,Failure,4584.8,16.2,730.2,16980.7,True
+Admin,5232248,2022-06-02,09:44:52,Australia,New South Wales,110.20.99.134,Failure,5234870,2022-06-02,13:04:57,Canada,British Columbia,64.114.29.216,Failure,7777.4,200.1,1113.3,2332.1,True
+Admin,5234870,2022-06-02,13:04:57,Canada,British Columbia,64.114.29.216,Failure,5235650,2022-06-02,14:10:02,Canada,Ontario,99.231.140.110,Failure,2084.1,65.1,430.1,1920.8,True
+Admin,5235650,2022-06-02,14:10:02,Canada,Ontario,99.231.140.110,Failure,5235703,2022-06-02,14:13:55,Canada,Newfoundland and Labrador,174.116.11.246,Failure,1310.8,3.9,337.3,20166.2,True
+Admin,5235703,2022-06-02,14:13:55,Canada,Newfoundland and Labrador,174.116.11.246,Failure,5235864,2022-06-02,14:28:37,Netherlands,North Holland,83.81.21.208,Failure,2497.7,14.7,479.7,10194.7,True
+Admin,5238378,2022-06-03,06:04:09,Spain,Catalonia,213.0.109.81,Failure,5239289,2022-06-03,09:01:27,Canada,Ontario,99.236.38.83,Failure,4032.1,177.3,663.9,1364.5,True
+Admin,5239289,2022-06-03,09:01:27,Canada,Ontario,99.236.38.83,Failure,5241383,2022-06-03,11:22:42,Taiwan,Kaohsiung City,218.166.226.155,Failure,7685.2,141.2,1102.2,3265.7,True
+Admin,5241383,2022-06-03,11:22:42,Taiwan,Kaohsiung City,218.166.226.155,Failure,5241760,2022-06-03,11:48:14,China,Tongshan District,223.66.149.156,Failure,821.7,25.5,278.6,1933.4,True
+Admin,5241760,2022-06-03,11:48:14,China,Tongshan District,223.66.149.156,Failure,5243078,2022-06-03,13:21:37,Canada,Ontario,67.193.125.24,Failure,6951.7,93.4,1014.2,4465.8,True
+Admin,5243078,2022-06-03,13:21:37,Canada,Ontario,67.193.125.24,Failure,5245142,2022-06-03,16:29:50,Belgium,Flemish Region,91.182.57.214,Failure,3592.8,188.2,611.1,1145.4,True
+Admin,5245142,2022-06-03,16:29:50,Belgium,Flemish Region,91.182.57.214,Failure,5245609,2022-06-03,17:44:02,Japan,Tokyo,139.162.102.137,Failure,5882.2,74.2,885.9,4756.5,True
+Admin,5245609,2022-06-03,17:44:02,Japan,Tokyo,139.162.102.137,Failure,5245876,2022-06-03,18:44:41,China,Zhengzhou,47.57.4.86,Failure,1465.8,60.6,355.9,1451.3,True
+Admin,5246759,2022-06-04,08:59:26,China,Shanghai,61.170.220.7,Failure,5248483,2022-06-04,18:24:44,Netherlands,Limburg,137.120.159.105,Failure,5561.4,565.3,847.4,590.3,True
+Admin,5248837,2022-06-05,09:38:06,Hong Kong S.A.R.,Hong Kong Island,137.189.74.24,Failure,5249368,2022-06-05,16:58:26,United Kingdom,England,128.40.31.88,Failure,6300.3,440.3,936.0,858.5,True
+Admin,5250843,2022-06-06,09:29:12,Switzerland,Zurich,84.72.2.132,Failure,5251814,2022-06-06,10:31:12,Germany,North Rhine-Westphalia,62.143.132.153,Failure,274.2,62.0,212.9,265.4,True
+Admin,5251814,2022-06-06,10:31:12,Germany,North Rhine-Westphalia,62.143.132.153,Failure,5253157,2022-06-06,11:57:07,United Kingdom,England,86.164.145.246,Failure,363.0,85.9,223.6,253.6,True
+Admin,5253157,2022-06-06,11:57:07,United Kingdom,England,86.164.145.246,Failure,5253383,2022-06-06,12:11:57,Spain,Catalonia,213.143.48.226,Failure,761.0,14.8,271.3,3085.1,True
+Admin,5253383,2022-06-06,12:11:57,Spain,Catalonia,213.143.48.226,Failure,5254688,2022-06-06,13:49:04,Germany,Baden-Württemberg,134.34.54.10,Failure,606.6,97.1,252.8,374.8,True
+Admin,5254688,2022-06-06,13:49:04,Germany,Baden-Württemberg,134.34.54.10,Failure,5256594,2022-06-06,16:47:35,Canada,Ontario,142.20.20.193,Failure,4042.9,178.5,665.1,1359.0,True
+Admin,5256594,2022-06-06,16:47:35,Canada,Ontario,142.20.20.193,Failure,5257430,2022-06-06,19:33:24,Italy,Emilia-Romagna,82.56.20.65,Failure,4249.6,165.8,690.0,1537.9,True
+Admin,5257430,2022-06-06,19:33:24,Italy,Emilia-Romagna,82.56.20.65,Failure,5257612,2022-06-06,20:37:09,Taiwan,Zhanghua City,1.168.4.109,Failure,5934.4,63.8,892.1,5580.9,True
+Admin,5257612,2022-06-06,20:37:09,Taiwan,Zhanghua City,1.168.4.109,Failure,5258261,2022-06-07,07:53:33,Canada,British Columbia,50.92.12.168,Failure,6044.8,676.4,905.4,536.2,False
+Admin,5258261,2022-06-07,07:53:33,Canada,British Columbia,50.92.12.168,Failure,5258302,2022-06-07,07:57:33,Switzerland,Vaud,85.218.20.244,Failure,5169.9,4.0,800.4,77548.5,True
+Admin,5258302,2022-06-07,07:57:33,Switzerland,Vaud,85.218.20.244,Failure,5258682,2022-06-07,08:49:56,Canada,British Columbia,137.82.185.78,Failure,5167.0,52.4,800.0,5916.4,True
+Admin,5258682,2022-06-07,08:49:56,Canada,British Columbia,137.82.185.78,Failure,5258861,2022-06-07,08:59:20,Hong Kong S.A.R.,Hong Kong Island,143.89.90.190,Failure,6369.7,9.4,944.4,40657.7,True
+Admin,5258861,2022-06-07,08:59:20,Hong Kong S.A.R.,Hong Kong Island,143.89.90.190,Failure,5260405,2022-06-07,10:46:23,United Kingdom,England,129.67.118.148,Failure,6012.3,107.0,901.5,3371.4,True
+Admin,5260405,2022-06-07,10:46:23,United Kingdom,England,129.67.118.148,Failure,5260879,2022-06-07,11:18:07,Germany,Hesse,165.225.72.119,Failure,462.3,31.7,235.5,875.0,True
+Admin,5262930,2022-06-07,13:46:03,Germany,North Rhine-Westphalia,37.201.192.184,Failure,5263546,2022-06-07,14:31:34,Colombia,Bogotá,186.80.191.193,Failure,5576.0,45.5,849.1,7353.0,True
+Admin,5263546,2022-06-07,14:31:34,Colombia,Bogotá,186.80.191.193,Failure,5264538,2022-06-07,16:05:26,Germany,North Rhine-Westphalia,195.49.224.20,Failure,5572.1,93.9,848.7,3560.4,True
+Admin,5264538,2022-06-07,16:05:26,Germany,North Rhine-Westphalia,195.49.224.20,Failure,5265442,2022-06-07,18:11:19,Belgium,Brussels-Capital,164.15.117.237,Failure,109.9,125.9,193.2,52.4,True
+Admin,5265442,2022-06-07,18:11:19,Belgium,Brussels-Capital,164.15.117.237,Failure,5265689,2022-06-07,19:06:15,Canada,Quebec,70.29.204.218,Failure,3450.2,54.9,594.0,3770.7,True
+Admin,5265689,2022-06-07,19:06:15,Canada,Quebec,70.29.204.218,Failure,5265737,2022-06-07,19:17:03,China,Hong Kong Island,218.102.122.180,Failure,7724.4,10.8,1106.9,42913.3,True
+Admin,5267222,2022-06-08,09:04:05,Taiwan,Taipei,140.116.51.135,Failure,5269188,2022-06-08,11:26:51,China,Hong Kong Island,18.163.121.207,Failure,504.3,142.8,240.5,211.9,True
+Admin,5269188,2022-06-08,11:26:51,China,Hong Kong Island,18.163.121.207,Failure,5271629,2022-06-08,14:38:59,Netherlands,North Holland,145.18.23.36,Failure,5766.1,192.1,871.9,1801.0,True
+Admin,5271629,2022-06-08,14:38:59,Netherlands,North Holland,145.18.23.36,Failure,5271901,2022-06-08,15:04:12,Germany,Berlin,141.14.24.208,Failure,357.3,25.2,222.9,850.7,True
+Admin,5271901,2022-06-08,15:04:12,Germany,Berlin,141.14.24.208,Failure,5272739,2022-06-08,16:48:15,South Korea,Seoul,14.39.48.5,Failure,5048.4,104.0,785.8,2912.5,True
+Admin,5272739,2022-06-08,16:48:15,South Korea,Seoul,14.39.48.5,Failure,5273267,2022-06-08,18:21:58,Canada,Ontario,142.1.14.104,Failure,6584.4,93.7,970.1,4216.3,True
+Admin,5274007,2022-06-09,07:04:16,Trinidad and Tobago,San Fernando,190.83.174.123,Failure,5274969,2022-06-09,09:13:21,Germany,North Rhine-Westphalia,37.201.192.184,Failure,4729.5,129.1,747.5,2198.1,True
+Admin,5274969,2022-06-09,09:13:21,Germany,North Rhine-Westphalia,37.201.192.184,Failure,5275636,2022-06-09,10:02:49,South Korea,Hwaseong-si,221.153.1.186,Failure,5339.9,49.5,820.8,6472.6,True
+Admin,5275636,2022-06-09,10:02:49,South Korea,Hwaseong-si,221.153.1.186,Failure,5276652,2022-06-09,11:11:38,United Kingdom,England,86.9.150.198,Failure,5480.1,68.8,837.6,4779.2,True
+Admin,5276652,2022-06-09,11:11:38,United Kingdom,England,86.9.150.198,Failure,5276843,2022-06-09,11:25:09,Germany,Bavaria,88.217.180.117,Failure,577.0,13.5,249.2,2564.4,True
+Admin,5276843,2022-06-09,11:25:09,Germany,Bavaria,88.217.180.117,Failure,5278161,2022-06-09,12:57:21,Taiwan,Taipei,210.59.240.222,Failure,5785.6,92.2,874.3,3765.0,True
+Admin,5278161,2022-06-09,12:57:21,Taiwan,Taipei,210.59.240.222,Failure,5279536,2022-06-09,14:53:47,United Kingdom,England,31.205.67.229,Failure,6313.3,116.4,937.6,3254.3,True
+Admin,5279536,2022-06-09,14:53:47,United Kingdom,England,31.205.67.229,Failure,5280435,2022-06-09,16:41:10,Australia,New South Wales,211.30.217.150,Failure,10816.3,107.4,1478.0,6042.6,True
+Admin,5280435,2022-06-09,16:41:10,Australia,New South Wales,211.30.217.150,Failure,5281383,2022-06-09,20:21:40,Japan,Amman,46.185.153.242,Failure,8741.2,220.5,1228.9,2378.6,True
+Admin,5281383,2022-06-09,20:21:40,Japan,Amman,46.185.153.242,Failure,5281639,2022-06-09,22:57:35,China,Gongshu District,210.32.9.242,Failure,4842.2,155.9,761.1,1863.6,True
+Admin,5281639,2022-06-09,22:57:35,China,Gongshu District,210.32.9.242,Failure,5281790,2022-06-10,06:46:01,Belgium,East Flanders,157.193.1.89,Failure,5620.1,468.4,854.4,719.9,False
+Admin,5281790,2022-06-10,06:46:01,Belgium,East Flanders,157.193.1.89,Failure,5281991,2022-06-10,07:49:15,China,Zhengzhou,149.129.86.239,Failure,5149.2,63.2,797.9,4888.5,True
+Admin,5281991,2022-06-10,07:49:15,China,Zhengzhou,149.129.86.239,Failure,5283101,2022-06-10,09:39:29,Germany,Hesse,91.209.160.17,Failure,5022.0,110.2,782.6,2734.3,True
+Admin,5283101,2022-06-10,09:39:29,Germany,Hesse,91.209.160.17,Failure,5283875,2022-06-10,10:31:45,United Kingdom,England,31.205.67.229,Failure,713.4,52.3,265.6,818.4,True
+Admin,5283875,2022-06-10,10:31:45,United Kingdom,England,31.205.67.229,Failure,5285128,2022-06-10,12:00:47,Germany,Hesse,80.187.102.61,Failure,732.4,89.0,267.9,493.8,True
+Admin,5285128,2022-06-10,12:00:47,Germany,Hesse,80.187.102.61,Failure,5285736,2022-06-10,12:45:09,South Korea,Seoul,27.102.128.32,Failure,5233.2,44.4,808.0,7071.9,True
+Admin,5285736,2022-06-10,12:45:09,South Korea,Seoul,27.102.128.32,Failure,5286956,2022-06-10,14:25:31,India,Karnataka,101.63.207.155,Failure,3469.5,100.4,596.3,2073.4,True
+Admin,5286956,2022-06-10,14:25:31,India,Karnataka,101.63.207.155,Failure,5287248,2022-06-10,14:50:04,India,Mumbai,27.106.105.219,Failure,520.7,24.6,242.5,1270.0,True
+Admin,5287248,2022-06-10,14:50:04,India,Mumbai,27.106.105.219,Failure,5288117,2022-06-10,16:28:23,United Kingdom,England,129.67.24.147,Failure,4520.0,98.3,722.4,2758.9,True
+Admin,5288117,2022-06-10,16:28:23,United Kingdom,England,129.67.24.147,Failure,5289295,2022-06-10,20:49:24,Hong Kong S.A.R.,Hong Kong Island,144.214.16.15,Failure,6012.3,261.0,901.5,1382.1,True
+Admin,5290458,2022-06-11,12:02:21,Hong Kong S.A.R.,Hong Kong Island,144.214.16.15,Failure,5290598,2022-06-11,12:37:32,United Kingdom,England,147.188.22.247,Failure,6008.6,35.2,901.0,10241.9,True
+Admin,5292941,2022-06-13,08:42:33,Canada,Alberta,142.244.202.238,Failure,5294328,2022-06-13,10:15:40,China,Xicheng District,111.201.149.240,Failure,5330.0,93.1,819.6,3435.0,True
+Admin,5294328,2022-06-13,10:15:40,China,Xicheng District,111.201.149.240,Failure,5295385,2022-06-13,11:25:49,Vietnam,Thanh Hoa,113.190.43.33,Failure,1537.3,70.2,364.5,1313.9,True
+Admin,5295385,2022-06-13,11:25:49,Vietnam,Thanh Hoa,113.190.43.33,Failure,5297229,2022-06-13,13:33:31,New Zealand,Canterbury,222.155.43.191,Failure,6102.7,127.7,912.3,2867.4,True
+Admin,5303592,2022-06-14,11:17:07,China,Hong Kong Island,193.110.202.157,Failure,5305638,2022-06-14,13:55:17,Belgium,East Flanders,157.193.1.89,Failure,5854.6,158.2,882.6,2220.5,True
+Admin,5305638,2022-06-14,13:55:17,Belgium,East Flanders,157.193.1.89,Failure,5305832,2022-06-14,14:09:29,Canada,Newfoundland and Labrador,174.116.11.246,Failure,2490.2,14.2,478.8,10522.0,True
+Admin,5305832,2022-06-14,14:09:29,Canada,Newfoundland and Labrador,174.116.11.246,Failure,5306982,2022-06-14,15:58:57,Germany,Baden-Württemberg,134.155.62.38,Failure,2723.7,109.5,506.8,1492.4,True
+Admin,5306982,2022-06-14,15:58:57,Germany,Baden-Württemberg,134.155.62.38,Failure,5308562,2022-06-14,23:25:48,China,Xicheng District,111.196.130.171,Failure,4867.5,446.8,764.1,653.6,True
+Admin,5308562,2022-06-14,23:25:48,China,Xicheng District,111.196.130.171,Failure,5309662,2022-06-15,09:07:48,New Zealand,Auckland,130.216.238.108,Failure,6469.7,582.0,956.4,667.0,False
+Admin,5309662,2022-06-15,09:07:48,New Zealand,Auckland,130.216.238.108,Failure,5311690,2022-06-15,11:25:55,China,Hong Kong,112.119.15.146,Failure,5678.1,138.1,861.4,2467.0,True
+Admin,5311690,2022-06-15,11:25:55,China,Hong Kong,112.119.15.146,Failure,5311987,2022-06-15,11:45:17,Canada,British Columbia,50.92.12.168,Failure,6373.0,19.4,944.8,19710.3,True
+Admin,5311987,2022-06-15,11:45:17,Canada,British Columbia,50.92.12.168,Failure,5312450,2022-06-15,12:14:30,Netherlands,North Holland,80.57.99.254,Failure,4789.3,29.2,754.7,9841.0,True
+Admin,5312450,2022-06-15,12:14:30,Netherlands,North Holland,80.57.99.254,Failure,5313362,2022-06-15,13:17:29,United Kingdom,England,82.40.179.247,Failure,230.2,63.0,207.6,219.2,True
+Admin,5313362,2022-06-15,13:17:29,United Kingdom,England,82.40.179.247,Failure,5313901,2022-06-15,13:59:06,China,Xicheng District,106.121.165.216,Failure,5064.3,41.6,787.7,7304.3,True
+Admin,5317808,2022-06-16,08:59:18,Kenya,Samburu,105.230.235.148,Failure,5318044,2022-06-16,09:11:25,Germany,North Rhine-Westphalia,195.49.224.20,Failure,3918.2,12.1,650.2,19429.1,True
+Admin,5318044,2022-06-16,09:11:25,Germany,North Rhine-Westphalia,195.49.224.20,Failure,5319051,2022-06-16,10:24:16,France,Brittany,81.53.79.207,Failure,435.0,72.8,232.2,358.5,True
+Admin,5319051,2022-06-16,10:24:16,France,Brittany,81.53.79.207,Failure,5319634,2022-06-16,11:04:13,China,Tongshan District,223.66.149.156,Failure,5614.9,40.0,853.8,8422.4,True
+Admin,5319634,2022-06-16,11:04:13,China,Tongshan District,223.66.149.156,Failure,5321338,2022-06-16,13:03:49,Australia,New South Wales,149.171.209.237,Failure,5192.9,119.6,803.1,2605.1,True
+Admin,5321338,2022-06-16,13:03:49,Australia,New South Wales,149.171.209.237,Failure,5321551,2022-06-16,13:21:31,China,Xicheng District,123.118.29.172,Failure,5561.6,17.7,847.4,18852.9,True
+Admin,5321551,2022-06-16,13:21:31,China,Xicheng District,123.118.29.172,Failure,5322400,2022-06-16,14:31:10,Hong Kong S.A.R.,Hong Kong Island,143.89.57.23,Failure,1226.2,69.6,327.1,1057.1,True
+Admin,5324668,2022-06-17,05:56:49,South Korea,Seoul,180.224.95.140,Failure,5326168,2022-06-17,09:47:13,China,Hong Kong Island,18.163.121.207,Failure,1305.0,230.4,336.6,339.8,True
+Admin,5326168,2022-06-17,09:47:13,China,Hong Kong Island,18.163.121.207,Failure,5326301,2022-06-17,09:56:40,Australia,New South Wales,149.171.209.237,Failure,4580.9,9.4,729.7,29239.8,True
+Admin,5326301,2022-06-17,09:56:40,Australia,New South Wales,149.171.209.237,Failure,5326714,2022-06-17,10:22:20,Netherlands,South Holland,130.115.179.11,Failure,10369.3,25.7,1424.3,24208.5,True
+Admin,5326714,2022-06-17,10:22:20,Netherlands,South Holland,130.115.179.11,Failure,5329093,2022-06-17,13:14:48,Russia,Moscow,178.140.2.19,Failure,1362.2,172.5,343.5,473.8,True
+Admin,5329093,2022-06-17,13:14:48,Russia,Moscow,178.140.2.19,Failure,5329132,2022-06-17,13:17:11,Israel,Tel Aviv District,132.66.237.152,Failure,1642.4,2.4,377.1,41060.0,True
+Admin,5329132,2022-06-17,13:17:11,Israel,Tel Aviv District,132.66.237.152,Failure,5330440,2022-06-17,15:03:23,United Kingdom,England,80.168.129.226,Failure,2210.1,106.2,445.2,1248.6,True
+Admin,5332539,2022-06-17,20:10:05,Belgium,Brussels-Capital,164.15.117.237,Failure,5332629,2022-06-17,20:43:37,United Kingdom,England,131.111.165.25,Failure,204.4,33.5,204.5,366.1,True
+Admin,5334191,2022-06-18,15:50:17,Canada,Ontario,130.63.234.99,Failure,5334473,2022-06-18,20:11:38,Taiwan,Taipei,60.251.61.150,Failure,7500.2,261.4,1080.0,1721.5,True
+Admin,5336185,2022-06-20,08:53:42,Italy,Lazio,151.100.157.21,Failure,5336349,2022-06-20,09:01:52,South Korea,Mokpo,180.68.121.82,Failure,5688.1,8.2,862.6,41620.2,True
+Admin,5336349,2022-06-20,09:01:52,South Korea,Mokpo,180.68.121.82,Failure,5336554,2022-06-20,09:16:51,Taiwan,Taipei,203.66.65.134,Failure,734.5,15.0,268.1,2938.0,True
+Admin,5336554,2022-06-20,09:16:51,Taiwan,Taipei,203.66.65.134,Failure,5338076,2022-06-20,11:05:34,Netherlands,South Holland,130.115.179.11,Failure,5904.3,108.7,888.5,3259.0,True
+Admin,5338076,2022-06-20,11:05:34,Netherlands,South Holland,130.115.179.11,Failure,5338291,2022-06-20,11:20:38,Costa Rica,San Jose Province,186.15.152.166,Failure,5617.7,15.1,854.1,22322.0,True
+Admin,5338291,2022-06-20,11:20:38,Costa Rica,San Jose Province,186.15.152.166,Failure,5338544,2022-06-20,11:38:02,China,Gongshu District,210.32.9.230,Failure,9223.3,17.4,1286.8,31804.5,True
+Admin,5338544,2022-06-20,11:38:02,China,Gongshu District,210.32.9.230,Failure,5339392,2022-06-20,12:36:41,United Kingdom,England,85.255.235.42,Failure,5727.7,58.6,867.3,5864.5,True
+Admin,5339392,2022-06-20,12:36:41,United Kingdom,England,85.255.235.42,Failure,5341107,2022-06-20,14:40:13,Mexico,Arboledas,187.153.63.181,Failure,4952.6,123.5,774.3,2406.1,True
+Admin,5341107,2022-06-20,14:40:13,Mexico,Arboledas,187.153.63.181,Failure,5341949,2022-06-20,15:54:32,United Kingdom,England,86.9.150.198,Failure,4955.1,74.3,774.6,4001.4,True
+Admin,5341949,2022-06-20,15:54:32,United Kingdom,England,86.9.150.198,Failure,5343281,2022-06-20,19:15:58,Switzerland,Vaud,85.3.14.59,Failure,484.7,201.4,238.2,144.4,True
+Admin,5343281,2022-06-20,19:15:58,Switzerland,Vaud,85.3.14.59,Failure,5343553,2022-06-20,20:38:51,Canada,Ontario,128.100.40.248,Failure,3978.0,82.9,657.4,2879.1,True
+Admin,5344269,2022-06-21,07:59:21,Canada,British Columbia,137.82.163.131,Failure,5346526,2022-06-21,10:53:20,China,Shanghai,61.170.220.7,Failure,5617.5,174.0,854.1,1937.1,True
+Admin,5346526,2022-06-21,10:53:20,China,Shanghai,61.170.220.7,Failure,5346960,2022-06-21,11:22:24,Hong Kong S.A.R.,Hong Kong Island,144.214.109.112,Failure,752.4,29.1,270.3,1551.3,True
+Admin,5346960,2022-06-21,11:22:24,Hong Kong S.A.R.,Hong Kong Island,144.214.109.112,Failure,5347228,2022-06-21,11:41:24,Germany,Hesse,91.235.236.103,Failure,5706.6,19.0,864.8,18020.8,True
+Admin,5347228,2022-06-21,11:41:24,Germany,Hesse,91.235.236.103,Failure,5347395,2022-06-21,11:52:56,Canada,British Columbia,50.92.12.168,Failure,5002.2,11.5,780.3,26098.4,True
+Admin,5347395,2022-06-21,11:52:56,Canada,British Columbia,50.92.12.168,Failure,5347597,2022-06-21,12:05:18,Hong Kong S.A.R.,Hong Kong Island,137.189.74.24,Failure,6377.3,12.4,945.3,30857.9,True
+Admin,5347597,2022-06-21,12:05:18,Hong Kong S.A.R.,Hong Kong Island,137.189.74.24,Failure,5349058,2022-06-21,13:52:58,South Korea,Seoul,220.75.242.226,Failure,1304.6,107.7,336.6,726.8,True
+Admin,5349058,2022-06-21,13:52:58,South Korea,Seoul,220.75.242.226,Failure,5349422,2022-06-21,14:18:27,Germany,Hesse,83.136.73.85,Failure,5310.5,25.5,817.3,12495.3,True
+Admin,5349422,2022-06-21,14:18:27,Germany,Hesse,83.136.73.85,Failure,5349895,2022-06-21,14:55:10,China,Tsuen Wan,50.7.251.66,Failure,5685.0,36.7,862.2,9294.3,True
+Admin,5349895,2022-06-21,14:55:10,China,Tsuen Wan,50.7.251.66,Failure,5350066,2022-06-21,15:09:50,South Korea,Seoul,27.102.118.37,Failure,1296.8,14.7,335.6,5293.1,True
+Admin,5350066,2022-06-21,15:09:50,South Korea,Seoul,27.102.118.37,Failure,5351993,2022-06-21,20:08:20,India,Mumbai,111.119.199.22,Failure,3482.8,298.5,597.9,700.1,True
+Admin,5351993,2022-06-21,20:08:20,India,Mumbai,111.119.199.22,Failure,5352239,2022-06-21,22:28:12,Sweden,Stockholm,213.89.60.119,Failure,3880.3,139.9,645.6,1664.2,True
+Admin,5352995,2022-06-22,08:47:16,Italy,Basilicata,2.199.65.201,Failure,5353023,2022-06-22,08:50:01,Canada,Ontario,67.193.125.24,Failure,4431.2,2.8,711.7,94954.3,True
+Admin,5353023,2022-06-22,08:50:01,Canada,Ontario,67.193.125.24,Failure,5353506,2022-06-22,09:18:14,Germany,North Rhine-Westphalia,46.114.107.128,Failure,3704.2,28.2,624.5,7881.3,True
+Admin,5353506,2022-06-22,09:18:14,Germany,North Rhine-Westphalia,46.114.107.128,Failure,5354979,2022-06-22,10:59:39,Canada,Ontario,129.97.180.26,Failure,3893.6,101.4,647.2,2303.9,True
+Admin,5354979,2022-06-22,10:59:39,Canada,Ontario,129.97.180.26,Failure,5355987,2022-06-22,12:07:49,United Kingdom,England,128.40.31.88,Failure,3237.7,68.2,568.5,2848.4,True
+Admin,5355987,2022-06-22,12:07:49,United Kingdom,England,128.40.31.88,Failure,5356270,2022-06-22,12:27:32,Guatemala,Guatemala Department,190.148.182.175,Failure,5055.6,19.7,786.7,15397.8,True
+Admin,5356270,2022-06-22,12:27:32,Guatemala,Guatemala Department,190.148.182.175,Failure,5356520,2022-06-22,12:44:50,Bahamas,Nassau,24.244.142.180,Failure,1119.2,17.3,314.3,3881.6,True
+Admin,5356520,2022-06-22,12:44:50,Bahamas,Nassau,24.244.142.180,Failure,5356835,2022-06-22,13:07:45,Italy,Lazio,160.80.51.37,Failure,5074.0,22.9,788.9,13294.3,True
+Admin,5356835,2022-06-22,13:07:45,Italy,Lazio,160.80.51.37,Failure,5357136,2022-06-22,13:32:09,Canada,Ontario,142.1.14.104,Failure,4399.8,24.4,708.0,10819.2,True
+Admin,5357136,2022-06-22,13:32:09,Canada,Ontario,142.1.14.104,Failure,5357498,2022-06-22,14:00:16,Canada,Alberta,136.159.215.39,Failure,1685.6,28.1,382.3,3599.1,True
+Admin,5357498,2022-06-22,14:00:16,Canada,Alberta,136.159.215.39,Failure,5358787,2022-06-22,16:00:05,China,Xicheng District,123.118.187.156,Failure,5451.1,119.8,834.1,2730.1,True
+Admin,5361633,2022-06-23,09:17:40,Canada,British Columbia,50.92.12.168,Failure,5362430,2022-06-23,10:10:38,Taiwan,Taipei,111.235.221.219,Failure,5954.4,53.0,894.5,6740.8,True
+Admin,5362430,2022-06-23,10:10:38,Taiwan,Taipei,111.235.221.219,Failure,5362765,2022-06-23,10:32:06,Canada,Ontario,173.32.64.64,Failure,7502.9,21.5,1080.3,20938.3,True
+Admin,5362765,2022-06-23,10:32:06,Canada,Ontario,173.32.64.64,Failure,5363066,2022-06-23,10:50:38,Japan,Chiyoda,103.68.223.227,Failure,6412.6,18.5,949.5,20797.6,True
+Admin,5363066,2022-06-23,10:50:38,Japan,Chiyoda,103.68.223.227,Failure,5363498,2022-06-23,11:18:41,Germany,North Rhine-Westphalia,37.201.224.60,Failure,5790.0,28.0,874.8,12407.1,True
+Admin,5363498,2022-06-23,11:18:41,Germany,North Rhine-Westphalia,37.201.224.60,Failure,5363573,2022-06-23,11:23:29,China,Guangzhou,116.21.58.148,Failure,5651.1,4.8,858.1,70638.8,True
+Admin,5363573,2022-06-23,11:23:29,China,Guangzhou,116.21.58.148,Failure,5367141,2022-06-23,15:33:46,Canada,Ontario,99.236.38.83,Failure,7755.7,250.3,1110.7,1859.1,True
+Admin,5367141,2022-06-23,15:33:46,Canada,Ontario,99.236.38.83,Failure,5367931,2022-06-23,17:01:38,Hong Kong S.A.R.,Hong Kong Island,113.254.169.203,Failure,7801.2,87.9,1116.1,5325.1,True
+Admin,5367931,2022-06-23,17:01:38,Hong Kong S.A.R.,Hong Kong Island,113.254.169.203,Failure,5367941,2022-06-23,17:02:39,China,Zhengzhou,47.57.9.78,Failure,863.3,1.0,283.6,51798.0,True
+Admin,5367941,2022-06-23,17:02:39,China,Zhengzhou,47.57.9.78,Failure,5368677,2022-06-23,19:16:19,Australia,New South Wales,54.66.185.187,Failure,5326.0,133.7,819.1,2390.1,True
+Admin,5368677,2022-06-23,19:16:19,Australia,New South Wales,54.66.185.187,Failure,5369491,2022-06-24,07:51:34,Netherlands,North Holland,165.225.241.45,Failure,10340.1,755.2,1420.8,821.5,False
+Admin,5369651,2022-06-24,08:07:42,Belgium,Flemish Brabant,84.195.163.15,Failure,5371928,2022-06-24,11:10:01,Canada,Ontario,129.97.180.26,Failure,3811.8,182.3,637.4,1254.6,True
+Admin,5371928,2022-06-24,11:10:01,Canada,Ontario,129.97.180.26,Failure,5372282,2022-06-24,11:34:58,United Kingdom,Wales,5.71.93.220,Failure,3441.5,25.0,593.0,8259.6,True
+Admin,5372282,2022-06-24,11:34:58,United Kingdom,Wales,5.71.93.220,Failure,5372637,2022-06-24,11:58:25,Taiwan,Kaohsiung City,218.166.226.155,Failure,6214.2,23.4,925.7,15933.8,True
+Admin,5372637,2022-06-24,11:58:25,Taiwan,Kaohsiung City,218.166.226.155,Failure,5373346,2022-06-24,12:46:43,Canada,Ontario,173.32.64.64,Failure,7685.2,48.3,1102.2,9546.8,True
+Admin,5373346,2022-06-24,12:46:43,Canada,Ontario,173.32.64.64,Failure,5375432,2022-06-24,15:42:03,China,Xicheng District,123.118.29.172,Failure,6580.8,175.3,969.7,2252.4,True
+Admin,5378749,2022-06-25,13:43:08,Hong Kong S.A.R.,Hong Kong Island,137.189.74.24,Failure,5379394,2022-06-25,17:47:39,Germany,North Rhine-Westphalia,93.132.120.86,Failure,5714.9,244.5,865.8,1402.4,True
+Admin,5380395,2022-06-27,06:10:45,China,Guangzhou,27.47.4.226,Failure,5382314,2022-06-27,10:10:27,Japan,Chiyoda,103.68.223.227,Failure,1807.7,239.7,396.9,452.5,True
+Admin,5382314,2022-06-27,10:10:27,Japan,Chiyoda,103.68.223.227,Failure,5382346,2022-06-27,10:12:10,Italy,Emilia-Romagna,82.56.20.65,Failure,6025.2,1.7,903.0,212654.1,True
+Admin,5382346,2022-06-27,10:12:10,Italy,Emilia-Romagna,82.56.20.65,Failure,5382470,2022-06-27,10:22:01,Australia,New South Wales,211.30.217.150,Failure,10187.7,9.8,1402.5,62373.7,True
+Admin,5382470,2022-06-27,10:22:01,Australia,New South Wales,211.30.217.150,Failure,5382607,2022-06-27,10:31:44,Canada,British Columbia,137.82.185.78,Failure,7763.1,9.7,1111.6,48019.2,True
+Admin,5382607,2022-06-27,10:31:44,Canada,British Columbia,137.82.185.78,Failure,5383796,2022-06-27,11:51:48,Canada,Ontario,142.20.20.193,Failure,2089.7,80.1,430.8,1565.3,True
+Admin,5383796,2022-06-27,11:51:48,Canada,Ontario,142.20.20.193,Failure,5383943,2022-06-27,12:00:15,Sweden,Stockholm,130.237.148.62,Failure,3932.2,8.4,651.9,28087.1,True
+Admin,5383943,2022-06-27,12:00:15,Sweden,Stockholm,130.237.148.62,Failure,5384331,2022-06-27,12:26:58,Colombia,Bogotá,190.26.210.93,Failure,6016.6,26.7,902.0,13520.4,True
+Admin,5384331,2022-06-27,12:26:58,Colombia,Bogotá,190.26.210.93,Failure,5384384,2022-06-27,12:30:27,Italy,Lombardy,193.205.23.67,Failure,5663.2,3.5,859.6,97083.4,True
+Admin,5384384,2022-06-27,12:30:27,Italy,Lombardy,193.205.23.67,Failure,5386011,2022-06-27,14:38:53,South Korea,Seoul,140.238.0.183,Failure,5518.3,128.4,842.2,2578.6,True
+Admin,5386011,2022-06-27,14:38:53,South Korea,Seoul,140.238.0.183,Failure,5386220,2022-06-27,14:58:39,Australia,New South Wales,110.20.212.174,Failure,5181.5,19.8,801.8,15701.5,True
+Admin,5386220,2022-06-27,14:58:39,Australia,New South Wales,110.20.212.174,Failure,5386911,2022-06-27,16:16:41,Canada,Manitoba,24.79.96.199,Failure,8893.0,78.0,1247.2,6840.8,True
+Admin,5389787,2022-06-28,09:43:49,Colombia,Bogotá,186.80.191.193,Failure,5389920,2022-06-28,09:53:11,China,Tung Lo Wan,123.203.179.178,Failure,10487.8,9.4,1438.5,66943.4,True
+Admin,5393196,2022-06-28,13:37:38,Hong Kong S.A.R.,Hong Kong Island,61.15.97.100,Failure,5394288,2022-06-28,15:02:57,Netherlands,North Brabant,82.173.125.13,Failure,5774.9,85.3,873.0,4062.1,True
+Admin,5394288,2022-06-28,15:02:57,Netherlands,North Brabant,82.173.125.13,Failure,5396362,2022-06-28,20:01:12,Russia,Moscow,92.242.58.12,Failure,1338.3,298.2,340.6,269.3,True
+Admin,5396362,2022-06-28,20:01:12,Russia,Moscow,92.242.58.12,Failure,5396712,2022-06-28,23:14:40,Germany,Hesse,91.235.236.103,Failure,1270.5,193.5,332.5,394.0,True
+Admin,5400282,2022-06-29,12:04:04,Italy,Umbria,94.163.177.216,Failure,5400805,2022-06-29,12:44:20,China,Hong Kong Island,193.110.202.126,Failure,5723.8,40.3,866.9,8521.8,True
+Admin,5400805,2022-06-29,12:44:20,China,Hong Kong Island,193.110.202.126,Failure,5402130,2022-06-29,14:35:39,China,Gongshu District,60.180.240.152,Failure,667.1,111.3,260.1,359.6,True
+Admin,5402130,2022-06-29,14:35:39,China,Gongshu District,60.180.240.152,Failure,5402804,2022-06-29,15:43:48,South Korea,Seoul,27.102.128.32,Failure,633.1,68.2,256.0,557.0,True
+Admin,5402804,2022-06-29,15:43:48,South Korea,Seoul,27.102.128.32,Failure,5403931,2022-06-29,19:03:30,China,Xicheng District,123.118.29.172,Failure,594.2,199.7,251.3,178.5,True
+Admin,5403931,2022-06-29,19:03:30,China,Xicheng District,123.118.29.172,Failure,5404080,2022-06-29,19:49:30,China,Minhang District,101.88.93.53,Failure,673.4,46.0,260.8,878.3,True
+Admin,5408421,2022-06-30,12:47:24,Hong Kong S.A.R.,Hong Kong Island,158.182.91.121,Failure,5408457,2022-06-30,12:50:01,Germany,Hesse,83.136.73.85,Failure,5691.4,2.6,863.0,131340.0,True
+Admin,5408457,2022-06-30,12:50:01,Germany,Hesse,83.136.73.85,Failure,5410113,2022-06-30,15:03:21,China,Rixin Subdistrict,59.46.136.34,Failure,5063.3,133.3,787.6,2279.1,True
+Admin,5410113,2022-06-30,15:03:21,China,Rixin Subdistrict,59.46.136.34,Failure,5411107,2022-06-30,16:58:35,Netherlands,North Holland,145.18.23.36,Failure,5079.0,115.2,789.5,2645.3,True
+Admin,5412696,2022-07-01,07:50:18,United Kingdom,England,86.9.150.198,Failure,5413289,2022-07-01,08:55:28,Australia,Victoria,128.250.0.6,Failure,10479.2,65.2,1437.5,9643.4,True
+Admin,5413289,2022-07-01,08:55:28,Australia,Victoria,128.250.0.6,Failure,5413806,2022-07-01,09:30:50,Canada,Nunavut,205.150.123.10,Failure,9450.4,35.4,1314.0,16017.6,True
+Admin,5413806,2022-07-01,09:30:50,Canada,Nunavut,205.150.123.10,Failure,5414866,2022-07-01,10:39:10,Japan,Tokyo,113.37.212.112,Failure,5129.3,68.3,795.5,4506.0,True
+Admin,5414866,2022-07-01,10:39:10,Japan,Tokyo,113.37.212.112,Failure,5415590,2022-07-01,11:28:24,South Korea,Seoul,220.75.242.226,Failure,717.4,49.2,266.1,874.9,True
+Admin,5415590,2022-07-01,11:28:24,South Korea,Seoul,220.75.242.226,Failure,5416167,2022-07-01,12:04:57,Canada,Ontario,99.236.38.83,Failure,6578.5,36.6,969.4,10784.4,True
+Admin,5416167,2022-07-01,12:04:57,Canada,Ontario,99.236.38.83,Failure,5416220,2022-07-01,12:08:22,China,Hong Kong Island,58.152.172.126,Failure,7801.5,3.4,1116.2,137673.5,True
+Admin,5416220,2022-07-01,12:08:22,China,Hong Kong Island,58.152.172.126,Failure,5420064,2022-07-01,18:43:45,Germany,Lower Saxony,89.183.233.12,Failure,5585.8,395.4,850.3,847.6,True
+Admin,5431489,2022-07-05,07:52:39,Canada,British Columbia,64.46.4.243,Failure,5432079,2022-07-05,09:00:11,Hong Kong S.A.R.,Hong Kong Island,137.189.74.24,Failure,6372.9,67.5,944.7,5664.8,True
+Admin,5432079,2022-07-05,09:00:11,Hong Kong S.A.R.,Hong Kong Island,137.189.74.24,Failure,5434056,2022-07-05,11:14:47,Chile,Metropolitana,201.214.87.132,Failure,11611.6,134.6,1573.4,5176.0,True
+Admin,5434056,2022-07-05,11:14:47,Chile,Metropolitana,201.214.87.132,Failure,5434534,2022-07-05,11:46:21,Hong Kong S.A.R.,Hong Kong Island,137.189.74.24,Failure,11611.6,31.6,1573.4,22047.3,True
+Admin,5434534,2022-07-05,11:46:21,Hong Kong S.A.R.,Hong Kong Island,137.189.74.24,Failure,5434944,2022-07-05,12:12:11,Spain,Castile and León,83.37.125.129,Failure,6471.0,25.8,956.5,15048.8,True
+Admin,5434944,2022-07-05,12:12:11,Spain,Castile and León,83.37.125.129,Failure,5436085,2022-07-05,13:31:51,United Kingdom,England,80.176.134.49,Failure,653.8,79.7,258.5,492.2,True
+Admin,5436254,2022-07-05,13:44:06,United Kingdom,England,86.164.145.246,Failure,5436325,2022-07-05,13:49:59,Turkey,Ankara Province,139.179.93.203,Failure,1804.5,5.9,396.5,18350.8,True
+Admin,5436325,2022-07-05,13:49:59,Turkey,Ankara Province,139.179.93.203,Failure,5437081,2022-07-05,14:46:24,Australia,Western Australia,134.7.73.30,Failure,7261.6,56.4,1051.4,7725.1,True
+Admin,5437081,2022-07-05,14:46:24,Australia,Western Australia,134.7.73.30,Failure,5437118,2022-07-05,14:49:03,France,Ile-of-France,93.0.218.45,Failure,8874.1,2.6,1244.9,204786.9,True
+Admin,5437118,2022-07-05,14:49:03,France,Ile-of-France,93.0.218.45,Failure,5437892,2022-07-05,15:58:12,United Kingdom,England,80.168.129.226,Failure,219.0,69.2,206.3,189.9,True
+Admin,5437892,2022-07-05,15:58:12,United Kingdom,England,80.168.129.226,Failure,5438141,2022-07-05,16:23:32,Belgium,Brussels-Capital,164.15.117.237,Failure,198.7,25.3,203.8,471.2,True
+Admin,5440480,2022-07-06,08:59:25,Italy,Basilicata,2.199.65.201,Failure,5442224,2022-07-06,10:58:55,China,Zhengzhou,47.57.9.78,Failure,5070.8,119.5,788.5,2546.0,True
+Admin,5442224,2022-07-06,10:58:55,China,Zhengzhou,47.57.9.78,Failure,5442389,2022-07-06,11:09:56,United Kingdom,England,195.82.39.15,Failure,5260.9,11.0,811.3,28695.8,True
+Admin,5442389,2022-07-06,11:09:56,United Kingdom,England,195.82.39.15,Failure,5445349,2022-07-06,14:45:56,South Korea,Seoul,14.39.48.5,Failure,5502.3,216.0,840.3,1528.4,True
+Admin,5445349,2022-07-06,14:45:56,South Korea,Seoul,14.39.48.5,Failure,5445607,2022-07-06,15:08:23,Germany,Bavaria,141.13.2.149,Failure,5252.1,22.4,810.3,14068.1,True
+Admin,5445607,2022-07-06,15:08:23,Germany,Bavaria,141.13.2.149,Failure,5446834,2022-07-06,17:29:14,Japan,Tokyo,139.162.102.137,Failure,5752.7,140.8,870.3,2451.4,True
+Admin,5446834,2022-07-06,17:29:14,Japan,Tokyo,139.162.102.137,Failure,5448047,2022-07-07,05:58:42,Turkey,Aegean Region,178.245.151.211,Failure,5751.1,749.5,870.1,460.4,False
+Admin,5448047,2022-07-07,05:58:42,Turkey,Aegean Region,178.245.151.211,Failure,5452038,2022-07-07,12:25:19,Ireland,The Municipal District of Nenagh,178.167.227.67,Failure,1944.0,386.6,413.3,301.7,True
+Admin,5452038,2022-07-07,12:25:19,Ireland,The Municipal District of Nenagh,178.167.227.67,Failure,5452745,2022-07-07,13:13:43,Netherlands,Limburg,137.120.159.105,Failure,600.6,48.4,252.1,744.5,True
+Admin,5456371,2022-07-08,06:24:40,United Kingdom,England,158.143.212.178,Failure,5457275,2022-07-08,09:05:32,Japan,Chiyoda,103.209.101.144,Failure,5941.4,160.9,893.0,2215.6,True
+Admin,5457275,2022-07-08,09:05:32,Japan,Chiyoda,103.209.101.144,Failure,5459026,2022-07-08,11:06:05,Italy,Lombardy,93.57.11.66,Failure,6039.1,120.6,904.7,3004.5,True
+Admin,5459026,2022-07-08,11:06:05,Italy,Lombardy,93.57.11.66,Failure,5460103,2022-07-08,12:17:49,Germany,Hesse,193.30.38.200,Failure,403.6,71.7,228.4,337.7,True
+Admin,5460103,2022-07-08,12:17:49,Germany,Hesse,193.30.38.200,Failure,5462287,2022-07-08,14:59:10,Thailand,Chai Nat Province,49.231.13.100,Failure,5435.0,161.4,832.2,2020.4,True
+Admin,5462287,2022-07-08,14:59:10,Thailand,Chai Nat Province,49.231.13.100,Failure,5462405,2022-07-08,15:11:21,China,Hong Kong Island,43.245.222.13,Failure,1052.9,12.2,306.3,5178.2,True
+Admin,5462405,2022-07-08,15:11:21,China,Hong Kong Island,43.245.222.13,Failure,5462752,2022-07-08,15:45:58,Taiwan,Taipei,140.116.51.135,Failure,504.3,34.6,240.5,874.5,True
+Admin,5466746,2022-07-10,15:13:54,China,Hong Kong Island,203.218.249.92,Failure,5466834,2022-07-10,16:47:19,South Korea,Seoul,180.224.95.140,Failure,1305.0,93.4,336.6,838.3,True
+Admin,5468369,2022-07-11,09:35:55,Italy,Lazio,160.80.51.37,Failure,5470344,2022-07-11,11:43:53,Canada,Ontario,50.101.48.95,Failure,4503.4,128.0,720.4,2111.0,True
+Admin,5470344,2022-07-11,11:43:53,Canada,Ontario,50.101.48.95,Failure,5470797,2022-07-11,12:12:08,Germany,Baden-Württemberg,134.155.62.38,Failure,4050.4,28.2,666.0,8617.9,True
+Admin,5470797,2022-07-11,12:12:08,Germany,Baden-Württemberg,134.155.62.38,Failure,5470858,2022-07-11,12:15:49,Italy,Lazio,151.100.157.21,Failure,558.9,3.7,247.1,9063.2,True
+Admin,5470858,2022-07-11,12:15:49,Italy,Lazio,151.100.157.21,Failure,5471928,2022-07-11,13:28:48,United Kingdom,England,82.33.242.34,Failure,969.5,73.0,296.3,796.8,True
+Admin,5471928,2022-07-11,13:28:48,United Kingdom,England,82.33.242.34,Failure,5472249,2022-07-11,13:53:03,United Kingdom,England,131.111.165.25,Failure,125.2,24.2,195.0,310.4,True
+Admin,5472249,2022-07-11,13:53:03,United Kingdom,England,131.111.165.25,Failure,5472609,2022-07-11,14:15:34,China,Xicheng District,221.221.255.170,Failure,5016.0,22.5,781.9,13376.0,True
+Admin,5472609,2022-07-11,14:15:34,China,Xicheng District,221.221.255.170,Failure,5472798,2022-07-11,14:30:54,Germany,Bavaria,88.217.180.117,Failure,4814.1,15.3,757.7,18878.8,True
+Admin,5472798,2022-07-11,14:30:54,Germany,Bavaria,88.217.180.117,Failure,5473022,2022-07-11,14:47:17,Taiwan,Kaohsiung City,36.238.117.223,Failure,5867.1,16.4,884.1,21465.0,True
+Admin,5473022,2022-07-11,14:47:17,Taiwan,Kaohsiung City,36.238.117.223,Failure,5474153,2022-07-11,16:32:57,Hong Kong S.A.R.,Hong Kong Island,144.214.16.15,Failure,394.3,105.7,227.3,223.8,True
+Admin,5474153,2022-07-11,16:32:57,Hong Kong S.A.R.,Hong Kong Island,144.214.16.15,Failure,5475145,2022-07-11,19:03:45,United Kingdom,England,80.176.134.49,Failure,5981.2,150.8,897.7,2379.8,True
+Admin,5475145,2022-07-11,19:03:45,United Kingdom,England,80.176.134.49,Failure,5475400,2022-07-11,20:12:10,South Korea,Seoul,140.238.0.183,Failure,5502.3,68.4,840.3,4826.6,True
+Admin,5475400,2022-07-11,20:12:10,South Korea,Seoul,140.238.0.183,Failure,5475747,2022-07-11,23:22:52,China,Hong Kong Island,193.110.202.157,Failure,1305.0,190.7,336.6,410.6,True
+Admin,5478062,2022-07-12,10:36:48,Taiwan,Taipei,111.250.109.60,Failure,5479391,2022-07-12,12:06:47,Netherlands,North Holland,145.108.137.177,Failure,5872.5,90.0,884.7,3915.0,True
+Admin,5479391,2022-07-12,12:06:47,Netherlands,North Holland,145.108.137.177,Failure,5479489,2022-07-12,12:13:14,China,Tung Lo Wan,123.203.179.178,Failure,5761.7,6.4,871.4,54015.9,True
+Admin,5479489,2022-07-12,12:13:14,China,Tung Lo Wan,123.203.179.178,Failure,5480044,2022-07-12,12:53:29,China,Gongshu District,60.180.240.152,Failure,659.8,40.2,259.2,984.8,True
+Admin,5480044,2022-07-12,12:53:29,China,Gongshu District,60.180.240.152,Failure,5481321,2022-07-12,14:37:14,Canada,Quebec,132.206.50.48,Failure,7129.0,103.8,1035.5,4120.8,True
+Admin,5481321,2022-07-12,14:37:14,Canada,Quebec,132.206.50.48,Failure,5482256,2022-07-12,16:11:03,India,Mumbai,27.106.50.153,Failure,7508.4,93.8,1081.0,4802.8,True
+Admin,5482256,2022-07-12,16:11:03,India,Mumbai,27.106.50.153,Failure,5485634,2022-07-13,10:06:56,Trinidad and Tobago,San Fernando,190.83.174.123,Failure,8723.5,1075.9,1226.8,486.5,False
+Admin,5485634,2022-07-13,10:06:56,Trinidad and Tobago,San Fernando,190.83.174.123,Failure,5488188,2022-07-13,13:04:09,Japan,Chiyoda,103.68.223.227,Failure,8971.8,177.2,1256.6,3037.9,True
+Admin,5488188,2022-07-13,13:04:09,Japan,Chiyoda,103.68.223.227,Failure,5488832,2022-07-13,13:52:38,Turkey,Aegean Region,178.245.151.211,Failure,5751.4,48.5,870.2,7115.1,True
+Admin,5488832,2022-07-13,13:52:38,Turkey,Aegean Region,178.245.151.211,Failure,5490431,2022-07-13,16:06:42,Netherlands,North Holland,145.18.23.36,Failure,1435.1,134.1,352.2,642.1,True
+Admin,5490431,2022-07-13,16:06:42,Netherlands,North Holland,145.18.23.36,Failure,5491290,2022-07-13,18:05:13,Taiwan,Taipei,210.59.240.222,Failure,5872.5,118.5,884.7,2973.4,True
+Admin,5491290,2022-07-13,18:05:13,Taiwan,Taipei,210.59.240.222,Failure,5491519,2022-07-13,18:55:36,Canada,Ontario,99.246.95.171,Failure,7449.8,50.4,1074.0,8868.8,True
+Admin,5491519,2022-07-13,18:55:36,Canada,Ontario,99.246.95.171,Failure,5491987,2022-07-13,21:34:22,China,Rixin Subdistrict,59.46.136.34,Failure,6513.0,158.8,961.6,2460.8,True
+Admin,5498375,2022-07-14,16:24:56,Italy,Emilia-Romagna,82.56.20.65,Failure,5499052,2022-07-14,18:16:26,Switzerland,Zurich,163.156.216.133,Failure,243.0,111.5,209.2,130.8,True
+Admin,5501521,2022-07-15,10:04:15,Taiwan,Zhanghua City,1.168.4.109,Failure,5504833,2022-07-15,13:58:29,China,Xicheng District,111.196.130.171,Failure,1121.8,234.2,314.6,287.4,True
+Admin,5504833,2022-07-15,13:58:29,China,Xicheng District,111.196.130.171,Failure,5504884,2022-07-15,14:02:52,Belgium,Flemish Region,193.191.128.18,Failure,4954.0,4.4,774.5,67554.5,True
+Admin,5504884,2022-07-15,14:02:52,Belgium,Flemish Region,193.191.128.18,Failure,5505454,2022-07-15,14:52:14,China,Guangzhou,27.47.4.226,Failure,5771.0,49.4,872.5,7009.3,True
+Admin,5505454,2022-07-15,14:52:14,China,Guangzhou,27.47.4.226,Failure,5505988,2022-07-15,15:48:55,Canada,Ontario,99.235.32.2,Failure,7748.7,56.7,1109.8,8199.7,True
+Admin,5505988,2022-07-15,15:48:55,Canada,Ontario,99.235.32.2,Failure,5506186,2022-07-15,16:12:45,United Kingdom,England,86.164.145.246,Failure,3511.0,23.8,601.3,8851.3,True
+Admin,5506186,2022-07-15,16:12:45,United Kingdom,England,86.164.145.246,Failure,5507213,2022-07-15,19:21:19,Canada,Alberta,67.210.212.54,Failure,4174.4,188.6,680.9,1328.0,True
+Admin,5508747,2022-07-16,13:02:21,Italy,Umbria,94.163.177.216,Failure,5508940,2022-07-16,13:50:09,India,Mumbai,27.106.50.153,Failure,3827.6,47.8,639.3,4804.5,True
+Admin,5508940,2022-07-16,13:50:09,India,Mumbai,27.106.50.153,Failure,5508980,2022-07-16,14:01:46,China,Gongshu District,210.32.9.230,Failure,3051.3,11.6,546.2,15782.6,True
+Admin,5508980,2022-07-16,14:01:46,China,Gongshu District,210.32.9.230,Failure,5509520,2022-07-16,16:50:34,Canada,Ontario,142.20.20.193,Failure,7178.8,168.8,1041.5,2551.7,True
+Admin,5509520,2022-07-16,16:50:34,Canada,Ontario,142.20.20.193,Failure,5509942,2022-07-17,08:58:48,China,Xicheng District,111.201.149.240,Failure,6577.7,968.2,969.3,407.6,False
+Admin,5512364,2022-07-18,09:58:52,Hong Kong S.A.R.,Hong Kong Island,113.254.169.203,Failure,5513783,2022-07-18,11:41:01,Japan,Shinjuku,153.126.165.249,Failure,1791.8,102.2,395.0,1051.9,True
+Admin,5513783,2022-07-18,11:41:01,Japan,Shinjuku,153.126.165.249,Failure,5513850,2022-07-18,11:46:49,India,Mumbai,111.119.199.22,Failure,4184.6,5.8,682.2,43289.0,True
+Admin,5513850,2022-07-18,11:46:49,India,Mumbai,111.119.199.22,Failure,5514284,2022-07-18,12:15:15,Netherlands,North Brabant,82.173.125.13,Failure,4231.2,28.4,687.7,8939.2,True
+Admin,5514284,2022-07-18,12:15:15,Netherlands,North Brabant,82.173.125.13,Failure,5515007,2022-07-18,13:12:31,Australia,New South Wales,110.20.99.134,Failure,10346.7,57.3,1421.6,10834.2,True
+Admin,5515007,2022-07-18,13:12:31,Australia,New South Wales,110.20.99.134,Failure,5517223,2022-07-18,17:02:55,United Kingdom,England,129.67.118.148,Failure,10595.7,230.4,1451.5,2759.3,True
+Admin,5517223,2022-07-18,17:02:55,United Kingdom,England,129.67.118.148,Failure,5518064,2022-07-18,20:29:41,Germany,North Rhine-Westphalia,78.50.64.153,Failure,369.6,206.8,224.4,107.2,True
+Admin,5518064,2022-07-18,20:29:41,Germany,North Rhine-Westphalia,78.50.64.153,Failure,5518450,2022-07-19,06:50:44,Hong Kong S.A.R.,Hong Kong Island,144.214.16.50,Failure,5699.9,621.0,864.0,550.7,False
+Admin,5518450,2022-07-19,06:50:44,Hong Kong S.A.R.,Hong Kong Island,144.214.16.50,Failure,5520887,2022-07-19,10:52:40,Canada,Ontario,99.231.140.110,Failure,7800.2,241.9,1116.0,1934.7,True
+Admin,5520887,2022-07-19,10:52:40,Canada,Ontario,99.231.140.110,Failure,5523599,2022-07-19,14:09:27,Italy,Piedmont,37.9.176.92,Failure,4077.6,196.8,669.3,1243.2,True
+Admin,5523599,2022-07-19,14:09:27,Italy,Piedmont,37.9.176.92,Failure,5524332,2022-07-19,15:20:51,Germany,Rhineland-Palatinate,212.184.196.203,Failure,369.6,71.4,224.4,310.6,True
+Admin,5524332,2022-07-19,15:20:51,Germany,Rhineland-Palatinate,212.184.196.203,Failure,5524621,2022-07-19,15:53:18,Italy,Lazio,151.100.157.21,Failure,631.5,32.4,255.8,1169.4,True
+Admin,5524621,2022-07-19,15:53:18,Italy,Lazio,151.100.157.21,Failure,5524673,2022-07-19,15:58:31,Canada,Saskatchewan,174.2.172.119,Failure,4992.6,5.2,779.1,57606.9,True
+Admin,5524673,2022-07-19,15:58:31,Canada,Saskatchewan,174.2.172.119,Failure,5524730,2022-07-19,16:04:51,Taiwan,Kaohsiung City,220.142.48.215,Failure,6549.9,6.3,966.0,62380.0,True
+Admin,5526853,2022-07-20,08:20:57,Japan,Chiyoda,103.209.101.144,Failure,5528230,2022-07-20,10:11:50,Hong Kong S.A.R.,Hong Kong Island,158.182.91.121,Failure,1794.8,110.9,395.4,971.0,True
+Admin,5528230,2022-07-20,10:11:50,Hong Kong S.A.R.,Hong Kong Island,158.182.91.121,Failure,5528352,2022-07-20,10:21:16,Switzerland,Zurich,163.156.216.133,Failure,5768.9,9.4,872.3,36822.8,True
+Admin,5528352,2022-07-20,10:21:16,Switzerland,Zurich,163.156.216.133,Failure,5528356,2022-07-20,10:21:21,China,Shanghai,210.13.73.186,Failure,5593.8,0.1,851.3,3356280.0,True
+Admin,5528356,2022-07-20,10:21:21,China,Shanghai,210.13.73.186,Failure,5530180,2022-07-20,12:26:33,United Kingdom,England,82.33.242.34,Failure,5801.0,125.2,876.1,2780.0,True
+Admin,5530180,2022-07-20,12:26:33,United Kingdom,England,82.33.242.34,Failure,5530458,2022-07-20,12:46:24,Germany,North Rhine-Westphalia,46.114.107.128,Failure,413.5,19.8,229.6,1253.0,True
+Admin,5530458,2022-07-20,12:46:24,Germany,North Rhine-Westphalia,46.114.107.128,Failure,5531373,2022-07-20,13:56:58,Canada,Ontario,99.246.95.171,Failure,3626.1,70.6,615.1,3081.7,True
+Admin,5531373,2022-07-20,13:56:58,Canada,Ontario,99.246.95.171,Failure,5533076,2022-07-20,16:36:21,Hong Kong S.A.R.,Hong Kong Island,113.254.169.203,Failure,7719.5,159.4,1106.3,2905.7,True
+Admin,5536454,2022-07-21,10:16:51,Netherlands,Limburg,137.120.159.105,Failure,5537014,2022-07-21,10:55:22,Taiwan,Taipei,111.250.129.135,Failure,5905.6,38.5,888.7,9203.5,True
+Admin,5537014,2022-07-21,10:55:22,Taiwan,Taipei,111.250.129.135,Failure,5538070,2022-07-21,12:05:04,Israel,South District,79.177.186.209,Failure,5158.4,69.7,799.0,4440.5,True
+Admin,5538070,2022-07-21,12:05:04,Israel,South District,79.177.186.209,Failure,5538542,2022-07-21,12:39:21,United Kingdom,England,131.111.165.25,Failure,2249.6,34.3,450.0,3935.2,True
+Admin,5538542,2022-07-21,12:39:21,United Kingdom,England,131.111.165.25,Failure,5539196,2022-07-21,13:25:06,Hong Kong S.A.R.,Hong Kong Island,143.89.57.23,Failure,5946.6,45.8,893.6,7790.3,True
+Admin,5539196,2022-07-21,13:25:06,Hong Kong S.A.R.,Hong Kong Island,143.89.57.23,Failure,5539937,2022-07-21,14:22:26,China,Xicheng District,123.118.29.172,Failure,1226.2,57.3,327.1,1284.0,True
+Admin,5539937,2022-07-21,14:22:26,China,Xicheng District,123.118.29.172,Failure,5540903,2022-07-21,15:51:56,Canada,Ontario,173.32.64.64,Failure,6580.8,89.5,969.7,4411.7,True
+Admin,5542622,2022-07-22,06:00:20,Italy,Umbria,94.163.177.216,Failure,5543407,2022-07-22,08:57:22,Japan,Shinjuku,153.126.165.249,Failure,6062.5,177.0,907.5,2055.1,True
+Admin,5543407,2022-07-22,08:57:22,Japan,Shinjuku,153.126.165.249,Failure,5544721,2022-07-22,10:24:54,Germany,Hesse,80.226.24.2,Failure,5741.7,87.5,869.0,3937.2,True
+Admin,5544721,2022-07-22,10:24:54,Germany,Hesse,80.226.24.2,Failure,5545071,2022-07-22,10:47:48,Colombia,Bogota,152.201.8.70,Failure,5670.7,22.9,860.5,14857.7,True
+Admin,5545071,2022-07-22,10:47:48,Colombia,Bogota,152.201.8.70,Failure,5545490,2022-07-22,11:13:34,Israel,Tel Aviv District,132.66.237.152,Failure,7138.2,25.8,1036.6,16600.5,True
+Admin,5545490,2022-07-22,11:13:34,Israel,Tel Aviv District,132.66.237.152,Failure,5545613,2022-07-22,11:22:43,China,Hongkou District,101.80.35.3,Failure,4942.4,9.2,773.1,32233.0,True
+Admin,5545613,2022-07-22,11:22:43,China,Hongkou District,101.80.35.3,Failure,5546670,2022-07-22,12:34:24,Canada,Ontario,129.97.180.89,Failure,7091.1,71.7,1030.9,5934.0,True
+Admin,5546670,2022-07-22,12:34:24,Canada,Ontario,129.97.180.89,Failure,5546906,2022-07-22,12:50:08,China,Hong Kong Island,43.245.222.13,Failure,7800.7,15.7,1116.1,29811.6,True
+Admin,5546906,2022-07-22,12:50:08,China,Hong Kong Island,43.245.222.13,Failure,5547391,2022-07-22,13:24:56,Canada,Ontario,192.219.239.99,Failure,7800.7,34.8,1116.1,13449.5,True
+Admin,5547391,2022-07-22,13:24:56,Canada,Ontario,192.219.239.99,Failure,5548220,2022-07-22,14:27:24,Spain,Catalonia,193.145.56.241,Failure,4035.2,62.5,664.2,3873.8,True
+Admin,5548220,2022-07-22,14:27:24,Spain,Catalonia,193.145.56.241,Failure,5549093,2022-07-22,15:46:26,New Zealand,Canterbury,222.155.43.191,Failure,11926.7,79.0,1611.2,9058.3,True
+Admin,5551311,2022-07-23,10:18:44,China,Hong Kong Island,193.110.202.161,Failure,5551676,2022-07-23,12:05:40,Japan,Amman,46.185.153.242,Failure,4755.9,106.9,750.7,2669.4,True
+Admin,5551676,2022-07-23,12:05:40,Japan,Amman,46.185.153.242,Failure,5551964,2022-07-23,13:48:28,Hong Kong S.A.R.,Hong Kong Island,158.132.84.191,Failure,4758.0,102.8,751.0,2777.0,True
+Admin,5554566,2022-07-25,09:15:28,Switzerland,Vaud,85.218.20.244,Failure,5556394,2022-07-25,11:24:49,Netherlands,South Holland,130.115.196.237,Failure,383.3,129.4,226.0,177.7,True
+Admin,5556394,2022-07-25,11:24:49,Netherlands,South Holland,130.115.196.237,Failure,5558695,2022-07-25,14:17:29,Italy,Lombardy,193.205.23.67,Failure,494.3,172.7,239.3,171.7,True
+Admin,5558695,2022-07-25,14:17:29,Italy,Lombardy,193.205.23.67,Failure,5559651,2022-07-25,15:55:49,United Kingdom,England,80.176.134.49,Failure,596.1,98.3,251.5,363.8,True
+Admin,5559651,2022-07-25,15:55:49,United Kingdom,England,80.176.134.49,Failure,5560283,2022-07-25,17:23:35,China,Baoding City,124.236.174.119,Failure,5057.8,87.8,786.9,3456.4,True
+Admin,5561889,2022-07-26,08:47:04,China,Gongshu District,210.32.9.230,Failure,5562206,2022-07-26,09:05:16,Germany,Lower Saxony,62.225.70.231,Failure,5337.1,18.2,820.5,17594.8,True
+Admin,5562206,2022-07-26,09:05:16,Germany,Lower Saxony,62.225.70.231,Failure,5562750,2022-07-26,09:50:55,Canada,Ontario,184.151.37.208,Failure,3906.8,45.6,648.8,5140.5,True
+Admin,5562750,2022-07-26,09:50:55,Canada,Ontario,184.151.37.208,Failure,5563081,2022-07-26,10:11:35,China,Xicheng District,114.250.162.124,Failure,6545.7,20.7,965.5,18973.0,True
+Admin,5563081,2022-07-26,10:11:35,China,Xicheng District,114.250.162.124,Failure,5564498,2022-07-26,12:00:32,United Kingdom,England,82.33.242.34,Failure,5132.7,109.0,795.9,2825.3,True
+Admin,5564498,2022-07-26,12:00:32,United Kingdom,England,82.33.242.34,Failure,5565078,2022-07-26,12:43:03,Australia,New South Wales,149.171.209.237,Failure,10650.4,42.5,1458.0,15035.9,True
+Admin,5565078,2022-07-26,12:43:03,Australia,New South Wales,149.171.209.237,Failure,5565463,2022-07-26,13:12:52,Italy,Piedmont,37.9.176.92,Failure,10365.2,29.8,1423.8,20869.5,True
+Admin,5565463,2022-07-26,13:12:52,Italy,Piedmont,37.9.176.92,Failure,5566200,2022-07-26,14:11:22,Finland,Mainland Finland,128.214.103.59,Failure,1263.2,58.5,331.6,1295.6,True
+Admin,5566200,2022-07-26,14:11:22,Finland,Mainland Finland,128.214.103.59,Failure,5566536,2022-07-26,14:41:49,Australia,New South Wales,124.149.43.98,Failure,9444.8,30.4,1313.4,18641.1,True
+Admin,5566536,2022-07-26,14:41:49,Australia,New South Wales,124.149.43.98,Failure,5567147,2022-07-26,15:41:55,Canada,Manitoba,130.179.4.244,Failure,8883.0,60.1,1246.0,8868.2,True
+Admin,5567147,2022-07-26,15:41:55,Canada,Manitoba,130.179.4.244,Failure,5568015,2022-07-26,17:46:23,Belgium,Flemish Region,109.128.49.77,Failure,4082.0,124.5,669.8,1967.2,True
+Admin,5571311,2022-07-27,10:50:28,Germany,Berlin,91.65.217.64,Failure,5571483,2022-07-27,11:03:27,Germany,Rhineland-Palatinate,212.184.196.203,Failure,284.4,13.0,214.1,1312.6,True
+Admin,5571483,2022-07-27,11:03:27,Germany,Rhineland-Palatinate,212.184.196.203,Failure,5572213,2022-07-27,11:54:54,Germany,Bavaria,141.13.2.149,Failure,148.6,51.4,197.8,173.5,True
+Admin,5572213,2022-07-27,11:54:54,Germany,Bavaria,141.13.2.149,Failure,5572274,2022-07-27,11:59:36,Netherlands,South Holland,83.163.223.39,Failure,306.6,4.7,216.8,3914.0,True
+Admin,5572274,2022-07-27,11:59:36,Netherlands,South Holland,83.163.223.39,Failure,5574358,2022-07-27,14:47:48,China,Hong Kong Island,193.110.202.126,Failure,5784.7,168.2,874.2,2063.5,True
+Admin,5574358,2022-07-27,14:47:48,China,Hong Kong Island,193.110.202.126,Failure,5574566,2022-07-27,15:09:21,United Kingdom,Wales,5.71.93.220,Failure,6029.9,21.6,903.6,16749.7,True
+Admin,5574566,2022-07-27,15:09:21,United Kingdom,Wales,5.71.93.220,Failure,5575483,2022-07-27,17:03:03,Belgium,Flemish Region,193.191.128.18,Failure,327.7,113.7,219.3,172.9,True
+Admin,5575483,2022-07-27,17:03:03,Belgium,Flemish Region,193.191.128.18,Failure,5575569,2022-07-27,17:14:07,Canada,Ontario,192.219.239.99,Failure,3769.2,11.1,632.3,20374.1,True
+Admin,5575569,2022-07-27,17:14:07,Canada,Ontario,192.219.239.99,Failure,5575709,2022-07-27,17:37:21,Hong Kong S.A.R.,Hong Kong Island,113.254.169.203,Failure,7800.4,23.2,1116.0,20173.4,True
+Admin,5577039,2022-07-28,07:58:06,China,Hong Kong Island,193.110.202.126,Failure,5578630,2022-07-28,10:07:43,Canada,Ontario,128.100.40.179,Failure,7800.6,129.6,1116.1,3611.4,True
+Admin,5578630,2022-07-28,10:07:43,Canada,Ontario,128.100.40.179,Failure,5579065,2022-07-28,10:39:02,Spain,Castile and León,83.37.125.129,Failure,3686.0,31.3,622.3,7065.8,True
+Admin,5579065,2022-07-28,10:39:02,Spain,Castile and León,83.37.125.129,Failure,5579234,2022-07-28,10:50:32,Germany,Hesse,91.235.236.103,Failure,781.9,11.5,273.8,4079.5,True
+Admin,5583146,2022-07-28,15:53:50,Germany,Baden-Württemberg,134.34.54.10,Failure,5583355,2022-07-28,16:18:49,South Korea,Seoul,27.102.118.37,Failure,5417.1,25.0,830.1,13001.0,True
+Admin,5583355,2022-07-28,16:18:49,South Korea,Seoul,27.102.118.37,Failure,5584174,2022-07-28,18:25:04,United Kingdom,England,129.12.27.90,Failure,5485.8,126.2,838.3,2608.1,True
+Admin,5584174,2022-07-28,18:25:04,United Kingdom,England,129.12.27.90,Failure,5584337,2022-07-28,19:03:51,Belgium,East Flanders,157.193.1.89,Failure,115.1,38.8,193.8,178.0,True
+Admin,5584337,2022-07-28,19:03:51,Belgium,East Flanders,157.193.1.89,Failure,5584621,2022-07-28,20:37:25,United Kingdom,Wales,5.71.93.220,Failure,324.5,93.6,218.9,208.0,True
+Admin,5584621,2022-07-28,20:37:25,United Kingdom,Wales,5.71.93.220,Failure,5584775,2022-07-28,22:11:37,Canada,Alberta,142.244.202.238,Failure,4060.6,94.2,667.3,2586.4,True
+Admin,5585044,2022-07-29,07:12:14,Canada,Ontario,174.113.249.101,Failure,5586113,2022-07-29,09:26:56,Thailand,Bangkok,58.137.188.82,Failure,8470.5,134.7,1196.5,3773.1,True
+Admin,5586113,2022-07-29,09:26:56,Thailand,Bangkok,58.137.188.82,Failure,5586201,2022-07-29,09:33:59,United Kingdom,England,86.164.145.246,Failure,5948.0,7.0,893.8,50982.9,True
+Admin,5586201,2022-07-29,09:33:59,United Kingdom,England,86.164.145.246,Failure,5586735,2022-07-29,10:07:53,China,Hong Kong Island,18.163.121.207,Failure,5993.4,33.9,899.2,10607.8,True
+Admin,5586735,2022-07-29,10:07:53,China,Hong Kong Island,18.163.121.207,Failure,5586834,2022-07-29,10:13:49,Turkey,Aegean Region,178.245.151.211,Failure,5122.1,5.9,794.7,52089.2,True
+Admin,5586834,2022-07-29,10:13:49,Turkey,Aegean Region,178.245.151.211,Failure,5588331,2022-07-29,11:54:42,Taiwan,Kaohsiung City,218.166.226.155,Failure,5426.0,100.9,831.1,3226.6,True
+Admin,5588331,2022-07-29,11:54:42,Taiwan,Kaohsiung City,218.166.226.155,Failure,5588559,2022-07-29,12:06:53,Japan,Amman,46.185.153.242,Failure,5093.9,12.2,791.3,25052.0,True
+Admin,5588559,2022-07-29,12:06:53,Japan,Amman,46.185.153.242,Failure,5589338,2022-07-29,13:02:07,Canada,Newfoundland and Labrador,174.116.11.246,Failure,4571.4,55.2,728.6,4968.9,True
+Admin,5589338,2022-07-29,13:02:07,Canada,Newfoundland and Labrador,174.116.11.246,Failure,5590224,2022-07-29,14:07:59,Hong Kong S.A.R.,Hong Kong Island,144.214.109.112,Failure,7541.6,65.9,1085.0,6866.4,True
+Admin,5590224,2022-07-29,14:07:59,Hong Kong S.A.R.,Hong Kong Island,144.214.109.112,Failure,5591229,2022-07-29,15:34:59,Australia,Western Australia,134.7.73.30,Failure,3749.0,87.0,629.9,2585.5,True
+Admin,5593213,2022-07-30,08:06:05,India,Mumbai,27.106.87.198,Failure,5593469,2022-07-30,09:36:53,Spain,Catalonia,213.143.48.226,Failure,4429.7,90.8,711.6,2927.1,True
+Admin,5593469,2022-07-30,09:36:53,Spain,Catalonia,213.143.48.226,Failure,5594051,2022-07-30,12:12:01,China,Hong Kong Island,18.163.121.207,Failure,6315.5,155.1,937.9,2443.1,True
+Admin,5594359,2022-07-30,13:40:20,China,Chancheng District,113.71.214.96,Failure,5595287,2022-07-31,09:32:25,Mexico,Arboledas,187.153.63.181,Failure,9103.8,1192.1,1272.5,458.2,False
+Admin,5600023,2022-08-01,12:45:12,Germany,North Rhine-Westphalia,78.50.64.153,Failure,5600513,2022-08-01,13:22:09,Canada,Alberta,136.159.215.39,Failure,4569.1,37.0,728.3,7409.4,True
+Admin,5600513,2022-08-01,13:22:09,Canada,Alberta,136.159.215.39,Failure,5601912,2022-08-01,15:20:19,India,Mumbai,27.106.105.219,Failure,7579.7,118.2,1089.6,3847.6,True
+Admin,5601912,2022-08-01,15:20:19,India,Mumbai,27.106.105.219,Failure,5602374,2022-08-01,16:06:15,Hong Kong S.A.R.,Hong Kong Island,144.214.16.50,Failure,2673.9,45.9,500.9,3495.3,True
+Admin,5602374,2022-08-01,16:06:15,Hong Kong S.A.R.,Hong Kong Island,144.214.16.50,Failure,5604849,2022-08-02,08:53:04,Brazil,South,189.86.81.204,Failure,11383.7,1006.8,1546.0,678.4,False
+Admin,5604849,2022-08-02,08:53:04,Brazil,South,189.86.81.204,Failure,5607755,2022-08-02,12:12:54,Canada,Ontario,192.219.239.99,Failure,5406.3,199.8,828.8,1623.5,True
+Admin,5607755,2022-08-02,12:12:54,Canada,Ontario,192.219.239.99,Failure,5608566,2022-08-02,13:13:05,China,Shanghai,61.170.220.7,Failure,7105.9,60.2,1032.7,7082.3,True
+Admin,5608566,2022-08-02,13:13:05,China,Shanghai,61.170.220.7,Failure,5608659,2022-08-02,13:20:05,Germany,Lower Saxony,62.225.70.231,Failure,5338.3,7.0,820.6,45756.9,True
+Admin,5608659,2022-08-02,13:20:05,Germany,Lower Saxony,62.225.70.231,Failure,5609165,2022-08-02,14:00:16,Austria,Tyrol,138.232.214.31,Failure,352.7,40.2,222.3,526.4,True
+Admin,5609165,2022-08-02,14:00:16,Austria,Tyrol,138.232.214.31,Failure,5609679,2022-08-02,14:44:18,China,Hong Kong Island,193.110.202.126,Failure,5662.7,44.0,859.5,7721.9,True
+Admin,5609679,2022-08-02,14:44:18,China,Hong Kong Island,193.110.202.126,Failure,5609754,2022-08-02,14:50:53,Taiwan,Taipei,111.235.221.219,Failure,504.3,6.6,240.5,4584.5,True
+Admin,5609754,2022-08-02,14:50:53,Taiwan,Taipei,111.235.221.219,Failure,5609842,2022-08-02,14:59:52,Canada,British Columbia,50.92.12.168,Failure,5954.4,9.0,894.5,39696.0,True
+Admin,5609842,2022-08-02,14:59:52,Canada,British Columbia,50.92.12.168,Failure,5610104,2022-08-02,15:24:38,Netherlands,Utrecht,87.212.148.142,Failure,4808.6,24.8,757.0,11633.7,True
+Admin,5610104,2022-08-02,15:24:38,Netherlands,Utrecht,87.212.148.142,Failure,5610428,2022-08-02,15:58:41,China,Hong Kong Island,13.94.26.107,Failure,5768.7,34.0,872.2,10180.1,True
+Admin,5610428,2022-08-02,15:58:41,China,Hong Kong Island,13.94.26.107,Failure,5610683,2022-08-02,16:32:12,South Korea,Seongnam-si,221.153.253.191,Failure,1302.1,33.5,336.3,2332.1,True
+Admin,5610683,2022-08-02,16:32:12,South Korea,Seongnam-si,221.153.253.191,Failure,5611755,2022-08-02,20:33:54,United Kingdom,England,148.88.244.87,Failure,5450.1,241.7,834.0,1352.9,True
+Admin,5611755,2022-08-02,20:33:54,United Kingdom,England,148.88.244.87,Failure,5612974,2022-08-03,09:02:16,Australia,New South Wales,124.149.43.98,Failure,10556.4,748.4,1446.8,846.3,False
+Admin,5612974,2022-08-03,09:02:16,Australia,New South Wales,124.149.43.98,Failure,5612985,2022-08-03,09:02:42,Canada,Ontario,142.20.20.193,Failure,9671.7,0.4,1340.6,1450755.0,True
+Admin,5612985,2022-08-03,09:02:42,Canada,Ontario,142.20.20.193,Failure,5613306,2022-08-03,09:28:41,China,Minhang District,39.171.18.1,Failure,7109.9,26.0,1033.2,16407.5,True
+Admin,5613306,2022-08-03,09:28:41,China,Minhang District,39.171.18.1,Failure,5614441,2022-08-03,10:48:11,United Kingdom,England,80.168.129.226,Failure,5721.4,79.5,866.6,4318.0,True
+Admin,5614441,2022-08-03,10:48:11,United Kingdom,England,80.168.129.226,Failure,5615360,2022-08-03,11:54:19,Netherlands,South Holland,130.115.196.237,Failure,200.3,66.1,204.0,181.8,True
+Admin,5615360,2022-08-03,11:54:19,Netherlands,South Holland,130.115.196.237,Failure,5615610,2022-08-03,12:09:40,China,Shanghai,210.13.73.186,Failure,5554.9,15.4,846.6,21642.5,True
+Admin,5615610,2022-08-03,12:09:40,China,Shanghai,210.13.73.186,Failure,5617402,2022-08-03,14:32:01,Canada,Nunavut,205.150.123.10,Failure,5814.7,142.4,877.8,2450.0,True
+Admin,5617402,2022-08-03,14:32:01,Canada,Nunavut,205.150.123.10,Failure,5617858,2022-08-03,15:15:02,South Korea,Seoul,220.75.242.226,Failure,5284.0,43.0,814.1,7373.0,True
+Admin,5617858,2022-08-03,15:15:02,South Korea,Seoul,220.75.242.226,Failure,5618040,2022-08-03,15:35:17,United Kingdom,England,5.67.194.149,Failure,5519.0,20.2,842.3,16393.1,True
+Admin,5620176,2022-08-04,08:15:10,South Korea,Mokpo,180.68.121.82,Failure,5622310,2022-08-04,10:57:08,Canada,British Columbia,64.114.29.216,Failure,5240.8,162.0,808.9,1941.0,True
+Admin,5622310,2022-08-04,10:57:08,Canada,British Columbia,64.114.29.216,Failure,5622596,2022-08-04,11:15:53,India,Mumbai,49.36.20.166,Failure,7615.1,18.8,1093.8,24303.5,True
+Admin,5622596,2022-08-04,11:15:53,India,Mumbai,49.36.20.166,Failure,5622610,2022-08-04,11:17:37,Australia,Western Australia,130.95.110.109,Failure,4529.0,1.7,723.5,159847.1,True
+Admin,5622610,2022-08-04,11:17:37,Australia,Western Australia,130.95.110.109,Failure,5623299,2022-08-04,12:03:22,Hong Kong S.A.R.,Hong Kong Island,113.254.169.203,Failure,3751.2,45.8,630.1,4914.2,True
+Admin,5623299,2022-08-04,12:03:22,Hong Kong S.A.R.,Hong Kong Island,113.254.169.203,Failure,5626998,2022-08-04,17:47:48,Israel,Center District,109.186.173.236,Failure,4810.6,344.4,757.3,838.1,True
+Admin,5626998,2022-08-04,17:47:48,Israel,Center District,109.186.173.236,Failure,5627217,2022-08-04,18:33:35,Thailand,Bangkok,49.49.234.141,Failure,4292.4,45.8,695.1,5623.2,True
+Admin,5627217,2022-08-04,18:33:35,Thailand,Bangkok,49.49.234.141,Failure,5627956,2022-08-05,05:51:07,Brazil,South,189.86.81.204,Failure,10311.4,677.5,1417.4,913.2,False
+Admin,5627956,2022-08-05,05:51:07,Brazil,South,189.86.81.204,Failure,5629053,2022-08-05,09:15:24,China,Gulou District,122.96.44.113,Failure,11827.5,204.3,1599.3,3473.6,True
+Admin,5629053,2022-08-05,09:15:24,China,Gulou District,122.96.44.113,Failure,5629088,2022-08-05,09:18:11,Germany,North Rhine-Westphalia,62.143.132.153,Failure,5332.9,2.8,819.9,114276.4,True
+Admin,5629088,2022-08-05,09:18:11,Germany,North Rhine-Westphalia,62.143.132.153,Failure,5629847,2022-08-05,10:08:28,Russia,Moscow,92.242.58.12,Failure,1265.1,50.3,331.8,1509.1,True
+Admin,5629847,2022-08-05,10:08:28,Russia,Moscow,92.242.58.12,Failure,5629988,2022-08-05,10:16:04,Canada,Ontario,99.246.95.171,Failure,4450.8,7.6,714.1,35137.9,True
+Admin,5629988,2022-08-05,10:16:04,Canada,Ontario,99.246.95.171,Failure,5630198,2022-08-05,10:29:41,India,Mumbai,106.194.54.109,Failure,7571.4,13.6,1088.6,33403.2,True
+Admin,5630198,2022-08-05,10:29:41,India,Mumbai,106.194.54.109,Failure,5630485,2022-08-05,10:50:55,China,Xicheng District,221.216.48.151,Failure,2954.7,21.2,534.6,8362.4,True
+Admin,5630568,2022-08-05,10:55:39,China,Xicheng District,123.118.187.156,Failure,5632384,2022-08-05,12:55:45,Israel,Center District,109.186.173.236,Failure,4429.0,120.1,711.5,2212.7,True
+Admin,5632384,2022-08-05,12:55:45,Israel,Center District,109.186.173.236,Failure,5633667,2022-08-05,14:32:50,United Kingdom,England,80.176.134.49,Failure,2225.5,97.1,447.1,1375.2,True
+Admin,5633667,2022-08-05,14:32:50,United Kingdom,England,80.176.134.49,Failure,5633854,2022-08-05,14:47:39,Hong Kong S.A.R.,Hong Kong Island,143.89.57.80,Failure,5981.2,14.8,897.7,24248.1,True
+Admin,5633854,2022-08-05,14:47:39,Hong Kong S.A.R.,Hong Kong Island,143.89.57.80,Failure,5637456,2022-08-06,13:57:49,Colombia,Bogotá,186.28.38.43,Failure,10495.1,1390.2,1439.4,453.0,False
+Admin,5637456,2022-08-06,13:57:49,Colombia,Bogotá,186.28.38.43,Failure,5637785,2022-08-06,15:45:06,United Kingdom,England,82.33.242.34,Failure,5175.2,107.3,801.0,2893.9,True
+Admin,5639813,2022-08-08,09:01:14,Australia,Western Australia,130.95.110.109,Failure,5642753,2022-08-08,12:22:26,Germany,Lower Saxony,62.225.70.231,Failure,8557.4,201.2,1206.9,2551.9,True
+Admin,5643806,2022-08-08,13:38:33,Germany,Lower Saxony,93.218.102.59,Failure,5645699,2022-08-08,16:34:57,Canada,Alberta,142.244.202.238,Failure,4424.7,176.4,711.0,1505.0,True
+Admin,5645699,2022-08-08,16:34:57,Canada,Alberta,142.244.202.238,Failure,5646686,2022-08-08,19:30:25,China,Minhang District,101.87.43.21,Failure,5735.0,175.5,868.2,1960.7,True
+Admin,5646686,2022-08-08,19:30:25,China,Minhang District,101.87.43.21,Failure,5647649,2022-08-09,08:06:05,Germany,Baden-Württemberg,212.65.1.131,Failure,5518.2,755.7,842.2,438.1,False
+Admin,5648349,2022-08-09,09:14:24,Germany,Hesse,91.209.160.17,Failure,5648995,2022-08-09,10:02:45,United Kingdom,Scotland,82.40.223.148,Failure,645.1,48.4,257.4,799.7,True
+Admin,5648995,2022-08-09,10:02:45,United Kingdom,Scotland,82.40.223.148,Failure,5650067,2022-08-09,11:20:12,Netherlands,Limburg,137.120.159.105,Failure,507.4,77.4,240.9,393.3,True
+Admin,5650067,2022-08-09,11:20:12,Netherlands,Limburg,137.120.159.105,Failure,5650336,2022-08-09,11:38:04,India,Mumbai,183.87.140.254,Failure,4218.0,17.9,686.2,14138.5,True
+Admin,5650336,2022-08-09,11:38:04,India,Mumbai,183.87.140.254,Failure,5651429,2022-08-09,12:57:53,Switzerland,Thurgau,31.164.143.224,Failure,4039.3,79.8,664.7,3037.1,True
+Admin,5651429,2022-08-09,12:57:53,Switzerland,Thurgau,31.164.143.224,Failure,5652813,2022-08-09,14:49:43,Hong Kong S.A.R.,Hong Kong Island,144.214.16.15,Failure,5745.9,111.8,869.5,3083.7,True
+Admin,5652813,2022-08-09,14:49:43,Hong Kong S.A.R.,Hong Kong Island,144.214.16.15,Failure,5653503,2022-08-09,15:57:15,Italy,Lazio,89.97.163.253,Failure,5766.4,67.5,872.0,5125.7,True
+Admin,5659964,2022-08-10,13:35:50,China,Chancheng District,113.71.214.96,Failure,5661875,2022-08-10,16:23:33,Canada,Alberta,142.244.202.241,Failure,6459.6,167.7,955.2,2311.1,True
+Admin,5664856,2022-08-11,09:51:57,Hong Kong S.A.R.,Hong Kong Island,143.89.57.23,Failure,5666633,2022-08-11,11:46:52,Netherlands,North Holland,145.18.23.36,Failure,5766.1,114.9,871.9,3011.0,True
+Admin,5666633,2022-08-11,11:46:52,Netherlands,North Holland,145.18.23.36,Failure,5669216,2022-08-11,14:56:06,Taiwan,Taichung,114.33.67.118,Failure,5895.2,189.2,887.4,1869.5,True
+Admin,5669216,2022-08-11,14:56:06,Taiwan,Taichung,114.33.67.118,Failure,5669227,2022-08-11,14:56:55,Germany,Berlin,141.14.24.208,Failure,5583.9,0.8,850.1,418792.5,True
+Admin,5669227,2022-08-11,14:56:55,Germany,Berlin,141.14.24.208,Failure,5669636,2022-08-11,15:35:56,Australia,New South Wales,54.66.185.187,Failure,10000.5,39.0,1380.1,15385.4,True
+Admin,5674681,2022-08-12,11:52:45,Taiwan,Taipei,111.250.51.87,Failure,5676287,2022-08-12,13:50:37,Israel,Center District,109.186.173.236,Failure,5135.1,117.9,796.2,2613.3,True
+Admin,5676287,2022-08-12,13:50:37,Israel,Center District,109.186.173.236,Failure,5678678,2022-08-12,18:26:55,Canada,Ontario,129.97.180.48,Failure,5828.3,276.3,879.4,1265.6,True
+Admin,5681973,2022-08-14,12:18:54,Russia,Moscow,178.140.2.19,Failure,5682030,2022-08-14,13:14:11,Colombia,Chía,179.33.3.84,Failure,6762.9,55.3,991.5,7337.7,True
+Admin,5682870,2022-08-15,08:30:50,Israel,Tel Aviv District,132.66.237.152,Failure,5683702,2022-08-15,09:38:13,Netherlands,North Holland,83.81.21.208,Failure,2061.3,67.4,427.4,1835.0,True
+Admin,5683702,2022-08-15,09:38:13,Netherlands,North Holland,83.81.21.208,Failure,5683801,2022-08-15,09:45:34,Germany,North Rhine-Westphalia,128.176.106.238,Failure,134.3,7.4,196.1,1088.9,True
+Admin,5683801,2022-08-15,09:45:34,Germany,North Rhine-Westphalia,128.176.106.238,Failure,5683954,2022-08-15,09:54:22,Italy,Lazio,151.100.157.21,Failure,731.8,8.8,267.8,4989.5,True
+Admin,5684410,2022-08-15,10:24:04,Italy,Lazio,151.100.157.21,Failure,5685863,2022-08-15,12:05:38,Australia,New South Wales,149.171.209.237,Failure,10141.8,101.6,1397.0,5989.3,True
+Admin,5685863,2022-08-15,12:05:38,Australia,New South Wales,149.171.209.237,Failure,5688490,2022-08-15,15:36:10,South Korea,Seoul,14.39.48.5,Failure,5177.1,210.5,801.3,1475.7,True
+Admin,5690688,2022-08-16,07:57:04,France,Ile-of-France,93.0.218.45,Failure,5691407,2022-08-16,09:08:16,Germany,North Rhine-Westphalia,37.201.224.60,Failure,263.8,71.2,211.7,222.3,True
+Admin,5691407,2022-08-16,09:08:16,Germany,North Rhine-Westphalia,37.201.224.60,Failure,5691455,2022-08-16,09:10:39,Taiwan,Taipei,111.235.221.219,Failure,5851.7,2.4,882.2,146292.5,True
+Admin,5691455,2022-08-16,09:10:39,Taiwan,Taipei,111.235.221.219,Failure,5692287,2022-08-16,10:11:12,Uruguay,Montevideo,164.73.78.138,Failure,11744.7,60.6,1589.4,11628.4,True
+Admin,5692287,2022-08-16,10:11:12,Uruguay,Montevideo,164.73.78.138,Failure,5693374,2022-08-16,11:22:04,China,Xicheng District,106.121.165.216,Failure,11899.1,70.9,1607.9,10069.8,True
+Admin,5693374,2022-08-16,11:22:04,China,Xicheng District,106.121.165.216,Failure,5693811,2022-08-16,11:52:19,Italy,Lombardy,193.205.23.67,Failure,5018.2,30.2,782.2,9969.9,True
+Admin,5693811,2022-08-16,11:52:19,Italy,Lombardy,193.205.23.67,Failure,5693937,2022-08-16,11:59:18,Canada,British Columbia,64.114.29.216,Failure,5290.8,7.0,814.9,45349.7,True
+Admin,5693937,2022-08-16,11:59:18,Canada,British Columbia,64.114.29.216,Failure,5696478,2022-08-16,15:04:53,Austria,Tyrol,138.232.214.31,Failure,5233.6,185.6,808.0,1691.9,True
+Admin,5696478,2022-08-16,15:04:53,Austria,Tyrol,138.232.214.31,Failure,5697635,2022-08-16,17:09:42,Canada,Prince Edward Island,24.222.220.203,Failure,3387.4,124.8,586.5,1628.6,True
+Admin,5697635,2022-08-16,17:09:42,Canada,Prince Edward Island,24.222.220.203,Failure,5697744,2022-08-16,17:23:07,Australia,Victoria,114.77.60.252,Failure,10890.4,13.4,1486.8,48763.0,True
+Admin,5697744,2022-08-16,17:23:07,Australia,Victoria,114.77.60.252,Failure,5697782,2022-08-16,17:30:16,Turkey,Aegean Region,178.245.151.211,Failure,9122.9,7.2,1274.7,76024.2,True
+Admin,5697782,2022-08-16,17:30:16,Turkey,Aegean Region,178.245.151.211,Failure,5698096,2022-08-16,18:24:21,Australia,New South Wales,211.30.217.150,Failure,9344.4,54.1,1301.3,10363.5,True
+Admin,5698096,2022-08-16,18:24:21,Australia,New South Wales,211.30.217.150,Failure,5699304,2022-08-17,08:02:40,Norway,Viken,85.165.238.87,Failure,9916.8,818.3,1370.0,727.1,False
+Admin,5699304,2022-08-17,08:02:40,Norway,Viken,85.165.238.87,Failure,5700671,2022-08-17,10:06:02,Austria,Tyrol,138.232.214.31,Failure,870.8,123.4,284.5,423.4,True
+Admin,5700671,2022-08-17,10:06:02,Austria,Tyrol,138.232.214.31,Failure,5701521,2022-08-17,11:04:52,China,Gongshu District,210.32.9.175,Failure,5493.8,58.8,839.3,5605.9,True
+Admin,5701521,2022-08-17,11:04:52,China,Gongshu District,210.32.9.175,Failure,5702228,2022-08-17,11:54:10,Colombia,Bogotá,190.26.210.93,Failure,9845.9,49.3,1361.5,11982.8,True
+Admin,5702228,2022-08-17,11:54:10,Colombia,Bogotá,190.26.210.93,Failure,5703258,2022-08-17,13:04:54,Canada,Ontario,129.97.180.200,Failure,2710.0,70.7,505.2,2299.9,True
+Admin,5703258,2022-08-17,13:04:54,Canada,Ontario,129.97.180.200,Failure,5705435,2022-08-17,16:24:54,Japan,Shinjuku,153.126.165.249,Failure,6412.5,200.0,949.5,1923.8,True
+Admin,5705435,2022-08-17,16:24:54,Japan,Shinjuku,153.126.165.249,Failure,5706743,2022-08-17,21:06:29,United Kingdom,England,158.143.212.178,Failure,5939.7,281.6,892.8,1265.6,True
+Admin,5706743,2022-08-17,21:06:29,United Kingdom,England,158.143.212.178,Failure,5707681,2022-08-18,08:58:04,Taiwan,Taipei,111.235.221.219,Failure,6079.2,711.6,909.5,512.6,False
+Admin,5707681,2022-08-18,08:58:04,Taiwan,Taipei,111.235.221.219,Failure,5709636,2022-08-18,11:18:39,Greece,Attica,79.129.45.200,Failure,5567.6,140.6,848.1,2375.9,True
+Admin,5709636,2022-08-18,11:18:39,Greece,Attica,79.129.45.200,Failure,5710687,2022-08-18,12:32:54,Canada,Alberta,142.244.202.241,Failure,5619.6,74.2,854.4,4544.2,True
+Admin,5710687,2022-08-18,12:32:54,Canada,Alberta,142.244.202.241,Failure,5711213,2022-08-18,13:14:32,Canada,Ontario,50.101.48.95,Failure,1634.6,41.6,376.2,2357.6,True
+Admin,5711213,2022-08-18,13:14:32,Canada,Ontario,50.101.48.95,Failure,5711738,2022-08-18,14:00:32,United Kingdom,England,147.188.22.247,Failure,3555.3,46.0,606.6,4637.3,True
+Admin,5711738,2022-08-18,14:00:32,United Kingdom,England,147.188.22.247,Failure,5711775,2022-08-18,14:03:16,Australia,Western Australia,130.95.110.109,Failure,9074.2,2.7,1268.9,201648.9,True
+Admin,5711775,2022-08-18,14:03:16,Australia,Western Australia,130.95.110.109,Failure,5711805,2022-08-18,14:05:00,Japan,Shinjuku,150.95.212.28,Failure,4925.4,1.7,771.0,173837.6,True
+Admin,5713373,2022-08-18,17:12:42,Japan,Shinjuku,153.126.165.249,Failure,5714360,2022-08-18,23:29:49,Germany,North Rhine-Westphalia,128.176.106.238,Failure,5725.1,377.1,867.0,910.9,True
+Admin,5715466,2022-08-19,09:15:39,United Kingdom,England,90.206.83.110,Failure,5716900,2022-08-19,10:56:46,Germany,Hesse,80.187.102.61,Failure,465.9,101.1,235.9,276.5,True
+Admin,5716900,2022-08-19,10:56:46,Germany,Hesse,80.187.102.61,Failure,5717299,2022-08-19,11:23:45,China,Hong Kong Island,40.83.72.175,Failure,5624.4,27.0,854.9,12498.7,True
+Admin,5720121,2022-08-19,15:00:40,China,Guangzhou,116.21.58.148,Failure,5720459,2022-08-19,15:34:31,United Kingdom,England,82.40.179.247,Failure,5908.7,33.8,889.0,10488.8,True
+Admin,5720459,2022-08-19,15:34:31,United Kingdom,England,82.40.179.247,Failure,5721285,2022-08-19,17:41:59,Germany,Hesse,83.136.73.85,Failure,402.1,127.5,228.3,189.2,True
+Admin,5722224,2022-08-20,08:26:52,United Kingdom,England,129.67.24.147,Failure,5722350,2022-08-20,09:05:15,Austria,Tyrol,138.232.214.31,Failure,645.3,38.4,257.4,1008.3,True
+Admin,5725554,2022-08-22,08:19:23,Sweden,Stockholm,130.237.148.62,Failure,5726308,2022-08-22,09:32:33,Australia,Western Australia,130.95.110.109,Failure,8355.6,73.2,1182.7,6848.9,True
+Admin,5726308,2022-08-22,09:32:33,Australia,Western Australia,130.95.110.109,Failure,5726738,2022-08-22,10:02:20,Australia,Queensland,130.102.82.9,Failure,2243.8,29.8,449.3,4517.7,True
+Admin,5726738,2022-08-22,10:02:20,Australia,Queensland,130.102.82.9,Failure,5728242,2022-08-22,11:49:59,China,Shanghai,101.87.140.21,Failure,4556.2,107.6,726.7,2540.6,True
+Admin,5728242,2022-08-22,11:49:59,China,Shanghai,101.87.140.21,Failure,5729224,2022-08-22,12:58:53,Taiwan,Taipei,111.250.51.87,Failure,427.6,68.9,231.3,372.4,True
+Admin,5729224,2022-08-22,12:58:53,Taiwan,Taipei,111.250.51.87,Failure,5730825,2022-08-22,15:13:45,United Kingdom,England,155.245.54.14,Failure,6078.7,134.9,909.4,2703.6,True
+Admin,5730825,2022-08-22,15:13:45,United Kingdom,England,155.245.54.14,Failure,5731676,2022-08-22,16:48:58,Canada,Ontario,67.193.125.24,Failure,3411.1,95.2,589.3,2149.9,True
+Admin,5731676,2022-08-22,16:48:58,Canada,Ontario,67.193.125.24,Failure,5732532,2022-08-22,19:42:35,Canada,British Columbia,137.82.163.131,Failure,2203.7,173.6,444.4,761.6,True
+Admin,5732532,2022-08-22,19:42:35,Canada,British Columbia,137.82.163.131,Failure,5732916,2022-08-22,23:03:51,China,Shanghai,61.170.220.7,Failure,5617.5,201.3,854.1,1674.4,True
+Admin,5732916,2022-08-22,23:03:51,China,Shanghai,61.170.220.7,Failure,5733422,2022-08-23,08:06:36,Canada,Ontario,192.219.239.99,Failure,7105.9,542.8,1032.7,785.5,False
+Admin,5733422,2022-08-23,08:06:36,Canada,Ontario,192.219.239.99,Failure,5735846,2022-08-23,11:05:18,Japan,Shinjuku,150.95.212.28,Failure,6412.5,178.7,949.5,2153.0,True
+Admin,5735846,2022-08-23,11:05:18,Japan,Shinjuku,150.95.212.28,Failure,5738092,2022-08-23,13:30:11,China,Minhang District,101.80.32.25,Failure,1101.2,144.9,312.1,456.0,True
+Admin,5738092,2022-08-23,13:30:11,China,Minhang District,101.80.32.25,Failure,5740150,2022-08-23,16:17:03,Turkey,Aegean Region,178.245.151.211,Failure,5134.1,166.9,796.1,1845.7,True
+Admin,5740150,2022-08-23,16:17:03,Turkey,Aegean Region,178.245.151.211,Failure,5740513,2022-08-23,17:00:42,Australia,New South Wales,124.149.43.98,Failure,9347.6,43.6,1301.7,12863.7,True
+Admin,5740513,2022-08-23,17:00:42,Australia,New South Wales,124.149.43.98,Failure,5741033,2022-08-23,18:25:59,Canada,Ontario,173.32.64.64,Failure,9617.3,85.3,1334.1,6764.8,True
+Admin,5741033,2022-08-23,18:25:59,Canada,Ontario,173.32.64.64,Failure,5741592,2022-08-23,21:39:53,India,Mumbai,27.106.87.198,Failure,7803.6,193.9,1116.4,2414.7,True
+Admin,5741592,2022-08-23,21:39:53,India,Mumbai,27.106.87.198,Failure,5743326,2022-08-24,09:47:23,Canada,British Columbia,64.46.4.243,Failure,7620.2,727.5,1094.4,628.5,False
+Admin,5743326,2022-08-24,09:47:23,Canada,British Columbia,64.46.4.243,Failure,5749467,2022-08-24,22:42:13,China,Hong Kong Island,43.245.222.13,Failure,6373.3,774.8,944.8,493.5,True
+Admin,5749467,2022-08-24,22:42:13,China,Hong Kong Island,43.245.222.13,Failure,5750360,2022-08-25,08:54:56,Bahamas,Nassau,24.244.142.180,Failure,9075.0,612.7,1269.0,888.7,False
+Admin,5750360,2022-08-25,08:54:56,Bahamas,Nassau,24.244.142.180,Failure,5750456,2022-08-25,08:59:44,Germany,Hesse,165.225.73.54,Failure,4738.7,4.8,748.6,59233.8,True
+Admin,5750456,2022-08-25,08:59:44,Germany,Hesse,165.225.73.54,Failure,5751316,2022-08-25,10:02:59,Canada,Ontario,129.97.180.89,Failure,3989.1,63.2,658.7,3787.1,True
+Admin,5751316,2022-08-25,10:02:59,Canada,Ontario,129.97.180.89,Failure,5753057,2022-08-25,12:00:36,Hong Kong S.A.R.,Hong Kong Island,137.189.75.126,Failure,7800.4,117.6,1116.0,3979.8,True
+Admin,5753057,2022-08-25,12:00:36,Hong Kong S.A.R.,Hong Kong Island,137.189.75.126,Failure,5753060,2022-08-25,12:00:43,Malaysia,Selangor,175.143.254.119,Failure,1574.2,0.1,368.9,944520.0,True
+Admin,5753060,2022-08-25,12:00:43,Malaysia,Selangor,175.143.254.119,Failure,5754049,2022-08-25,13:08:37,South Korea,Seongnam-si,221.153.253.191,Failure,2875.9,67.9,525.1,2541.3,True
+Admin,5754049,2022-08-25,13:08:37,South Korea,Seongnam-si,221.153.253.191,Failure,5754678,2022-08-25,13:56:33,China,Shanghai,101.87.140.21,Failure,534.7,47.9,244.2,669.8,True
+Admin,5754678,2022-08-25,13:56:33,China,Shanghai,101.87.140.21,Failure,5755236,2022-08-25,14:41:22,Australia,New South Wales,110.20.212.174,Failure,4899.0,44.8,767.9,6561.2,True
+Admin,5755236,2022-08-25,14:41:22,Australia,New South Wales,110.20.212.174,Failure,5755740,2022-08-25,15:27:25,New Zealand,Auckland,130.216.238.108,Failure,1345.0,46.0,341.4,1754.3,True
+Admin,5755740,2022-08-25,15:27:25,New Zealand,Auckland,130.216.238.108,Failure,5758750,2022-08-26,09:00:38,Netherlands,North Holland,80.57.99.254,Failure,11259.0,1053.2,1531.1,641.4,False
+Admin,5758750,2022-08-26,09:00:38,Netherlands,North Holland,80.57.99.254,Failure,5758865,2022-08-26,09:06:43,Germany,Bavaria,141.13.2.149,Failure,309.8,6.1,217.2,3047.2,True
+Admin,5758865,2022-08-26,09:06:43,Germany,Bavaria,141.13.2.149,Failure,5759370,2022-08-26,09:43:36,Canada,Ontario,173.32.64.64,Failure,4077.9,36.9,669.3,6630.7,True
+Admin,5759370,2022-08-26,09:43:36,Canada,Ontario,173.32.64.64,Failure,5759382,2022-08-26,09:44:26,Germany,Baden-Württemberg,134.34.54.10,Failure,4094.2,0.8,671.3,307065.0,True
+Admin,5759382,2022-08-26,09:44:26,Germany,Baden-Württemberg,134.34.54.10,Failure,5763909,2022-08-26,15:05:36,China,Hongkou District,101.80.35.3,Failure,5562.7,321.2,847.5,1039.1,True
+Admin,5763909,2022-08-26,15:05:36,China,Hongkou District,101.80.35.3,Failure,5763977,2022-08-26,15:12:52,Canada,Alberta,96.52.229.128,Failure,5719.7,7.3,866.4,47011.2,True
+Admin,5763977,2022-08-26,15:12:52,Canada,Alberta,96.52.229.128,Failure,5764089,2022-08-26,15:23:16,Hong Kong S.A.R.,Hong Kong Island,137.189.75.126,Failure,6478.1,10.4,957.4,37373.7,True
+Admin,5764089,2022-08-26,15:23:16,Hong Kong S.A.R.,Hong Kong Island,137.189.75.126,Failure,5764367,2022-08-26,15:52:38,Canada,Manitoba,130.179.4.244,Failure,7096.6,29.4,1031.6,14482.9,True
+Admin,5764367,2022-08-26,15:52:38,Canada,Manitoba,130.179.4.244,Failure,5764539,2022-08-26,16:14:19,China,Gongshu District,210.32.9.175,Failure,6445.4,21.7,953.4,17821.4,True
+Admin,5764539,2022-08-26,16:14:19,China,Gongshu District,210.32.9.175,Failure,5765413,2022-08-26,18:59:43,Canada,Quebec,132.206.50.48,Failure,7129.0,165.4,1035.5,2586.1,True
+Admin,5765912,2022-08-27,07:17:59,Italy,Lazio,160.80.51.37,Failure,5766725,2022-08-27,11:40:27,Sweden,Stockholm,213.115.175.62,Failure,1228.0,262.5,327.4,280.7,True
+Admin,5769353,2022-08-29,08:51:43,India,Mumbai,27.106.105.219,Failure,5769663,2022-08-29,09:08:08,China,Hong Kong Island,58.152.172.126,Failure,2673.7,16.4,500.8,9781.8,True
+Admin,5769663,2022-08-29,09:08:08,China,Hong Kong Island,58.152.172.126,Failure,5770786,2022-08-29,10:28:09,Germany,Hesse,165.225.27.84,Failure,5690.4,80.0,862.8,4267.8,True
+Admin,5770786,2022-08-29,10:28:09,Germany,Hesse,165.225.27.84,Failure,5771108,2022-08-29,10:49:38,South Korea,Seoul,27.102.118.37,Failure,5314.6,21.5,817.8,14831.4,True
+Admin,5771108,2022-08-29,10:49:38,South Korea,Seoul,27.102.118.37,Failure,5771675,2022-08-29,11:26:52,Spain,Castile-La Mancha,195.76.170.54,Failure,6246.4,37.2,929.6,10074.8,True
+Admin,5771675,2022-08-29,11:26:52,Spain,Castile-La Mancha,195.76.170.54,Failure,5772325,2022-08-29,12:11:31,United Kingdom,England,131.111.165.25,Failure,865.3,44.6,283.8,1164.1,True
+Admin,5772325,2022-08-29,12:11:31,United Kingdom,England,131.111.165.25,Failure,5772724,2022-08-29,12:40:45,China,Wenling,125.127.181.143,Failure,5839.2,29.2,880.7,11998.4,True
+Admin,5772724,2022-08-29,12:40:45,China,Wenling,125.127.181.143,Failure,5773030,2022-08-29,13:04:53,United Kingdom,England,128.40.31.88,Failure,6158.9,24.1,919.1,15333.4,True
+Admin,5776815,2022-08-30,07:56:55,China,Minhang District,101.87.43.21,Failure,5777376,2022-08-30,09:01:29,South Korea,Seoul,140.238.0.183,Failure,554.4,64.6,246.5,514.9,True
+Admin,5777552,2022-08-30,09:12:09,South Korea,Seoul,211.202.89.116,Failure,5778529,2022-08-30,10:21:55,Thailand,Bangkok,161.200.69.52,Failure,2313.6,69.8,457.6,1988.8,True
+Admin,5778529,2022-08-30,10:21:55,Thailand,Bangkok,161.200.69.52,Failure,5779902,2022-08-30,11:58:12,China,Mianyang City,171.93.231.199,Failure,1260.9,96.3,331.3,785.6,True
+Admin,5779902,2022-08-30,11:58:12,China,Mianyang City,171.93.231.199,Failure,5779916,2022-08-30,11:58:52,Colombia,Bogota,152.201.8.70,Failure,9930.8,0.7,1371.7,851211.4,True
+Admin,5779916,2022-08-30,11:58:52,Colombia,Bogota,152.201.8.70,Failure,5780270,2022-08-30,12:24:13,United Kingdom,England,86.141.140.199,Failure,5001.6,25.4,780.2,11814.8,True
+Admin,5780270,2022-08-30,12:24:13,United Kingdom,England,86.141.140.199,Failure,5782606,2022-08-30,15:25:32,United Kingdom,England,86.164.145.246,Failure,252.1,181.3,210.3,83.4,True
+Admin,5782606,2022-08-30,15:25:32,United Kingdom,England,86.164.145.246,Failure,5783083,2022-08-30,16:15:06,Japan,Tokyo,139.162.102.137,Failure,5931.0,49.6,891.7,7174.6,True
+Admin,5783083,2022-08-30,16:15:06,Japan,Tokyo,139.162.102.137,Failure,5784298,2022-08-30,20:29:49,Taiwan,Taipei,111.250.109.60,Failure,1307.6,254.7,336.9,308.0,True
+Admin,5784298,2022-08-30,20:29:49,Taiwan,Taipei,111.250.109.60,Failure,5785191,2022-08-31,08:39:18,Germany,Hesse,165.225.73.24,Failure,5823.8,729.5,878.9,479.0,False
+Admin,5785606,2022-08-31,09:06:57,Germany,Hesse,199.247.41.103,Failure,5786858,2022-08-31,10:37:49,India,Mumbai,106.194.54.109,Failure,4081.4,90.9,669.8,2694.0,True
+Admin,5786858,2022-08-31,10:37:49,India,Mumbai,106.194.54.109,Failure,5788008,2022-08-31,11:59:24,Canada,Ontario,129.97.23.237,Failure,7804.3,81.6,1116.5,5738.5,True
+Admin,5788008,2022-08-31,11:59:24,Canada,Ontario,129.97.23.237,Failure,5788632,2022-08-31,12:44:05,Germany,Lower Saxony,89.183.233.12,Failure,3952.5,44.7,654.3,5305.4,True
+Admin,5788632,2022-08-31,12:44:05,Germany,Lower Saxony,89.183.233.12,Failure,5789017,2022-08-31,13:13:46,Canada,Manitoba,130.179.4.244,Failure,4192.8,29.7,683.1,8470.3,True
+Admin,5794232,2022-09-01,09:51:37,China,Hong Kong,112.119.15.146,Failure,5795274,2022-09-01,10:59:31,Italy,Lombardy,93.57.11.66,Failure,5812.4,67.9,877.5,5136.1,True
+Admin,5795274,2022-09-01,10:59:31,Italy,Lombardy,93.57.11.66,Failure,5795396,2022-09-01,11:07:25,South Korea,Seoul,140.238.0.183,Failure,5519.0,7.9,842.3,41916.5,True
+Admin,5795396,2022-09-01,11:07:25,South Korea,Seoul,140.238.0.183,Failure,5796143,2022-09-01,11:58:25,United Kingdom,England,86.141.140.199,Failure,5674.7,51.0,861.0,6676.1,True
+Admin,5796143,2022-09-01,11:58:25,United Kingdom,England,86.141.140.199,Failure,5796451,2022-09-01,12:17:40,Australia,New South Wales,149.171.209.237,Failure,10794.9,19.2,1475.4,33734.1,True
+Admin,5796451,2022-09-01,12:17:40,Australia,New South Wales,149.171.209.237,Failure,5799870,2022-09-01,18:04:35,India,Mumbai,106.194.54.109,Failure,6309.5,346.9,937.1,1091.3,True
+Admin,5801758,2022-09-02,09:11:15,Germany,North Rhine-Westphalia,95.223.83.177,Failure,5803155,2022-09-02,10:46:39,Canada,Ontario,192.219.239.99,Failure,3880.3,95.4,645.6,2440.4,True
+Admin,5803155,2022-09-02,10:46:39,Canada,Ontario,192.219.239.99,Failure,5803701,2022-09-02,11:23:06,Switzerland,Zurich,62.240.192.35,Failure,4079.6,36.4,669.6,6724.6,True
+Admin,5803701,2022-09-02,11:23:06,Switzerland,Zurich,62.240.192.35,Failure,5804736,2022-09-02,12:32:46,Canada,Ontario,129.100.161.138,Failure,4128.2,69.7,675.4,3553.7,True
+Admin,5804736,2022-09-02,12:32:46,Canada,Ontario,129.100.161.138,Failure,5804774,2022-09-02,12:35:24,South Korea,Seoul,193.122.108.206,Failure,6593.1,2.6,971.2,152148.5,True
+Admin,5804774,2022-09-02,12:35:24,South Korea,Seoul,193.122.108.206,Failure,5805099,2022-09-02,12:59:41,Mexico,Jalisco,189.162.174.80,Failure,7253.6,24.3,1050.4,17910.1,True
+Admin,5805099,2022-09-02,12:59:41,Mexico,Jalisco,189.162.174.80,Failure,5806863,2022-09-02,15:17:59,Netherlands,Utrecht,87.212.148.142,Failure,5835.1,138.3,880.2,2531.5,True
+Admin,5806863,2022-09-02,15:17:59,Netherlands,Utrecht,87.212.148.142,Failure,5807338,2022-09-02,16:02:34,Canada,Saskatchewan,174.2.172.119,Failure,4222.7,44.6,686.7,5680.8,True
+Admin,5807338,2022-09-02,16:02:34,Canada,Saskatchewan,174.2.172.119,Failure,5807725,2022-09-02,16:51:12,India,Mumbai,49.36.21.80,Failure,7518.2,48.6,1082.2,9281.7,True
+Admin,5807725,2022-09-02,16:51:12,India,Mumbai,49.36.21.80,Failure,5807739,2022-09-02,16:52:38,Finland,Mainland Finland,128.214.103.59,Failure,3679.3,1.4,621.5,157684.3,True
+Admin,5809658,2022-09-03,11:23:16,Ireland,The Municipal District of Nenagh,178.167.227.67,Failure,5810169,2022-09-03,14:34:41,China,Zhengzhou,149.129.86.239,Failure,5439.4,191.4,832.7,1705.1,True
+Admin,5812478,2022-09-06,09:09:31,Australia,Victoria,128.250.0.6,Failure,5813213,2022-09-06,10:07:54,United Kingdom,England,86.164.145.246,Failure,10529.0,58.4,1443.5,10817.5,True
+Admin,5813213,2022-09-06,10:07:54,United Kingdom,England,86.164.145.246,Failure,5813760,2022-09-06,10:46:45,Canada,Saskatchewan,174.2.172.119,Failure,4053.6,38.8,666.4,6268.5,True
+Admin,5813760,2022-09-06,10:46:45,Canada,Saskatchewan,174.2.172.119,Failure,5813948,2022-09-06,11:01:33,Mexico,Chihuahua,170.70.83.137,Failure,1637.4,14.8,376.5,6638.1,True
+Admin,5813948,2022-09-06,11:01:33,Mexico,Chihuahua,170.70.83.137,Failure,5817669,2022-09-06,16:08:05,Netherlands,North Holland,165.225.241.45,Failure,5513.1,306.5,841.6,1079.2,True
+Admin,5817669,2022-09-06,16:08:05,Netherlands,North Holland,165.225.241.45,Failure,5817994,2022-09-06,16:45:57,China,Shanghai,210.13.73.186,Failure,5521.5,37.9,842.6,8741.2,True
+Admin,5817994,2022-09-06,16:45:57,China,Shanghai,210.13.73.186,Failure,5818060,2022-09-06,16:53:34,Canada,Ontario,129.97.23.237,Failure,7105.9,7.6,1032.7,56099.2,True
+Admin,5818060,2022-09-06,16:53:34,Canada,Ontario,129.97.23.237,Failure,5818473,2022-09-06,17:54:05,China,Xicheng District,106.121.165.216,Failure,6580.0,60.5,969.6,6525.6,True
+Admin,5818473,2022-09-06,17:54:05,China,Xicheng District,106.121.165.216,Failure,5818514,2022-09-06,18:00:38,South Korea,Seoul,27.102.118.37,Failure,594.2,6.6,251.3,5401.8,True
+Admin,5820101,2022-09-07,08:51:38,Germany,North Rhine-Westphalia,62.143.132.153,Failure,5820212,2022-09-07,08:57:31,France,Ile-of-France,93.0.218.45,Failure,291.0,5.9,214.9,2959.3,True
+Admin,5820212,2022-09-07,08:57:31,France,Ile-of-France,93.0.218.45,Failure,5820879,2022-09-07,09:47:27,United Kingdom,England,86.141.140.199,Failure,448.4,49.9,233.8,539.2,True
+Admin,5820879,2022-09-07,09:47:27,United Kingdom,England,86.141.140.199,Failure,5821158,2022-09-07,10:04:08,Canada,Quebec,70.29.204.218,Failure,2985.5,16.7,538.3,10726.3,True
+Admin,5821158,2022-09-07,10:04:08,Canada,Quebec,70.29.204.218,Failure,5823735,2022-09-07,13:04:57,Germany,North Rhine-Westphalia,46.114.107.128,Failure,3548.7,180.8,605.8,1177.7,True
+Admin,5823735,2022-09-07,13:04:57,Germany,North Rhine-Westphalia,46.114.107.128,Failure,5824529,2022-09-07,14:06:09,Belgium,Flemish Region,91.182.57.214,Failure,128.7,61.2,195.4,126.2,True
+Admin,5824529,2022-09-07,14:06:09,Belgium,Flemish Region,91.182.57.214,Failure,5824818,2022-09-07,14:30:14,Colombia,Bogotá,186.80.191.193,Failure,5449.4,24.1,833.9,13567.0,True
+Admin,5824818,2022-09-07,14:30:14,Colombia,Bogotá,186.80.191.193,Failure,5825114,2022-09-07,14:54:05,Japan,Umegaoka,124.39.252.122,Failure,8898.7,23.8,1247.8,22433.7,True
+Admin,5825114,2022-09-07,14:54:05,Japan,Umegaoka,124.39.252.122,Failure,5826447,2022-09-07,17:38:37,Australia,New South Wales,110.20.212.174,Failure,4866.1,164.5,763.9,1774.9,True
+Admin,5826447,2022-09-07,17:38:37,Australia,New South Wales,110.20.212.174,Failure,5827059,2022-09-07,20:41:47,Switzerland,Vaud,85.218.20.244,Failure,10391.5,183.2,1427.0,3403.3,True
+Admin,5828034,2022-09-08,08:52:31,United Kingdom,England,82.40.179.247,Failure,5828596,2022-09-08,09:34:30,Malaysia,Selangor,175.143.254.119,Failure,6564.0,42.0,967.7,9377.1,True
+Admin,5828596,2022-09-08,09:34:30,Malaysia,Selangor,175.143.254.119,Failure,5829676,2022-09-08,10:44:03,Australia,New South Wales,149.171.210.153,Failure,4106.0,69.6,672.7,3539.7,True
+Admin,5829676,2022-09-08,10:44:03,Australia,New South Wales,149.171.210.153,Failure,5831609,2022-09-08,12:51:28,Thailand,Bangkok,161.200.69.52,Failure,4680.2,127.4,741.6,2204.2,True
+Admin,5831609,2022-09-08,12:51:28,Thailand,Bangkok,161.200.69.52,Failure,5832015,2022-09-08,13:18:42,Taiwan,Taipei,140.116.51.135,Failure,1573.1,27.2,368.8,3470.1,True
+Admin,5832015,2022-09-08,13:18:42,Taiwan,Taipei,140.116.51.135,Failure,5832120,2022-09-08,13:25:53,Colombia,Bogota,152.201.8.70,Failure,10136.9,7.2,1396.4,84474.2,True
+Admin,5832120,2022-09-08,13:25:53,Colombia,Bogota,152.201.8.70,Failure,5833534,2022-09-08,15:17:14,Taiwan,Taipei,111.250.129.135,Failure,10136.2,111.4,1396.3,5459.4,True
+Admin,5833534,2022-09-08,15:17:14,Taiwan,Taipei,111.250.129.135,Failure,5834242,2022-09-08,16:30:14,Switzerland,Vaud,85.3.14.59,Failure,6042.5,73.0,905.1,4966.4,True
+Admin,5839528,2022-09-09,12:30:39,Germany,Berlin,91.65.217.64,Failure,5841604,2022-09-09,15:26:27,China,Guangzhou,116.21.58.148,Failure,5361.5,175.8,823.4,1829.9,True
+Admin,5841604,2022-09-09,15:26:27,China,Guangzhou,116.21.58.148,Failure,5842229,2022-09-09,16:47:48,Japan,Tokyo,139.162.102.137,Failure,1807.4,81.4,396.9,1332.2,True
+Admin,5842229,2022-09-09,16:47:48,Japan,Tokyo,139.162.102.137,Failure,5843161,2022-09-09,20:58:30,China,Minhang District,180.158.55.145,Failure,1106.7,250.7,312.8,264.9,True
+Admin,5847538,2022-09-12,10:01:17,United Kingdom,England,195.82.39.15,Failure,5848046,2022-09-12,10:32:00,France,Ile-of-France,93.0.218.45,Failure,218.6,30.7,206.2,427.2,True
+Admin,5848046,2022-09-12,10:32:00,France,Ile-of-France,93.0.218.45,Failure,5848193,2022-09-12,10:43:54,China,Hong Kong Island,40.83.72.175,Failure,5990.0,11.9,898.8,30201.7,True
+Admin,5848193,2022-09-12,10:43:54,China,Hong Kong Island,40.83.72.175,Failure,5848956,2022-09-12,11:36:07,China,Xicheng District,221.221.255.170,Failure,1226.5,52.2,327.2,1409.8,True
+Admin,5848956,2022-09-12,11:36:07,China,Xicheng District,221.221.255.170,Failure,5850053,2022-09-12,12:49:59,Canada,Ontario,128.100.40.248,Failure,6578.2,73.9,969.4,5340.9,True
+Admin,5850053,2022-09-12,12:49:59,Canada,Ontario,128.100.40.248,Failure,5851559,2022-09-12,14:42:21,Hong Kong S.A.R.,Hong Kong Island,119.247.96.77,Failure,7800.2,112.4,1116.0,4163.8,True
+Admin,5851559,2022-09-12,14:42:21,Hong Kong S.A.R.,Hong Kong Island,119.247.96.77,Failure,5851752,2022-09-12,15:00:12,South Korea,Seoul,140.238.0.183,Failure,1304.6,17.8,336.6,4397.5,True
+Admin,5851752,2022-09-12,15:00:12,South Korea,Seoul,140.238.0.183,Failure,5851973,2022-09-12,15:21:09,Germany,Hesse,165.225.72.124,Failure,5228.4,21.0,807.4,14938.3,True
+Admin,5852983,2022-09-12,17:15:06,Germany,Hesse,165.225.27.84,Failure,5853963,2022-09-12,20:56:56,Australia,New South Wales,110.20.99.134,Failure,10242.5,221.8,1409.1,2770.7,True
+Admin,5853963,2022-09-12,20:56:56,Australia,New South Wales,110.20.99.134,Failure,5854513,2022-09-13,07:55:32,South Korea,Seoul,211.202.89.116,Failure,5174.8,658.6,801.0,471.4,False
+Admin,5854513,2022-09-13,07:55:32,South Korea,Seoul,211.202.89.116,Failure,5855815,2022-09-13,09:57:37,China,Xicheng District,221.221.255.170,Failure,599.1,122.1,251.9,294.4,True
+Admin,5855815,2022-09-13,09:57:37,China,Xicheng District,221.221.255.170,Failure,5855961,2022-09-13,10:07:11,China,Hong Kong Island,18.163.121.207,Failure,1226.5,9.6,327.2,7665.6,True
+Admin,5855961,2022-09-13,10:07:11,China,Hong Kong Island,18.163.121.207,Failure,5856648,2022-09-13,10:55:53,Germany,Lower Saxony,92.77.85.49,Failure,5587.8,48.7,850.5,6884.4,True
+Admin,5856648,2022-09-13,10:55:53,Germany,Lower Saxony,92.77.85.49,Failure,5857926,2022-09-13,12:22:46,United Kingdom,England,80.176.134.49,Failure,418.6,86.9,230.2,289.0,True
+Admin,5857926,2022-09-13,12:22:46,United Kingdom,England,80.176.134.49,Failure,5858330,2022-09-13,12:52:25,Colombia,Bogotá,186.28.38.43,Failure,5278.7,29.6,813.4,10700.1,True
+Admin,5858330,2022-09-13,12:52:25,Colombia,Bogotá,186.28.38.43,Failure,5859633,2022-09-13,14:32:14,Turkey,Aegean Region,178.245.151.211,Failure,6620.3,99.8,974.4,3980.1,True
+Admin,5859633,2022-09-13,14:32:14,Turkey,Aegean Region,178.245.151.211,Failure,5860244,2022-09-13,15:25:07,Germany,Hesse,165.225.27.84,Failure,1212.4,52.9,325.5,1375.1,True
+Admin,5860244,2022-09-13,15:25:07,Germany,Hesse,165.225.27.84,Failure,5860640,2022-09-13,16:05:40,United Kingdom,England,129.67.24.147,Failure,448.1,40.6,233.8,662.2,True
+Admin,5860640,2022-09-13,16:05:40,United Kingdom,England,129.67.24.147,Failure,5861834,2022-09-13,19:42:14,Taiwan,Kaohsiung City,220.142.48.215,Failure,6207.3,216.6,924.9,1719.5,True
+Admin,5861834,2022-09-13,19:42:14,Taiwan,Kaohsiung City,220.142.48.215,Failure,5862708,2022-09-14,08:11:17,Uruguay,Montevideo,164.73.78.138,Failure,11564.7,749.0,1567.8,926.4,False
+Admin,5862708,2022-09-14,08:11:17,Uruguay,Montevideo,164.73.78.138,Failure,5863575,2022-09-14,09:34:55,United Kingdom,England,86.164.145.246,Failure,6862.5,83.6,1003.5,4925.2,True
+Admin,5863575,2022-09-14,09:34:55,United Kingdom,England,86.164.145.246,Failure,5864121,2022-09-14,10:09:53,Germany,Lower Saxony,84.174.53.98,Failure,394.5,35.0,227.3,676.3,True
+Admin,5864121,2022-09-14,10:09:53,Germany,Lower Saxony,84.174.53.98,Failure,5864355,2022-09-14,10:26:12,South Korea,Seoul,27.102.128.32,Failure,5218.5,16.3,806.2,19209.2,True
+Admin,5864355,2022-09-14,10:26:12,South Korea,Seoul,27.102.128.32,Failure,5866687,2022-09-14,13:15:35,China,Xicheng District,221.221.255.170,Failure,594.2,169.4,251.3,210.5,True
+Admin,5866687,2022-09-14,13:15:35,China,Xicheng District,221.221.255.170,Failure,5867591,2022-09-14,14:31:50,France,Ile-of-France,93.0.218.45,Failure,5112.1,76.2,793.5,4025.3,True
+Admin,5867591,2022-09-14,14:31:50,France,Ile-of-France,93.0.218.45,Failure,5867813,2022-09-14,14:49:13,Switzerland,Zurich,163.156.216.133,Failure,308.9,17.4,217.1,1065.2,True
+Admin,5867813,2022-09-14,14:49:13,Switzerland,Zurich,163.156.216.133,Failure,5869762,2022-09-14,19:41:33,Canada,British Columbia,50.92.12.168,Failure,5163.0,292.3,799.6,1059.8,True
+Admin,5872755,2022-09-15,10:53:14,China,Xicheng District,223.72.46.241,Failure,5873544,2022-09-15,11:53:12,Canada,Ontario,174.113.249.101,Failure,6578.4,60.0,969.4,6578.4,True
+Admin,5873544,2022-09-15,11:53:12,Canada,Ontario,174.113.249.101,Failure,5873757,2022-09-15,12:06:19,Canada,British Columbia,207.23.194.216,Failure,2078.0,13.1,429.4,9517.6,True
+Admin,5873757,2022-09-15,12:06:19,Canada,British Columbia,207.23.194.216,Failure,5875514,2022-09-15,14:28:04,Germany,North Rhine-Westphalia,195.49.224.20,Failure,4887.1,141.8,766.5,2067.9,True
+Admin,5877830,2022-09-16,07:54:40,Hong Kong S.A.R.,Hong Kong Island,143.89.57.80,Failure,5878105,2022-09-16,08:38:13,India,Mumbai,106.194.54.109,Failure,2673.9,43.6,500.9,3679.7,True
+Admin,5878105,2022-09-16,08:38:13,India,Mumbai,106.194.54.109,Failure,5879688,2022-09-16,10:36:38,China,Minhang District,101.94.188.193,Failure,3127.9,118.4,555.3,1585.1,True
+Admin,5879799,2022-09-16,10:44:39,China,Minhang District,101.94.188.193,Failure,5880571,2022-09-16,11:40:32,Switzerland,Vaud,85.3.14.59,Failure,5714.4,55.9,865.7,6133.5,True
+Admin,5880571,2022-09-16,11:40:32,Switzerland,Vaud,85.3.14.59,Failure,5881532,2022-09-16,12:51:03,China,Nankai District,117.9.248.240,Failure,5133.7,70.5,796.0,4369.1,True
+Admin,5881532,2022-09-16,12:51:03,China,Nankai District,117.9.248.240,Failure,5882502,2022-09-16,14:11:21,Austria,Tyrol,138.232.214.31,Failure,4926.5,80.3,771.2,3681.1,True
+Admin,5882502,2022-09-16,14:11:21,Austria,Tyrol,138.232.214.31,Failure,5883731,2022-09-16,16:23:33,United Kingdom,England,128.40.31.88,Failure,972.6,132.2,296.7,441.4,True
+Admin,5883731,2022-09-16,16:23:33,United Kingdom,England,128.40.31.88,Failure,5883773,2022-09-16,16:28:49,South Korea,Seoul,27.102.128.32,Failure,5742.9,5.3,869.1,65014.0,True
+Admin,5883773,2022-09-16,16:28:49,South Korea,Seoul,27.102.128.32,Failure,5883870,2022-09-16,16:43:05,Germany,Berlin,91.65.217.64,Failure,5057.6,14.3,786.9,21220.7,True
+Admin,5883870,2022-09-16,16:43:05,Germany,Berlin,91.65.217.64,Failure,5884136,2022-09-16,17:17:58,Italy,Piedmont,37.9.176.92,Failure,573.4,34.9,248.8,985.8,True
+Admin,5884136,2022-09-16,17:17:58,Italy,Piedmont,37.9.176.92,Failure,5884145,2022-09-16,17:19:45,Canada,Ontario,99.235.32.2,Failure,4086.8,1.8,670.4,136226.7,True
+Admin,5884145,2022-09-16,17:19:45,Canada,Ontario,99.235.32.2,Failure,5884540,2022-09-16,18:40:40,China,Xicheng District,114.250.162.124,Failure,6573.2,80.9,968.8,4875.1,True
+Admin,5884540,2022-09-16,18:40:40,China,Xicheng District,114.250.162.124,Failure,5885026,2022-09-16,21:25:27,China,Jiangxi,111.77.80.153,Failure,786.6,164.8,274.4,286.4,True
+Admin,5885026,2022-09-16,21:25:27,China,Jiangxi,111.77.80.153,Failure,5885189,2022-09-16,23:24:01,Mexico,Ciudad de México,200.52.70.146,Failure,8378.4,118.6,1185.4,4238.7,True
+Admin,5885189,2022-09-16,23:24:01,Mexico,Ciudad de México,200.52.70.146,Failure,5886171,2022-09-17,12:41:36,Finland,Mainland Finland,128.214.103.59,Failure,6116.0,797.6,913.9,460.1,False
+Admin,5891204,2022-09-19,11:45:48,Germany,Hesse,199.247.41.103,Failure,5893750,2022-09-19,15:04:32,China,Gongshu District,210.32.9.175,Failure,5484.4,198.7,838.1,1656.1,True
+Admin,5893750,2022-09-19,15:04:32,China,Gongshu District,210.32.9.175,Failure,5893755,2022-09-19,15:05:04,Germany,Baden-Württemberg,212.65.1.131,Failure,5516.8,0.5,842.0,662016.0,True
+Admin,5894125,2022-09-19,15:43:37,Germany,Hesse,91.209.160.17,Failure,5895162,2022-09-19,18:20:26,Taiwan,Kaohsiung City,220.142.48.215,Failure,5926.7,156.8,891.2,2267.9,True
+Admin,5895162,2022-09-19,18:20:26,Taiwan,Kaohsiung City,220.142.48.215,Failure,5895880,2022-09-19,22:54:12,South Korea,Seoul,14.39.48.5,Failure,1108.5,273.8,313.0,242.9,True
+Admin,5895993,2022-09-20,06:05:34,China,Guangzhou,27.47.4.226,Failure,5896969,2022-09-20,09:05:33,United Kingdom,England,155.245.54.14,Failure,5901.2,180.0,888.1,1967.1,True
+Admin,5896969,2022-09-20,09:05:33,United Kingdom,England,155.245.54.14,Failure,5896972,2022-09-20,09:05:38,Hong Kong S.A.R.,Hong Kong Island,144.214.16.50,Failure,5981.2,0.1,897.7,3588720.0,True
+Admin,5896972,2022-09-20,09:05:38,Hong Kong S.A.R.,Hong Kong Island,144.214.16.50,Failure,5897905,2022-09-20,10:17:03,China,Zhengzhou,47.57.4.86,Failure,863.4,71.4,283.6,725.5,True
+Admin,5897905,2022-09-20,10:17:03,China,Zhengzhou,47.57.4.86,Failure,5899053,2022-09-20,11:40:01,India,Mumbai,27.106.50.153,Failure,2723.1,83.0,506.8,1968.5,True
+Admin,5899053,2022-09-20,11:40:01,India,Mumbai,27.106.50.153,Failure,5900607,2022-09-20,13:35:31,Bahamas,Nassau,24.244.142.180,Failure,8791.7,115.5,1235.0,4567.1,True
+Admin,5900607,2022-09-20,13:35:31,Bahamas,Nassau,24.244.142.180,Failure,5903088,2022-09-20,17:45:58,Australia,New South Wales,54.66.185.187,Failure,9481.4,250.4,1317.8,2271.9,True
+Admin,5903088,2022-09-20,17:45:58,Australia,New South Wales,54.66.185.187,Failure,5903878,2022-09-20,21:43:25,United Kingdom,England,80.168.129.226,Failure,10559.4,237.4,1447.1,2668.8,True
+Admin,5903878,2022-09-20,21:43:25,United Kingdom,England,80.168.129.226,Failure,5904470,2022-09-21,08:07:27,Canada,Alberta,142.244.202.238,Failure,4226.1,624.0,687.1,406.4,False
+Admin,5904470,2022-09-21,08:07:27,Canada,Alberta,142.244.202.238,Failure,5905664,2022-09-21,09:53:41,Italy,Lazio,151.100.157.21,Failure,5108.1,106.2,793.0,2885.9,True
+Admin,5905664,2022-09-21,09:53:41,Italy,Lazio,151.100.157.21,Failure,5906015,2022-09-21,10:13:11,China,Xicheng District,221.221.255.170,Failure,5047.7,19.5,785.7,15531.4,True
+Admin,5906015,2022-09-21,10:13:11,China,Xicheng District,221.221.255.170,Failure,5906781,2022-09-21,11:05:54,Spain,Catalonia,213.0.109.81,Failure,5469.5,52.7,836.3,6227.1,True
+Admin,5906781,2022-09-21,11:05:54,Spain,Catalonia,213.0.109.81,Failure,5906804,2022-09-21,11:07:16,Netherlands,South Holland,130.115.196.237,Failure,735.8,1.4,268.3,31534.3,True
+Admin,5906804,2022-09-21,11:07:16,Netherlands,South Holland,130.115.196.237,Failure,5909403,2022-09-21,14:15:48,China,Hong Kong Island,193.110.202.126,Failure,5796.0,188.5,875.5,1844.9,True
+Admin,5911059,2022-09-21,17:09:16,Hong Kong S.A.R.,Hong Kong Island,113.254.169.203,Failure,5911225,2022-09-21,17:33:54,China,Baoding City,124.236.174.119,Failure,1160.8,24.6,319.3,2831.2,True
+Admin,5911225,2022-09-21,17:33:54,China,Baoding City,124.236.174.119,Failure,5911385,2022-09-21,18:03:12,Canada,Manitoba,24.79.96.199,Failure,5991.4,29.3,899.0,12269.1,True
+Admin,5911385,2022-09-21,18:03:12,Canada,Manitoba,24.79.96.199,Failure,5911699,2022-09-21,19:10:15,China,Gulou District,122.96.44.113,Failure,6364.2,67.0,943.7,5699.3,True
+Admin,5912995,2022-09-22,08:55:52,Germany,North Rhine-Westphalia,128.176.106.238,Failure,5913141,2022-09-22,09:04:31,Belgium,Flemish Region,84.196.177.238,Failure,142.6,8.6,197.1,994.9,True
+Admin,5914457,2022-09-22,10:39:26,Netherlands,Limburg,137.120.159.105,Failure,5915435,2022-09-22,11:47:38,Italy,Lazio,151.100.157.21,Failure,697.6,68.2,263.7,613.7,True
+Admin,5915435,2022-09-22,11:47:38,Italy,Lazio,151.100.157.21,Failure,5916678,2022-09-22,13:12:17,Australia,Victoria,128.250.176.68,Failure,9932.9,84.6,1371.9,7044.6,True
+Admin,5916678,2022-09-22,13:12:17,Australia,Victoria,128.250.176.68,Failure,5917049,2022-09-22,13:42:17,Switzerland,Vaud,85.218.20.244,Failure,10245.9,30.0,1409.5,20491.8,True
+Admin,5917049,2022-09-22,13:42:17,Switzerland,Vaud,85.218.20.244,Failure,5917695,2022-09-22,14:34:39,Spain,Catalonia,213.0.109.81,Failure,421.6,52.4,230.6,482.7,True
+Admin,5917695,2022-09-22,14:34:39,Spain,Catalonia,213.0.109.81,Failure,5917849,2022-09-22,14:49:20,China,Xicheng District,106.121.165.216,Failure,5469.5,14.7,836.3,22324.5,True
+Admin,5917849,2022-09-22,14:49:20,China,Xicheng District,106.121.165.216,Failure,5918767,2022-09-22,16:31:03,China,Guangzhou,116.21.58.148,Failure,1176.0,101.7,321.1,693.8,True
+Admin,5920258,2022-09-23,07:52:54,Kenya,Samburu,105.230.235.148,Failure,5922354,2022-09-23,10:52:10,Australia,New South Wales,110.20.212.174,Failure,7570.3,179.3,1088.4,2533.3,True
+Admin,5922354,2022-09-23,10:52:10,Australia,New South Wales,110.20.212.174,Failure,5922818,2022-09-23,11:24:58,Canada,Ontario,67.193.125.24,Failure,9828.9,32.8,1359.5,17979.7,True
+Admin,5922818,2022-09-23,11:24:58,Canada,Ontario,67.193.125.24,Failure,5923527,2022-09-23,12:18:07,Canada,Nunavut,205.150.123.10,Failure,1333.4,53.2,340.0,1503.8,True
+Admin,5923527,2022-09-23,12:18:07,Canada,Nunavut,205.150.123.10,Failure,5923849,2022-09-23,12:41:27,Sweden,Stockholm,130.237.148.62,Failure,3443.0,23.3,593.2,8866.1,True
+Admin,5923849,2022-09-23,12:41:27,Sweden,Stockholm,130.237.148.62,Failure,5925359,2022-09-23,14:45:22,United Kingdom,England,86.141.140.199,Failure,1103.8,123.9,312.5,534.5,True
+Admin,5925359,2022-09-23,14:45:22,United Kingdom,England,86.141.140.199,Failure,5925866,2022-09-23,15:34:46,India,Mumbai,111.119.199.22,Failure,4759.9,49.4,751.2,5781.3,True
+Admin,5925866,2022-09-23,15:34:46,India,Mumbai,111.119.199.22,Failure,5927094,2022-09-23,18:23:36,France,Ile-of-France,93.0.218.45,Failure,4361.0,168.8,703.3,1550.1,True
+Admin,5927094,2022-09-23,18:23:36,France,Ile-of-France,93.0.218.45,Failure,5927479,2022-09-23,19:56:13,China,Rixin Subdistrict,59.46.136.34,Failure,5337.0,92.6,820.4,3458.1,True
+Admin,5931795,2022-09-26,08:32:21,New Zealand,Wellington Region,122.62.35.157,Failure,5932460,2022-09-26,09:26:23,Belgium,Flemish Region,91.182.57.214,Failure,11645.1,54.0,1577.4,12939.0,True
+Admin,5932460,2022-09-26,09:26:23,Belgium,Flemish Region,91.182.57.214,Failure,5932979,2022-09-26,10:03:21,United Kingdom,England,148.88.244.87,Failure,364.0,37.0,223.7,590.3,True
+Admin,5932979,2022-09-26,10:03:21,United Kingdom,England,148.88.244.87,Failure,5933002,2022-09-26,10:04:25,United Kingdom,England,80.168.129.226,Failure,210.2,1.1,205.2,11465.5,True
+Admin,5933002,2022-09-26,10:04:25,United Kingdom,England,80.168.129.226,Failure,5934081,2022-09-26,11:18:48,China,Hong Kong Island,193.110.202.126,Failure,5981.3,74.4,897.8,4823.6,True
+Admin,5935996,2022-09-26,13:45:35,China,Guangzhou,27.47.4.226,Failure,5936118,2022-09-26,13:54:06,United Kingdom,Scotland,82.40.223.148,Failure,5836.8,8.5,880.4,41200.9,True
+Admin,5936118,2022-09-26,13:54:06,United Kingdom,Scotland,82.40.223.148,Failure,5936122,2022-09-26,13:54:18,India,Mumbai,49.36.21.80,Failure,4597.1,0.2,731.7,1379130.0,True
+Admin,5936122,2022-09-26,13:54:18,India,Mumbai,49.36.21.80,Failure,5936616,2022-09-26,14:35:40,Taiwan,Taichung,211.75.206.5,Failure,3076.1,41.4,549.1,4458.1,True
+Admin,5936616,2022-09-26,14:35:40,Taiwan,Taichung,211.75.206.5,Failure,5939204,2022-09-27,07:52:54,Canada,Ontario,174.113.249.101,Failure,7581.8,1037.2,1089.8,438.6,False
+Admin,5939204,2022-09-27,07:52:54,Canada,Ontario,174.113.249.101,Failure,5939218,2022-09-27,07:53:40,Italy,Lazio,151.100.157.21,Failure,4401.4,0.8,708.2,330105.0,True
+Admin,5939218,2022-09-27,07:53:40,Italy,Lazio,151.100.157.21,Failure,5941559,2022-09-27,10:58:26,Germany,Hesse,199.247.41.103,Failure,596.2,184.8,251.5,193.6,True
+Admin,5941559,2022-09-27,10:58:26,Germany,Hesse,199.247.41.103,Failure,5941889,2022-09-27,11:20:41,United Kingdom,England,129.67.24.147,Failure,446.6,22.2,233.6,1207.0,True
+Admin,5952734,2022-09-28,14:38:07,Canada,Ontario,129.97.180.48,Failure,5953072,2022-09-28,15:05:08,Canada,Alberta,136.159.215.39,Failure,1643.8,27.0,377.3,3652.9,True
+Admin,5959111,2022-09-29,12:18:07,China,Guangzhou,27.47.4.226,Failure,5959161,2022-09-29,12:22:03,Belgium,Flemish Region,193.191.128.18,Failure,5771.0,3.9,872.5,88784.6,True
+Admin,5959161,2022-09-29,12:22:03,Belgium,Flemish Region,193.191.128.18,Failure,5959847,2022-09-29,13:14:20,Israel,Center District,109.186.173.236,Failure,2059.0,52.3,427.1,2362.1,True
+Admin,5959847,2022-09-29,13:14:20,Israel,Center District,109.186.173.236,Failure,5959957,2022-09-29,13:24:30,Germany,Hesse,80.226.24.2,Failure,1864.3,10.2,403.7,10966.5,True
+Admin,5959957,2022-09-29,13:24:30,Germany,Hesse,80.226.24.2,Failure,5961473,2022-09-29,15:38:55,China,Shanghai,210.13.73.186,Failure,5440.2,134.4,832.8,2428.7,True
+Admin,5961473,2022-09-29,15:38:55,China,Shanghai,210.13.73.186,Failure,5961565,2022-09-29,15:49:02,South Korea,Seoul,14.39.48.5,Failure,553.2,10.1,246.4,3286.3,True
+Admin,5963654,2022-09-30,08:39:55,Switzerland,Zurich,84.72.2.132,Failure,5964065,2022-09-30,09:08:08,Belgium,Flemish Brabant,84.195.163.15,Failure,302.0,28.2,216.2,642.6,True
+Admin,5964065,2022-09-30,09:08:08,Belgium,Flemish Brabant,84.195.163.15,Failure,5964962,2022-09-30,10:16:47,Japan,Chiyoda,103.68.223.227,Failure,5851.4,68.6,882.2,5117.8,True
+Admin,5964962,2022-09-30,10:16:47,Japan,Chiyoda,103.68.223.227,Failure,5966775,2022-09-30,12:32:43,Japan,Amman,46.185.153.242,Failure,5645.8,135.9,857.5,2492.6,True
+Admin,5966775,2022-09-30,12:32:43,Japan,Amman,46.185.153.242,Failure,5968398,2022-09-30,14:52:40,China,Gulou District,122.96.44.113,Failure,4715.7,140.0,745.9,2021.0,True
+Admin,5968398,2022-09-30,14:52:40,China,Gulou District,122.96.44.113,Failure,5970427,2022-09-30,21:22:04,India,Karnataka,101.63.207.155,Failure,2916.6,389.4,530.0,449.4,True
+Admin,5971362,2022-10-01,11:46:22,India,Mumbai,106.194.54.109,Failure,5972347,2022-10-01,19:14:13,Hong Kong S.A.R.,Hong Kong Island,113.254.169.203,Failure,2673.9,447.8,500.9,358.3,True
+Admin,5972571,2022-10-02,09:24:48,India,Mumbai,111.119.199.22,Failure,5973046,2022-10-02,18:48:02,United Kingdom,England,147.188.22.247,Failure,4548.3,563.2,725.8,484.5,True
+Admin,5973231,2022-10-03,07:05:30,Germany,Lower Saxony,93.218.102.59,Failure,5973366,2022-10-03,07:52:04,Japan,Amman,46.185.153.242,Failure,1926.8,46.6,411.2,2480.9,True
+Admin,5973366,2022-10-03,07:52:04,Japan,Amman,46.185.153.242,Failure,5973369,2022-10-03,07:52:41,Mexico,Chihuahua,170.70.83.137,Failure,7602.9,0.6,1092.3,760290.0,True
+Admin,5973369,2022-10-03,07:52:41,Mexico,Chihuahua,170.70.83.137,Failure,5974241,2022-10-03,09:24:07,Germany,Berlin,141.14.24.208,Failure,5790.6,91.4,874.9,3801.3,True
+Admin,5974241,2022-10-03,09:24:07,Germany,Berlin,141.14.24.208,Failure,5976004,2022-10-03,11:39:19,Canada,Prince Edward Island,24.222.220.203,Failure,3305.6,135.2,576.7,1467.0,True
+Admin,5976004,2022-10-03,11:39:19,Canada,Prince Edward Island,24.222.220.203,Failure,5976409,2022-10-03,12:05:29,China,Hong Kong Island,58.152.172.126,Failure,7700.2,26.2,1104.0,17634.0,True
+Admin,5976409,2022-10-03,12:05:29,China,Hong Kong Island,58.152.172.126,Failure,5977088,2022-10-03,12:58:12,United Kingdom,England,129.67.24.147,Failure,6012.3,52.7,901.5,6845.1,True
+Admin,5977088,2022-10-03,12:58:12,United Kingdom,England,129.67.24.147,Failure,5977681,2022-10-03,13:48:00,Colombia,Bogota,152.201.8.70,Failure,5237.9,49.8,808.5,6310.7,True
+Admin,5977681,2022-10-03,13:48:00,Colombia,Bogota,152.201.8.70,Failure,5977896,2022-10-03,14:04:43,Germany,Hesse,83.136.73.85,Failure,5654.1,16.7,858.5,20314.1,True
+Admin,5977896,2022-10-03,14:04:43,Germany,Hesse,83.136.73.85,Failure,5978718,2022-10-03,15:22:17,Mexico,Ciudad de México,200.52.70.146,Failure,5940.1,77.6,892.8,4592.9,True
+Admin,5978718,2022-10-03,15:22:17,Mexico,Ciudad de México,200.52.70.146,Failure,5980276,2022-10-03,20:41:42,Taiwan,Taipei,61.230.190.49,Failure,8324.0,319.4,1178.9,1563.7,True
+Admin,5981551,2022-10-04,09:03:33,China,Minhang District,39.171.18.1,Failure,5982833,2022-10-04,10:30:53,Germany,Hesse,80.187.102.61,Failure,5408.6,87.3,829.0,3717.3,True
+Admin,5982833,2022-10-04,10:30:53,Germany,Hesse,80.187.102.61,Failure,5982863,2022-10-04,10:32:45,Taiwan,Taipei,111.250.129.135,Failure,5750.9,1.9,870.1,181607.4,True
+Admin,5982863,2022-10-04,10:32:45,Taiwan,Taipei,111.250.129.135,Failure,5984406,2022-10-04,12:10:13,Germany,North Rhine-Westphalia,93.132.120.86,Failure,5833.8,97.5,880.1,3590.0,True
+Admin,5985758,2022-10-04,13:45:41,Germany,North Rhine-Westphalia,132.195.121.126,Failure,5987059,2022-10-04,15:29:27,Spain,Castile and León,83.37.125.129,Failure,800.3,103.8,276.0,462.6,True
+Admin,5987059,2022-10-04,15:29:27,Spain,Castile and León,83.37.125.129,Failure,5987074,2022-10-04,15:31:18,China,Xicheng District,111.196.130.171,Failure,5628.5,1.8,855.4,187616.7,True
+Admin,5987074,2022-10-04,15:31:18,China,Xicheng District,111.196.130.171,Failure,5987208,2022-10-04,15:43:56,Russia,Moscow,178.140.2.19,Failure,3598.3,12.6,611.8,17134.8,True
+Admin,5989252,2022-10-05,06:54:35,Canada,Ontario,67.193.125.24,Failure,5989880,2022-10-05,08:51:25,China,Xicheng District,111.196.130.171,Failure,6567.1,116.8,968.1,3373.5,True
+Admin,5989880,2022-10-05,08:51:25,China,Xicheng District,111.196.130.171,Failure,5990588,2022-10-05,09:43:39,Japan,Chiyoda,103.209.101.144,Failure,1304.8,52.2,336.6,1499.8,True
+Admin,5991922,2022-10-05,11:12:13,Japan,Shinjuku,153.126.165.249,Failure,5995588,2022-10-05,16:26:34,Canada,Ontario,184.151.37.208,Failure,6398.2,314.4,947.8,1221.0,True
+Admin,5997663,2022-10-06,08:50:49,United Kingdom,England,31.205.67.229,Failure,5999027,2022-10-06,10:25:33,China,Wenling,125.127.181.143,Failure,6107.5,94.7,912.9,3869.6,True
+Admin,5999027,2022-10-06,10:25:33,China,Wenling,125.127.181.143,Failure,6000935,2022-10-06,12:35:46,China,Xicheng District,117.65.76.9,Failure,847.4,130.2,281.7,390.5,True
+Admin,6000935,2022-10-06,12:35:46,China,Xicheng District,117.65.76.9,Failure,6001715,2022-10-06,13:32:18,India,Mumbai,111.119.199.22,Failure,2954.7,56.5,534.6,3137.7,True
+Admin,6001715,2022-10-06,13:32:18,India,Mumbai,111.119.199.22,Failure,6002508,2022-10-06,14:38:48,Sweden,Stockholm,213.89.60.119,Failure,3880.3,66.5,645.6,3501.0,True
+Admin,6002508,2022-10-06,14:38:48,Sweden,Stockholm,213.89.60.119,Failure,6003642,2022-10-06,16:57:42,Belgium,Brussels-Capital,164.15.117.237,Failure,793.8,138.9,275.3,342.9,True
+Admin,6004512,2022-10-06,20:46:28,Germany,North Rhine-Westphalia,62.143.132.153,Failure,6006733,2022-10-07,10:22:06,China,Jiangxi,111.77.80.153,Failure,5425.0,815.6,831.0,399.1,False
+Admin,6006733,2022-10-07,10:22:06,China,Jiangxi,111.77.80.153,Failure,6007719,2022-10-07,11:38:37,Taiwan,Taipei,118.169.42.103,Failure,421.5,76.5,230.6,330.6,True
+Admin,6007719,2022-10-07,11:38:37,Taiwan,Taipei,118.169.42.103,Failure,6009534,2022-10-07,14:00:37,Austria,Tyrol,138.232.214.31,Failure,5824.4,142.0,878.9,2461.0,True
+Admin,6012953,2022-10-08,10:59:25,Netherlands,North Holland,145.18.23.36,Failure,6013027,2022-10-08,11:18:04,Germany,Berlin,91.65.217.64,Failure,354.4,18.6,222.5,1143.2,True
+Admin,6013027,2022-10-08,11:18:04,Germany,Berlin,91.65.217.64,Failure,6013547,2022-10-08,13:39:48,Australia,Queensland,130.102.82.9,Failure,9747.8,141.7,1349.7,4127.5,True
+Admin,6013547,2022-10-08,13:39:48,Australia,Queensland,130.102.82.9,Failure,6013550,2022-10-08,13:40:04,Czechia,Prague,94.112.192.132,Failure,9763.9,0.3,1351.7,1952780.0,True
+Admin,6014661,2022-10-09,12:20:31,Canada,Ontario,173.32.64.64,Failure,6014952,2022-10-09,16:39:07,Taiwan,Taipei,118.169.42.103,Failure,7502.2,258.6,1080.3,1740.6,True
+Admin,6016639,2022-10-10,09:49:51,China,Hong Kong Island,58.152.172.126,Failure,6016822,2022-10-10,10:00:21,South Korea,Hwaseong-si,221.153.1.186,Failure,1279.4,10.5,333.5,7310.9,True
+Admin,6016822,2022-10-10,10:00:21,South Korea,Hwaseong-si,221.153.1.186,Failure,6018452,2022-10-10,11:53:06,New Zealand,Wellington Region,122.62.35.157,Failure,6209.3,112.8,925.1,3302.8,True
+Admin,6018452,2022-10-10,11:53:06,New Zealand,Wellington Region,122.62.35.157,Failure,6018618,2022-10-10,12:03:03,Mexico,Arboledas,187.153.63.181,Failure,7587.3,10.0,1090.5,45523.8,True
+Admin,6018618,2022-10-10,12:03:03,Mexico,Arboledas,187.153.63.181,Failure,6018799,2022-10-10,12:16:09,Netherlands,North Holland,83.81.21.208,Failure,5133.1,13.1,796.0,23510.4,True
+Admin,6018799,2022-10-10,12:16:09,Netherlands,North Holland,83.81.21.208,Failure,6019743,2022-10-10,13:27:20,China,Shanghai,210.13.73.186,Failure,5533.8,71.2,844.1,4663.3,True
+Admin,6019743,2022-10-10,13:27:20,China,Shanghai,210.13.73.186,Failure,6020492,2022-10-10,14:27:38,China,Xicheng District,123.118.189.85,Failure,675.1,60.3,261.0,671.7,True
+Admin,6020492,2022-10-10,14:27:38,China,Xicheng District,123.118.189.85,Failure,6021143,2022-10-10,15:27:59,United Kingdom,England,86.164.145.246,Failure,5059.0,60.4,787.1,5025.5,True
+Admin,6021143,2022-10-10,15:27:59,United Kingdom,England,86.164.145.246,Failure,6022262,2022-10-10,18:09:52,Mexico,Arboledas,187.153.63.181,Failure,4910.3,161.9,769.2,1819.8,True
+Admin,6023606,2022-10-11,08:23:10,Canada,British Columbia,64.46.4.243,Failure,6023888,2022-10-11,08:57:07,Canada,Ontario,129.97.180.60,Failure,2041.9,34.0,425.0,3603.4,True
+Admin,6023888,2022-10-11,08:57:07,Canada,Ontario,129.97.180.60,Failure,6024691,2022-10-11,09:52:31,Canada,British Columbia,137.82.163.131,Failure,2046.3,55.4,425.6,2216.2,True
+Admin,6024691,2022-10-11,09:52:31,Canada,British Columbia,137.82.163.131,Failure,6025359,2022-10-11,10:38:47,China,Minhang District,39.171.18.1,Failure,5618.8,46.3,854.3,7281.4,True
+Admin,6025359,2022-10-11,10:38:47,China,Minhang District,39.171.18.1,Failure,6026462,2022-10-11,11:55:20,India,Mumbai,27.106.80.189,Failure,3118.5,76.6,554.2,2442.7,True
+Admin,6026462,2022-10-11,11:55:20,India,Mumbai,27.106.80.189,Failure,6026956,2022-10-11,12:29:14,Canada,Alberta,142.244.202.241,Failure,7406.2,33.9,1068.7,13108.3,True
+Admin,6026956,2022-10-11,12:29:14,Canada,Alberta,142.244.202.241,Failure,6027359,2022-10-11,12:59:04,Canada,Manitoba,24.79.96.199,Failure,744.3,29.8,269.3,1498.6,True
+Admin,6027359,2022-10-11,12:59:04,Canada,Manitoba,24.79.96.199,Failure,6027456,2022-10-11,13:06:30,Australia,New South Wales,149.171.209.65,Failure,8883.0,7.4,1246.0,72024.3,True
+Admin,6027456,2022-10-11,13:06:30,Australia,New South Wales,149.171.209.65,Failure,6028040,2022-10-11,13:53:14,Brazil,South,189.86.81.204,Failure,7786.3,46.7,1114.4,10003.8,True
+Admin,6028040,2022-10-11,13:53:14,Brazil,South,189.86.81.204,Failure,6030230,2022-10-11,17:30:32,Canada,Ontario,192.219.239.99,Failure,5406.3,217.3,828.8,1492.8,True
+Admin,6031703,2022-10-12,08:01:32,Canada,Alberta,67.210.212.54,Failure,6031974,2022-10-12,08:46:26,Australia,New South Wales,149.171.210.153,Failure,8262.8,44.9,1171.5,11041.6,True
+Admin,6031974,2022-10-12,08:46:26,Australia,New South Wales,149.171.210.153,Failure,6032171,2022-10-12,08:55:48,Australia,Victoria,128.250.176.68,Failure,444.8,9.4,233.4,2839.1,True
+Admin,6032171,2022-10-12,08:55:48,Australia,Victoria,128.250.176.68,Failure,6033212,2022-10-12,10:08:00,China,Hongkou District,101.80.35.3,Failure,5005.9,72.2,780.7,4160.0,True
+Admin,6033212,2022-10-12,10:08:00,China,Hongkou District,101.80.35.3,Failure,6033845,2022-10-12,10:51:00,Canada,Ontario,184.151.37.208,Failure,7063.0,43.0,1027.6,9855.3,True
+Admin,6033845,2022-10-12,10:51:00,Canada,Ontario,184.151.37.208,Failure,6036491,2022-10-12,13:58:40,China,Hong Kong Island,218.102.122.180,Failure,7768.0,187.7,1112.2,2483.1,True
+Admin,6036491,2022-10-12,13:58:40,China,Hong Kong Island,218.102.122.180,Failure,6037813,2022-10-12,15:56:59,Canada,Ontario,99.231.140.110,Failure,7800.6,118.3,1116.1,3956.3,True
+Admin,6039916,2022-10-13,07:49:45,Uruguay,Montevideo,164.73.78.138,Failure,6040250,2022-10-13,08:39:28,Taiwan,Taipei,111.250.129.135,Failure,11745.3,49.7,1589.4,14179.4,True
+Admin,6040250,2022-10-13,08:39:28,Taiwan,Taipei,111.250.129.135,Failure,6040408,2022-10-13,08:52:57,United Kingdom,England,5.67.194.149,Failure,6094.4,13.5,911.3,27086.2,True
+Admin,6040408,2022-10-13,08:52:57,United Kingdom,England,5.67.194.149,Failure,6042342,2022-10-13,11:06:52,New Zealand,Canterbury,222.155.43.191,Failure,11806.8,133.9,1596.8,5290.6,True
+Admin,6042342,2022-10-13,11:06:52,New Zealand,Canterbury,222.155.43.191,Failure,6042384,2022-10-13,11:09:20,China,Rixin Subdistrict,59.46.136.34,Failure,6524.8,2.5,963.0,156595.2,True
+Admin,6042384,2022-10-13,11:09:20,China,Rixin Subdistrict,59.46.136.34,Failure,6043322,2022-10-13,12:14:22,Taiwan,Taipei,36.226.21.92,Failure,958.0,65.0,295.0,884.3,True
+Admin,6043322,2022-10-13,12:14:22,Taiwan,Taipei,36.226.21.92,Failure,6044821,2022-10-13,14:09:49,Australia,Queensland,130.102.82.9,Failure,4190.6,115.4,682.9,2178.8,True
+Admin,6044821,2022-10-13,14:09:49,Australia,Queensland,130.102.82.9,Failure,6046414,2022-10-13,17:02:23,Canada,British Columbia,207.23.194.216,Failure,7380.5,172.6,1065.7,2565.6,True
+Admin,6050278,2022-10-14,11:00:38,South Korea,Seoul,218.50.187.205,Failure,6051581,2022-10-14,12:30:29,Germany,North Rhine-Westphalia,78.50.64.153,Failure,5283.2,89.8,814.0,3530.0,True
+Admin,6051581,2022-10-14,12:30:29,Germany,North Rhine-Westphalia,78.50.64.153,Failure,6052165,2022-10-14,13:12:31,China,Xicheng District,123.118.187.156,Failure,4815.6,42.0,757.9,6879.4,True
+Admin,6052165,2022-10-14,13:12:31,China,Xicheng District,123.118.187.156,Failure,6052829,2022-10-14,14:07:20,Israel,Tel Aviv District,132.66.237.152,Failure,4434.8,54.8,712.2,4855.6,True
+Admin,6052829,2022-10-14,14:07:20,Israel,Tel Aviv District,132.66.237.152,Failure,6053989,2022-10-14,15:51:23,Mexico,Jalisco,189.162.174.80,Failure,7859.9,104.0,1123.2,4534.6,True
+Admin,6053989,2022-10-14,15:51:23,Mexico,Jalisco,189.162.174.80,Failure,6054393,2022-10-14,16:37:53,Germany,Hesse,193.30.38.200,Failure,6026.7,46.5,903.2,7776.4,True
+Admin,6054393,2022-10-14,16:37:53,Germany,Hesse,193.30.38.200,Failure,6055023,2022-10-14,18:11:36,China,Xicheng District,114.251.23.5,Failure,4754.1,93.7,750.5,3044.2,True
+Admin,6058797,2022-10-17,07:34:22,Israel,South District,79.177.186.209,Failure,6059905,2022-10-17,09:33:58,United Kingdom,England,31.205.67.229,Failure,2537.4,119.6,484.5,1272.9,True
+Admin,6059905,2022-10-17,09:33:58,United Kingdom,England,31.205.67.229,Failure,6060007,2022-10-17,09:42:38,China,Hong Kong Island,103.138.53.228,Failure,6241.1,8.7,928.9,43042.1,True
+Admin,6060007,2022-10-17,09:42:38,China,Hong Kong Island,103.138.53.228,Failure,6060308,2022-10-17,10:00:51,Canada,Ontario,174.113.249.101,Failure,7800.8,18.2,1116.1,25716.9,True
+Admin,6060308,2022-10-17,10:00:51,Canada,Ontario,174.113.249.101,Failure,6062259,2022-10-17,12:15:44,Greece,Attica,79.129.45.200,Failure,5033.0,134.9,784.0,2238.5,True
+Admin,6062259,2022-10-17,12:15:44,Greece,Attica,79.129.45.200,Failure,6062623,2022-10-17,12:42:27,United Kingdom,England,86.141.140.199,Failure,1749.6,26.7,390.0,3931.7,True
+Admin,6062623,2022-10-17,12:42:27,United Kingdom,England,86.141.140.199,Failure,6062628,2022-10-17,12:43:02,Germany,North Rhine-Westphalia,78.50.64.153,Failure,609.5,0.6,253.1,60950.0,True
+Admin,6062628,2022-10-17,12:43:02,Germany,North Rhine-Westphalia,78.50.64.153,Failure,6063309,2022-10-17,13:34:49,Germany,Hesse,165.225.27.84,Failure,114.0,51.8,193.7,132.0,True
+Admin,6063309,2022-10-17,13:34:49,Germany,Hesse,165.225.27.84,Failure,6063693,2022-10-17,14:02:52,Japan,Umegaoka,124.39.252.122,Failure,5799.4,28.0,875.9,12427.3,True
+Admin,6063693,2022-10-17,14:02:52,Japan,Umegaoka,124.39.252.122,Failure,6064029,2022-10-17,14:29:31,United Kingdom,England,86.164.145.246,Failure,5931.5,26.6,891.8,13379.3,True
+Admin,6066993,2022-10-18,07:48:40,China,Gongshu District,210.32.9.230,Failure,6067694,2022-10-18,09:05:58,Canada,Alberta,142.244.202.241,Failure,5815.3,77.3,877.8,4513.8,True
+Admin,6067694,2022-10-18,09:05:58,Canada,Alberta,142.244.202.241,Failure,6068482,2022-10-18,10:06:15,Germany,Hesse,193.174.246.194,Failure,4486.3,60.3,718.4,4464.0,True
+Admin,6068482,2022-10-18,10:06:15,Germany,Hesse,193.174.246.194,Failure,6069298,2022-10-18,11:04:16,India,Maharashtra,113.30.136.173,Failure,4075.8,58.0,669.1,4216.3,True
+Admin,6069298,2022-10-18,11:04:16,India,Maharashtra,113.30.136.173,Failure,6070707,2022-10-18,12:46:18,Austria,Tyrol,138.232.214.31,Failure,3933.1,102.0,652.0,2313.6,True
+Admin,6070707,2022-10-18,12:46:18,Austria,Tyrol,138.232.214.31,Failure,6071167,2022-10-18,13:24:59,Belgium,Brussels-Capital,164.15.117.237,Failure,403.6,38.7,228.4,625.7,True
+Admin,6071167,2022-10-18,13:24:59,Belgium,Brussels-Capital,164.15.117.237,Failure,6072449,2022-10-18,15:29:05,Canada,Ontario,142.1.14.104,Failure,3743.8,124.1,629.3,1810.1,True
+Admin,6072449,2022-10-18,15:29:05,Canada,Ontario,142.1.14.104,Failure,6072574,2022-10-18,15:42:59,Ireland,The Municipal District of Nenagh,178.167.227.67,Failure,3202.4,13.9,564.3,13823.3,True
+Admin,6072574,2022-10-18,15:42:59,Ireland,The Municipal District of Nenagh,178.167.227.67,Failure,6073167,2022-10-18,17:10:05,Australia,New South Wales,149.171.209.237,Failure,10765.4,87.1,1471.8,7415.9,True
+Admin,6073167,2022-10-18,17:10:05,Australia,New South Wales,149.171.209.237,Failure,6073609,2022-10-18,18:52:03,South Korea,Mokpo,180.68.121.82,Failure,5009.2,102.0,781.1,2946.6,True
+Admin,6073609,2022-10-18,18:52:03,South Korea,Mokpo,180.68.121.82,Failure,6073886,2022-10-18,20:30:44,China,Gongshu District,210.32.9.240,Failure,478.5,98.7,237.4,290.9,True
+Admin,6073886,2022-10-18,20:30:44,China,Gongshu District,210.32.9.240,Failure,6075925,2022-10-19,10:08:51,Costa Rica,San Jose Province,186.15.152.166,Failure,9223.3,818.1,1286.8,676.4,False
+Admin,6075925,2022-10-19,10:08:51,Costa Rica,San Jose Province,186.15.152.166,Failure,6076233,2022-10-19,10:33:02,China,Baoding City,124.236.174.119,Failure,8836.7,24.2,1240.4,21909.2,True
+Admin,6076233,2022-10-19,10:33:02,China,Baoding City,124.236.174.119,Failure,6076374,2022-10-19,10:42:14,Spain,Catalonia,213.143.48.226,Failure,5511.0,9.2,841.3,35941.3,True
+Admin,6076374,2022-10-19,10:42:14,Spain,Catalonia,213.143.48.226,Failure,6077990,2022-10-19,12:40:02,Germany,North Rhine-Westphalia,95.223.83.177,Failure,772.6,117.8,272.7,393.5,True
+Admin,6077990,2022-10-19,12:40:02,Germany,North Rhine-Westphalia,95.223.83.177,Failure,6078945,2022-10-19,13:59:36,China,Hong Kong,112.119.15.146,Failure,5713.8,79.6,865.7,4306.9,True
+Admin,6078945,2022-10-19,13:59:36,China,Hong Kong,112.119.15.146,Failure,6079377,2022-10-19,14:38:00,Taiwan,Taipei,118.169.42.103,Failure,499.7,38.4,240.0,780.8,True
+Admin,6079377,2022-10-19,14:38:00,Taiwan,Taipei,118.169.42.103,Failure,6079504,2022-10-19,14:51:14,China,Xicheng District,106.121.165.216,Failure,1070.5,13.2,308.5,4865.9,True
+Admin,6079504,2022-10-19,14:51:14,China,Xicheng District,106.121.165.216,Failure,6080736,2022-10-19,17:20:29,Italy,Piedmont,37.9.176.92,Failure,5093.6,149.2,791.2,2048.4,True
+Admin,6080736,2022-10-19,17:20:29,Italy,Piedmont,37.9.176.92,Failure,6080937,2022-10-19,18:00:31,Germany,North Rhine-Westphalia,37.201.192.184,Failure,418.7,40.0,230.2,628.1,True
+Admin,6080937,2022-10-19,18:00:31,Germany,North Rhine-Westphalia,37.201.192.184,Failure,6081480,2022-10-19,20:55:52,Mexico,Arboledas,187.153.63.181,Failure,5253.6,175.4,810.4,1797.1,True
+Admin,6081480,2022-10-19,20:55:52,Mexico,Arboledas,187.153.63.181,Failure,6081507,2022-10-19,21:08:03,Germany,Hesse,199.247.41.103,Failure,5348.8,12.2,821.9,26305.6,True
+Admin,6081507,2022-10-19,21:08:03,Germany,Hesse,199.247.41.103,Failure,6083049,2022-10-20,09:43:53,China,Xicheng District,223.72.46.241,Failure,4832.5,755.8,759.9,383.6,False
+Admin,6083049,2022-10-20,09:43:53,China,Xicheng District,223.72.46.241,Failure,6083063,2022-10-20,09:44:56,Turkey,Aegean Region,88.250.194.3,Failure,4560.6,1.0,727.3,273636.0,True
+Admin,6083063,2022-10-20,09:44:56,Turkey,Aegean Region,88.250.194.3,Failure,6083464,2022-10-20,10:08:57,Germany,Hesse,165.225.27.84,Failure,1212.4,24.0,325.5,3031.0,True
+Admin,6083464,2022-10-20,10:08:57,Germany,Hesse,165.225.27.84,Failure,6084890,2022-10-20,11:49:43,China,Gongshu District,210.32.9.230,Failure,5483.6,100.8,838.0,3264.0,True
+Admin,6084890,2022-10-20,11:49:43,China,Gongshu District,210.32.9.230,Failure,6085035,2022-10-20,12:00:21,Colombia,Bogotá,186.28.38.43,Failure,9845.9,10.6,1361.5,55731.5,True
+Admin,6085035,2022-10-20,12:00:21,Colombia,Bogotá,186.28.38.43,Failure,6085285,2022-10-20,12:15:49,Taiwan,Taipei,61.230.190.49,Failure,10133.4,15.5,1396.0,39226.1,True
+Admin,6085285,2022-10-20,12:15:49,Taiwan,Taipei,61.230.190.49,Failure,6085648,2022-10-20,12:43:51,India,Mumbai,183.87.140.254,Failure,3132.0,28.0,555.8,6711.4,True
+Admin,6085648,2022-10-20,12:43:51,India,Mumbai,183.87.140.254,Failure,6085906,2022-10-20,13:03:14,China,Guangzhou,27.47.4.226,Failure,2614.4,19.4,493.7,8085.8,True
+Admin,6085906,2022-10-20,13:03:14,China,Guangzhou,27.47.4.226,Failure,6087834,2022-10-20,15:57:05,Germany,Hamburg,185.190.194.24,Failure,5457.5,173.8,834.9,1884.1,True
+Admin,6087834,2022-10-20,15:57:05,Germany,Hamburg,185.190.194.24,Failure,6088097,2022-10-20,16:32:53,Germany,North Rhine-Westphalia,132.195.121.126,Failure,199.0,35.8,203.9,333.5,True
+Admin,6091751,2022-10-21,10:42:24,Germany,Hesse,165.225.72.119,Failure,6091762,2022-10-21,10:43:02,Netherlands,North Holland,165.225.241.45,Failure,207.5,0.6,204.9,20750.0,True
+Admin,6091762,2022-10-21,10:43:02,Netherlands,North Holland,165.225.241.45,Failure,6092763,2022-10-21,11:51:29,Thailand,Bangkok,58.137.188.82,Failure,5699.4,68.4,863.9,4999.5,True
+Admin,6092763,2022-10-21,11:51:29,Thailand,Bangkok,58.137.188.82,Failure,6093132,2022-10-21,12:13:55,Guatemala,Guatemala Department,190.148.182.175,Failure,10336.5,22.4,1420.4,27687.1,True
+Admin,6093132,2022-10-21,12:13:55,Guatemala,Guatemala Department,190.148.182.175,Failure,6094610,2022-10-21,13:59:55,China,Hong Kong Island,103.138.53.228,Failure,9388.9,106.0,1306.7,5314.5,True
+Admin,6094610,2022-10-21,13:59:55,China,Hong Kong Island,103.138.53.228,Failure,6096726,2022-10-21,17:49:51,Germany,Berlin,141.14.24.208,Failure,5438.1,229.9,832.6,1419.3,True
+Admin,6096726,2022-10-21,17:49:51,Germany,Berlin,141.14.24.208,Failure,6097065,2022-10-21,19:04:04,China,Hongkou District,101.80.35.3,Failure,5218.0,74.2,806.2,4219.4,True
+Admin,6101940,2022-10-24,10:26:40,China,Xicheng District,111.196.130.171,Failure,6103220,2022-10-24,11:55:08,Germany,Hesse,165.225.73.24,Failure,4831.7,88.5,759.8,3275.7,True
+Admin,6103220,2022-10-24,11:55:08,Germany,Hesse,165.225.73.24,Failure,6103937,2022-10-24,12:43:30,Germany,North Rhine-Westphalia,95.223.83.177,Failure,117.7,48.4,194.1,145.9,True
+Admin,6103937,2022-10-24,12:43:30,Germany,North Rhine-Westphalia,95.223.83.177,Failure,6106138,2022-10-24,15:46:52,China,Hong Kong Island,112.118.190.83,Failure,5713.1,183.4,865.6,1869.1,True
+Admin,6108792,2022-10-25,09:01:56,China,Shanghai,61.170.220.7,Failure,6109356,2022-10-25,09:43:25,Sweden,Stockholm,213.115.175.62,Failure,4833.7,41.5,760.0,6988.5,True
+Admin,6109356,2022-10-25,09:43:25,Sweden,Stockholm,213.115.175.62,Failure,6109544,2022-10-25,09:54:49,Taiwan,Taipei,140.116.51.135,Failure,5192.1,11.4,803.1,27326.8,True
+Admin,6109544,2022-10-25,09:54:49,Taiwan,Taipei,140.116.51.135,Failure,6112433,2022-10-25,13:08:16,Germany,Hesse,165.225.72.124,Failure,5751.1,193.4,870.1,1784.2,True
+Admin,6112433,2022-10-25,13:08:16,Germany,Hesse,165.225.72.124,Failure,6112589,2022-10-25,13:19:59,China,Hong Kong Island,154.207.66.11,Failure,5624.4,11.7,854.9,28843.1,True
+Admin,6112589,2022-10-25,13:19:59,China,Hong Kong Island,154.207.66.11,Failure,6114622,2022-10-25,16:16:54,Colombia,Bogotá,186.80.191.193,Failure,10495.4,176.9,1439.4,3559.8,True
+Admin,6114622,2022-10-25,16:16:54,Colombia,Bogotá,186.80.191.193,Failure,6115549,2022-10-25,18:58:11,China,Wenling,125.127.181.143,Failure,9935.1,161.3,1372.2,3695.6,True
+Admin,6115549,2022-10-25,18:58:11,China,Wenling,125.127.181.143,Failure,6116462,2022-10-26,07:58:53,Germany,North Rhine-Westphalia,93.132.120.86,Failure,5639.7,780.7,856.8,433.4,False
+Admin,6116462,2022-10-26,07:58:53,Germany,North Rhine-Westphalia,93.132.120.86,Failure,6117204,2022-10-26,09:10:49,United Kingdom,England,80.176.134.49,Failure,308.4,71.9,217.0,257.4,True
+Admin,6117204,2022-10-26,09:10:49,United Kingdom,England,80.176.134.49,Failure,6117501,2022-10-26,09:36:42,South Korea,Seoul,193.122.108.206,Failure,5502.3,25.9,840.3,12746.6,True
+Admin,6117501,2022-10-26,09:36:42,South Korea,Seoul,193.122.108.206,Failure,6118943,2022-10-26,11:12:49,China,Shanghai,101.87.140.21,Failure,538.1,96.1,244.6,336.0,True
+Admin,6121590,2022-10-26,14:26:47,China,Minhang District,101.88.93.53,Failure,6121970,2022-10-26,15:00:21,Trinidad and Tobago,San Fernando,190.83.174.123,Failure,9573.6,33.6,1328.8,17095.7,True
+Admin,6124846,2022-10-27,08:49:09,Canada,Quebec,70.29.204.218,Failure,6125813,2022-10-27,09:52:23,New Zealand,Wellington Region,122.62.35.157,Failure,9085.1,63.2,1270.2,8625.1,True
+Admin,6125813,2022-10-27,09:52:23,New Zealand,Wellington Region,122.62.35.157,Failure,6126887,2022-10-27,10:58:30,Germany,North Rhine-Westphalia,93.132.120.86,Failure,11526.8,66.1,1563.2,10463.1,True
+Admin,6126887,2022-10-27,10:58:30,Germany,North Rhine-Westphalia,93.132.120.86,Failure,6127096,2022-10-27,11:11:51,China,Gongshu District,210.32.9.240,Failure,5489.3,13.4,838.7,24579.0,True
+Admin,6127096,2022-10-27,11:11:51,China,Gongshu District,210.32.9.240,Failure,6128141,2022-10-27,12:18:28,Germany,Berlin,91.65.217.64,Failure,5227.6,66.6,807.3,4709.5,True
+Admin,6128141,2022-10-27,12:18:28,Germany,Berlin,91.65.217.64,Failure,6128736,2022-10-27,12:58:33,Germany,Bavaria,88.217.180.117,Failure,308.3,40.1,217.0,461.3,True
+Admin,6131915,2022-10-27,18:36:49,Netherlands,North Holland,145.108.137.177,Failure,6132611,2022-10-27,22:16:43,China,Xicheng District,106.121.165.216,Failure,4859.0,219.9,763.1,1325.8,True
+Admin,6135061,2022-10-28,10:50:22,China,Gongshu District,210.32.9.230,Failure,6135790,2022-10-28,11:42:52,Norway,Oslo,188.95.241.143,Failure,5042.8,52.5,785.1,5763.2,True
+Admin,6135790,2022-10-28,11:42:52,Norway,Oslo,188.95.241.143,Failure,6137005,2022-10-28,13:07:36,China,Zhengzhou,47.57.4.86,Failure,4584.7,84.7,730.2,3247.7,True
+Admin,6137005,2022-10-28,13:07:36,China,Zhengzhou,47.57.4.86,Failure,6137346,2022-10-28,13:34:28,Australia,Victoria,128.250.0.6,Failure,5400.4,26.9,828.0,12045.5,True
+Admin,6137346,2022-10-28,13:34:28,Australia,Victoria,128.250.0.6,Failure,6137358,2022-10-28,13:35:17,Canada,Ontario,99.235.32.2,Failure,10095.5,0.8,1391.5,757162.5,True
+Admin,6137358,2022-10-28,13:35:17,Canada,Ontario,99.235.32.2,Failure,6137456,2022-10-28,13:43:58,Czechia,Prague,94.112.192.132,Failure,4161.5,8.7,679.4,28700.0,True
+Admin,6137456,2022-10-28,13:43:58,Czechia,Prague,94.112.192.132,Failure,6137473,2022-10-28,13:45:13,Australia,New South Wales,149.171.210.153,Failure,9990.5,1.2,1378.9,499525.0,True
+Admin,6137473,2022-10-28,13:45:13,Australia,New South Wales,149.171.210.153,Failure,6137837,2022-10-28,14:12:49,Switzerland,Thurgau,31.164.143.224,Failure,10259.4,27.6,1411.1,22303.0,True
+Admin,6137837,2022-10-28,14:12:49,Switzerland,Thurgau,31.164.143.224,Failure,6139188,2022-10-28,16:26:50,Finland,Mainland Finland,128.214.103.59,Failure,1071.9,134.0,308.6,480.0,True
+Admin,6139188,2022-10-28,16:26:50,Finland,Mainland Finland,128.214.103.59,Failure,6139300,2022-10-28,16:43:06,Germany,Hesse,80.187.102.61,Failure,854.5,16.3,282.5,3145.4,True
+Admin,6139300,2022-10-28,16:43:06,Germany,Hesse,80.187.102.61,Failure,6139354,2022-10-28,16:51:00,Canada,Ontario,142.20.20.193,Failure,3924.9,7.9,651.0,29809.4,True
+Admin,6139354,2022-10-28,16:51:00,Canada,Ontario,142.20.20.193,Failure,6139431,2022-10-28,17:01:33,China,Minhang District,39.171.18.1,Failure,7109.9,10.6,1033.2,40244.7,True
+Admin,6139431,2022-10-28,17:01:33,China,Minhang District,39.171.18.1,Failure,6139490,2022-10-28,17:09:06,Canada,Ontario,99.235.32.2,Failure,7104.3,7.6,1032.5,56086.6,True
+Admin,6139490,2022-10-28,17:09:06,Canada,Ontario,99.235.32.2,Failure,6139794,2022-10-28,18:13:14,Colombia,Bogotá,190.26.210.93,Failure,2719.3,64.1,506.3,2545.4,True
+Admin,6139794,2022-10-28,18:13:14,Colombia,Bogotá,190.26.210.93,Failure,6140017,2022-10-28,19:13:10,Belgium,Flemish Brabant,84.195.163.15,Failure,5488.1,59.9,838.6,5497.3,True
+Admin,6146101,2022-10-31,10:37:41,Turkey,Ankara Province,139.179.93.203,Failure,6146209,2022-10-31,10:44:27,Colombia,Bogotá,186.80.191.193,Failure,6895.8,6.8,1007.5,60845.3,True
+Admin,6146209,2022-10-31,10:44:27,Colombia,Bogotá,186.80.191.193,Failure,6147087,2022-10-31,11:46:22,Belgium,Flemish Region,91.182.57.214,Failure,5449.4,61.9,833.9,5282.1,True
+Admin,6147087,2022-10-31,11:46:22,Belgium,Flemish Region,91.182.57.214,Failure,6147095,2022-10-31,11:46:37,Germany,Bavaria,88.217.180.117,Failure,387.3,0.2,226.5,116190.0,True
+Admin,6147095,2022-10-31,11:46:37,Germany,Bavaria,88.217.180.117,Failure,6147324,2022-10-31,12:01:57,India,Mumbai,106.194.54.109,Failure,3933.1,15.3,652.0,15423.9,True
+Admin,6147324,2022-10-31,12:01:57,India,Mumbai,106.194.54.109,Failure,6148093,2022-10-31,12:55:23,China,Minhang District,101.80.32.25,Failure,3128.0,53.4,555.4,3514.6,True
+Admin,6148093,2022-10-31,12:55:23,China,Minhang District,101.80.32.25,Failure,6148282,2022-10-31,13:08:03,Germany,Berlin,141.14.24.208,Failure,5226.0,12.7,807.1,24689.8,True
+Admin,6152802,2022-11-01,08:02:24,South Korea,Seoul,27.102.118.37,Failure,6155828,2022-11-01,11:53:09,Israel,Tel Aviv District,132.66.237.152,Failure,5023.2,230.8,782.8,1305.9,True
+Admin,6155828,2022-11-01,11:53:09,Israel,Tel Aviv District,132.66.237.152,Failure,6156675,2022-11-01,12:53:34,Thailand,Bangkok,161.200.69.52,Failure,4306.1,60.4,696.7,4277.6,True
+Admin,6156675,2022-11-01,12:53:34,Thailand,Bangkok,161.200.69.52,Failure,6158280,2022-11-01,15:10:58,Turkey,Aegean Region,88.250.194.3,Failure,4736.7,137.4,748.4,2068.4,True
+Admin,6158280,2022-11-01,15:10:58,Turkey,Aegean Region,88.250.194.3,Failure,6158318,2022-11-01,15:14:04,United Kingdom,England,82.33.242.34,Failure,1692.6,3.1,383.1,32760.0,True
+Admin,6162641,2022-11-02,10:35:40,Germany,Lower Saxony,62.225.70.231,Failure,6164120,2022-11-02,12:12:19,Austria,Tyrol,138.232.214.31,Failure,352.7,96.6,222.3,219.1,True
+Admin,6164120,2022-11-02,12:12:19,Austria,Tyrol,138.232.214.31,Failure,6164661,2022-11-02,12:50:23,Norway,Viken,85.165.238.87,Failure,870.8,38.1,284.5,1371.3,True
+Admin,6164661,2022-11-02,12:50:23,Norway,Viken,85.165.238.87,Failure,6164839,2022-11-02,13:03:36,South Korea,Seoul,220.75.242.226,Failure,4802.9,13.2,756.3,21831.4,True
+Admin,6164839,2022-11-02,13:03:36,South Korea,Seoul,220.75.242.226,Failure,6165385,2022-11-02,13:44:42,China,Hong Kong Island,103.138.53.228,Failure,1305.0,41.1,336.6,1905.1,True
+Admin,6165385,2022-11-02,13:44:42,China,Hong Kong Island,103.138.53.228,Failure,6166066,2022-11-02,14:34:23,China,Baoding City,124.236.174.119,Failure,1161.1,49.7,319.3,1401.7,True
+Admin,6166066,2022-11-02,14:34:23,China,Baoding City,124.236.174.119,Failure,6166640,2022-11-02,15:23:27,Canada,Ontario,142.20.20.193,Failure,6651.0,49.1,978.1,8127.5,True
+Admin,6166640,2022-11-02,15:23:27,Canada,Ontario,142.20.20.193,Failure,6167405,2022-11-02,16:50:16,Germany,Bavaria,141.13.2.149,Failure,4027.7,86.8,663.3,2784.1,True
+Admin,6167405,2022-11-02,16:50:16,Germany,Bavaria,141.13.2.149,Failure,6168022,2022-11-02,18:31:58,Brazil,South,189.86.81.204,Failure,6699.6,101.7,984.0,3952.6,True
+Admin,6168022,2022-11-02,18:31:58,Brazil,South,189.86.81.204,Failure,6169420,2022-11-03,08:47:52,Sweden,Stockholm,213.115.175.62,Failure,7317.4,855.9,1058.1,513.0,False
+Admin,6169420,2022-11-03,08:47:52,Sweden,Stockholm,213.115.175.62,Failure,6173043,2022-11-03,12:44:12,Australia,New South Wales,110.20.99.134,Failure,9695.1,236.3,1343.4,2461.7,True
+Admin,6173043,2022-11-03,12:44:12,Australia,New South Wales,110.20.99.134,Failure,6174843,2022-11-03,14:54:58,Germany,Hesse,80.187.102.61,Failure,10186.5,130.8,1402.4,4672.7,True
+Admin,6174843,2022-11-03,14:54:58,Germany,Hesse,80.187.102.61,Failure,6175919,2022-11-03,16:35:43,Taiwan,Zhanghua City,1.168.4.109,Failure,5768.9,100.8,872.3,3433.9,True
+Admin,6175919,2022-11-03,16:35:43,Taiwan,Zhanghua City,1.168.4.109,Failure,6177214,2022-11-03,20:32:30,China,Xicheng District,123.118.187.156,Failure,1121.8,236.8,314.6,284.2,True
+Admin,6179295,2022-11-04,09:57:30,Germany,North Rhine-Westphalia,37.201.224.60,Failure,6179363,2022-11-04,10:01:41,Netherlands,North Holland,145.108.137.177,Failure,112.0,4.2,193.4,1600.0,True
+Admin,6179363,2022-11-04,10:01:41,Netherlands,North Holland,145.108.137.177,Failure,6179417,2022-11-04,10:04:09,Taiwan,Taipei,61.230.190.49,Failure,5872.5,2.5,884.7,140940.0,True
+Admin,6179417,2022-11-04,10:04:09,Taiwan,Taipei,61.230.190.49,Failure,6180518,2022-11-04,11:16:35,Belgium,Flemish Region,109.128.49.77,Failure,5965.9,72.4,895.9,4944.1,True
+Admin,6180518,2022-11-04,11:16:35,Belgium,Flemish Region,109.128.49.77,Failure,6180941,2022-11-04,11:46:03,India,Mumbai,111.119.199.22,Failure,4291.2,29.5,694.9,8727.9,True
+Admin,6180941,2022-11-04,11:46:03,India,Mumbai,111.119.199.22,Failure,6181617,2022-11-04,12:27:08,Canada,Alberta,142.244.5.129,Failure,7413.3,41.1,1069.6,10822.3,True
+Admin,6181617,2022-11-04,12:27:08,Canada,Alberta,142.244.5.129,Failure,6181920,2022-11-04,12:47:19,Canada,Ontario,129.97.180.200,Failure,1644.6,20.2,377.4,4885.0,True
+Admin,6181920,2022-11-04,12:47:19,Canada,Ontario,129.97.180.200,Failure,6182537,2022-11-04,13:32:29,China,Hong Kong Island,103.138.53.228,Failure,7800.7,45.2,1116.1,10354.9,True
+Admin,6182537,2022-11-04,13:32:29,China,Hong Kong Island,103.138.53.228,Failure,6183214,2022-11-04,14:18:32,Netherlands,South Holland,83.163.223.39,Failure,5784.7,46.0,874.2,7545.3,True
+Admin,6183214,2022-11-04,14:18:32,Netherlands,South Holland,83.163.223.39,Failure,6183639,2022-11-04,14:54:25,Italy,Lazio,151.100.157.21,Failure,788.7,35.9,274.6,1318.2,True
+Admin,6183639,2022-11-04,14:54:25,Italy,Lazio,151.100.157.21,Failure,6183716,2022-11-04,15:02:49,China,Hong Kong Island,13.94.26.107,Failure,5766.4,8.4,872.0,41188.6,True
+Admin,6183716,2022-11-04,15:02:49,China,Hong Kong Island,13.94.26.107,Failure,6184009,2022-11-04,15:30:46,New Zealand,Canterbury,222.155.43.191,Failure,5861.1,28.0,883.3,12559.5,True
+Admin,6184009,2022-11-04,15:30:46,New Zealand,Canterbury,222.155.43.191,Failure,6185139,2022-11-04,17:53:16,Taiwan,Taipei,111.250.129.135,Failure,5736.6,142.5,868.4,2415.4,True
+Admin,6185139,2022-11-04,17:53:16,Taiwan,Taipei,111.250.129.135,Failure,6185384,2022-11-04,18:34:43,Belgium,Flemish Region,84.196.177.238,Failure,5931.7,41.4,891.8,8596.7,True
+Admin,6185384,2022-11-04,18:34:43,Belgium,Flemish Region,84.196.177.238,Failure,6185662,2022-11-04,19:39:12,Germany,North Rhine-Westphalia,93.132.120.86,Failure,108.8,64.5,193.1,101.2,True
+Admin,6190377,2022-11-07,09:55:06,Hong Kong S.A.R.,Hong Kong Island,143.89.57.80,Failure,6191313,2022-11-07,10:59:30,Canada,Ontario,128.100.40.179,Failure,7800.2,64.4,1116.0,7267.3,True
+Admin,6191313,2022-11-07,10:59:30,Canada,Ontario,128.100.40.179,Failure,6191605,2022-11-07,11:19:33,Sweden,Uppsala,81.232.45.148,Failure,3900.4,20.0,648.0,11701.2,True
+Admin,6191605,2022-11-07,11:19:33,Sweden,Uppsala,81.232.45.148,Failure,6191701,2022-11-07,11:27:46,Australia,New South Wales,149.171.210.153,Failure,9690.1,8.2,1342.8,70903.2,True
+Admin,6191701,2022-11-07,11:27:46,Australia,New South Wales,149.171.210.153,Failure,6193676,2022-11-07,13:56:15,India,Mumbai,49.36.21.80,Failure,6308.7,148.5,937.0,2549.0,True
+Admin,6193676,2022-11-07,13:56:15,India,Mumbai,49.36.21.80,Failure,6193944,2022-11-07,14:15:34,China,Xicheng District,223.72.46.241,Failure,2947.3,19.3,533.7,9162.6,True
+Admin,6193944,2022-11-07,14:15:34,China,Xicheng District,223.72.46.241,Failure,6195594,2022-11-07,17:10:01,Italy,Lombardy,193.205.16.55,Failure,5018.2,174.4,782.2,1726.4,True
+Admin,6196991,2022-11-08,07:32:53,Germany,North Rhine-Westphalia,195.49.224.20,Failure,6197636,2022-11-08,09:00:37,Germany,Lower Saxony,92.77.85.49,Failure,145.1,87.7,197.4,99.3,True
+Admin,6197636,2022-11-08,09:00:37,Germany,Lower Saxony,92.77.85.49,Failure,6198615,2022-11-08,10:11:02,Canada,British Columbia,64.46.4.243,Failure,4884.1,70.4,766.1,4162.6,True
+Admin,6198615,2022-11-08,10:11:02,Canada,British Columbia,64.46.4.243,Failure,6198783,2022-11-08,10:22:54,Netherlands,Limburg,137.120.159.105,Failure,4888.5,11.9,766.6,24647.9,True
+Admin,6198783,2022-11-08,10:22:54,Netherlands,Limburg,137.120.159.105,Failure,6202546,2022-11-08,15:10:38,South Korea,Seoul,211.202.89.116,Failure,5376.0,287.7,825.1,1121.2,True
+Admin,6202546,2022-11-08,15:10:38,South Korea,Seoul,211.202.89.116,Failure,6204547,2022-11-08,23:07:50,Belgium,East Flanders,157.193.1.89,Failure,5424.5,477.2,830.9,682.0,True
+Admin,6204547,2022-11-08,23:07:50,Belgium,East Flanders,157.193.1.89,Failure,6204897,2022-11-09,07:51:57,China,Hong Kong Island,40.83.72.175,Failure,5854.6,524.1,882.6,670.2,False
+Admin,6204897,2022-11-09,07:51:57,China,Hong Kong Island,40.83.72.175,Failure,6205786,2022-11-09,09:14:05,Israel,South District,79.177.186.209,Failure,4831.2,82.1,759.7,3530.7,True
+Admin,6205786,2022-11-09,09:14:05,Israel,South District,79.177.186.209,Failure,6209342,2022-11-09,13:04:16,South Korea,Hwaseong-si,221.153.1.186,Failure,5051.2,230.2,786.1,1316.6,True
+Admin,6209342,2022-11-09,13:04:16,South Korea,Hwaseong-si,221.153.1.186,Failure,6210547,2022-11-09,14:29:25,China,Gongshu District,210.32.9.240,Failure,612.4,85.2,253.5,431.3,True
+Admin,6210547,2022-11-09,14:29:25,China,Gongshu District,210.32.9.240,Failure,6211166,2022-11-09,15:20:47,Germany,Hesse,80.187.102.61,Failure,5408.9,51.4,829.1,6313.9,True
+Admin,6211166,2022-11-09,15:20:47,Germany,Hesse,80.187.102.61,Failure,6211277,2022-11-09,15:29:53,Taiwan,Taipei,210.59.240.222,Failure,5750.9,9.1,870.1,37918.0,True
+Admin,6214667,2022-11-10,09:18:09,China,Hong Kong Island,58.152.172.126,Failure,6215197,2022-11-10,09:57:56,Taiwan,Taipei,36.226.21.92,Failure,504.9,39.8,240.6,761.2,True
+Admin,6215197,2022-11-10,09:57:56,Taiwan,Taipei,36.226.21.92,Failure,6216015,2022-11-10,10:51:14,Canada,British Columbia,207.23.194.216,Failure,5955.5,53.3,894.7,6704.1,True
+Admin,6216015,2022-11-10,10:51:14,Canada,British Columbia,207.23.194.216,Failure,6216970,2022-11-10,11:55:50,Thailand,Chai Nat Province,49.231.13.100,Failure,7280.0,64.6,1053.6,6761.6,True
+Admin,6216970,2022-11-10,11:55:50,Thailand,Chai Nat Province,49.231.13.100,Failure,6217136,2022-11-10,12:07:25,Israel,South District,79.177.186.209,Failure,4236.3,11.6,688.4,21911.9,True
+Admin,6217136,2022-11-10,12:07:25,Israel,South District,79.177.186.209,Failure,6219377,2022-11-10,14:59:28,Spain,Catalonia,213.0.109.81,Failure,1923.3,172.0,410.8,670.9,True
+Admin,6219377,2022-11-10,14:59:28,Spain,Catalonia,213.0.109.81,Failure,6220382,2022-11-10,16:57:31,Greece,Attica,79.129.45.200,Failure,1168.9,118.0,320.3,594.4,True
+Admin,6220382,2022-11-10,16:57:31,Greece,Attica,79.129.45.200,Failure,6220611,2022-11-10,17:29:57,Netherlands,North Brabant,82.173.125.13,Failure,1285.3,32.4,334.2,2380.2,True
+Admin,6221157,2022-11-10,19:29:18,Belgium,East Flanders,157.193.1.89,Failure,6221499,2022-11-10,22:09:03,United Kingdom,England,82.33.242.34,Failure,273.3,159.8,212.8,102.6,True
+Admin,6221499,2022-11-10,22:09:03,United Kingdom,England,82.33.242.34,Failure,6221802,2022-11-11,07:20:39,China,Shanghai,61.170.220.7,Failure,5801.0,551.6,876.1,631.0,False
+Admin,6221802,2022-11-11,07:20:39,China,Shanghai,61.170.220.7,Failure,6222102,2022-11-11,08:12:19,Israel,Tel Aviv District,132.66.234.242,Failure,4943.9,51.7,773.3,5737.6,True
+Admin,6222102,2022-11-11,08:12:19,Israel,Tel Aviv District,132.66.234.242,Failure,6222505,2022-11-11,09:01:17,Thailand,Bangkok,58.137.188.82,Failure,4306.1,49.0,696.7,5272.8,True
+Admin,6222505,2022-11-11,09:01:17,Thailand,Bangkok,58.137.188.82,Failure,6225723,2022-11-11,12:52:11,China,Xicheng District,221.216.48.151,Failure,2049.2,230.9,425.9,532.5,True
+Admin,6225723,2022-11-11,12:52:11,China,Xicheng District,221.216.48.151,Failure,6226326,2022-11-11,13:37:53,Hong Kong S.A.R.,Hong Kong Island,137.189.74.24,Failure,1226.2,45.7,327.1,1609.9,True
+Admin,6226326,2022-11-11,13:37:53,Hong Kong S.A.R.,Hong Kong Island,137.189.74.24,Failure,6226902,2022-11-11,14:23:31,Denmark,North Denmark Region,91.150.238.205,Failure,5443.4,45.6,833.2,7162.4,True
+Admin,6226902,2022-11-11,14:23:31,Denmark,North Denmark Region,91.150.238.205,Failure,6227017,2022-11-11,14:33:49,Canada,Saskatchewan,174.2.172.119,Failure,4091.2,10.3,670.9,23832.2,True
+Admin,6227017,2022-11-11,14:33:49,Canada,Saskatchewan,174.2.172.119,Failure,6228935,2022-11-11,18:33:28,Germany,North Rhine-Westphalia,37.201.194.237,Failure,4328.6,239.6,699.4,1084.0,True
+Admin,6228935,2022-11-11,18:33:28,Germany,North Rhine-Westphalia,37.201.194.237,Failure,6230569,2022-11-12,12:25:03,Australia,New South Wales,110.20.99.134,Failure,10295.8,1071.6,1415.5,576.5,False
+Admin,6230569,2022-11-12,12:25:03,Australia,New South Wales,110.20.99.134,Failure,6231162,2022-11-12,15:51:25,South Korea,Seongnam-si,221.153.253.191,Failure,5169.6,206.4,800.4,1502.8,True
+Admin,6231162,2022-11-12,15:51:25,South Korea,Seongnam-si,221.153.253.191,Failure,6231219,2022-11-12,16:15:46,Brazil,South,189.86.81.204,Failure,11916.5,24.4,1610.0,29302.9,True
+Admin,6232908,2022-11-14,08:26:29,Canada,Alberta,67.210.212.54,Failure,6234717,2022-11-14,10:45:34,Trinidad and Tobago,San Fernando,190.83.174.123,Failure,4126.6,139.1,675.2,1780.0,True
+Admin,6234717,2022-11-14,10:45:34,Trinidad and Tobago,San Fernando,190.83.174.123,Failure,6236015,2022-11-14,12:14:03,China,Minhang District,101.88.93.53,Failure,9573.6,88.5,1328.8,6490.6,True
+Admin,6236015,2022-11-14,12:14:03,China,Minhang District,101.88.93.53,Failure,6237544,2022-11-14,14:09:30,Taiwan,Taipei,118.169.42.103,Failure,415.2,115.4,229.8,215.9,True
+Admin,6237544,2022-11-14,14:09:30,Taiwan,Taipei,118.169.42.103,Failure,6237576,2022-11-14,14:11:50,Costa Rica,San Jose Province,186.15.152.166,Failure,9466.2,2.3,1315.9,246944.3,True
+Admin,6237576,2022-11-14,14:11:50,Costa Rica,San Jose Province,186.15.152.166,Failure,6237589,2022-11-14,14:12:49,Hong Kong S.A.R.,Hong Kong Island,158.182.91.121,Failure,9889.8,1.0,1366.8,593388.0,True
+Admin,6237589,2022-11-14,14:12:49,Hong Kong S.A.R.,Hong Kong Island,158.182.91.121,Failure,6238173,2022-11-14,15:02:47,Turkey,Aegean Region,88.250.194.3,Failure,5122.2,50.0,794.7,6146.6,True
+Admin,6242174,2022-11-15,09:54:38,Canada,Alberta,142.244.202.238,Failure,6242345,2022-11-15,10:04:09,Czechia,Prague,94.112.192.132,Failure,4667.3,9.5,740.1,29477.7,True
+Admin,6242345,2022-11-15,10:04:09,Czechia,Prague,94.112.192.132,Failure,6245252,2022-11-15,13:16:47,Ireland,The Municipal District of Nenagh,178.167.227.67,Failure,981.9,192.6,297.8,305.9,True
+Admin,6245252,2022-11-15,13:16:47,Ireland,The Municipal District of Nenagh,178.167.227.67,Failure,6245294,2022-11-15,13:20:07,Hong Kong S.A.R.,Hong Kong Island,144.214.16.50,Failure,6192.7,3.3,923.1,112594.5,True
+Admin,6245294,2022-11-15,13:20:07,Hong Kong S.A.R.,Hong Kong Island,144.214.16.50,Failure,6245489,2022-11-15,13:34:57,Canada,Ontario,129.97.180.200,Failure,7800.4,14.8,1116.0,31623.2,True
+Admin,6250917,2022-11-16,10:26:23,Germany,North Rhine-Westphalia,195.49.224.20,Failure,6253759,2022-11-16,13:57:36,Canada,Ontario,128.100.40.248,Failure,3824.3,211.2,638.9,1086.4,True
+Admin,6253759,2022-11-16,13:57:36,Canada,Ontario,128.100.40.248,Failure,6253969,2022-11-16,14:13:13,Australia,New South Wales,124.149.43.98,Failure,9672.8,15.6,1340.7,37203.1,True
+Admin,6253969,2022-11-16,14:13:13,Australia,New South Wales,124.149.43.98,Failure,6254024,2022-11-16,14:17:22,China,Jiangxi,111.77.80.153,Failure,4890.4,4.2,766.8,69862.9,True
+Admin,6254024,2022-11-16,14:17:22,China,Jiangxi,111.77.80.153,Failure,6254062,2022-11-16,14:21:02,Taiwan,Taipei,61.230.190.49,Failure,421.5,3.7,230.6,6835.1,True
+Admin,6255272,2022-11-16,16:39:43,Taiwan,Taipei,111.235.221.219,Failure,6255790,2022-11-16,18:00:15,Switzerland,Vaud,85.3.14.59,Failure,6042.6,80.5,905.1,4503.8,True
+Admin,6255790,2022-11-16,18:00:15,Switzerland,Vaud,85.3.14.59,Failure,6255965,2022-11-16,18:33:22,Spain,Catalonia,193.145.56.241,Failure,417.7,33.1,230.1,757.2,True
+Admin,6255965,2022-11-16,18:33:22,Spain,Catalonia,193.145.56.241,Failure,6256526,2022-11-16,22:01:06,Hong Kong S.A.R.,Hong Kong Island,119.247.96.77,Failure,6254.1,207.7,930.5,1806.7,True
+Admin,6256526,2022-11-16,22:01:06,Hong Kong S.A.R.,Hong Kong Island,119.247.96.77,Failure,6259151,2022-11-17,10:53:50,Canada,Nunavut,205.150.123.10,Failure,6518.4,772.7,962.2,506.2,False
+Admin,6259151,2022-11-17,10:53:50,Canada,Nunavut,205.150.123.10,Failure,6259202,2022-11-17,10:58:38,Belgium,Flemish Region,193.191.128.18,Failure,3543.6,4.8,605.2,44295.0,True
+Admin,6259202,2022-11-17,10:58:38,Belgium,Flemish Region,193.191.128.18,Failure,6260240,2022-11-17,12:06:57,Germany,North Rhine-Westphalia,62.143.132.153,Failure,158.4,68.3,199.0,139.2,True
+Admin,6260240,2022-11-17,12:06:57,Germany,North Rhine-Westphalia,62.143.132.153,Failure,6261344,2022-11-17,13:29:12,Japan,Tokyo,139.162.102.137,Failure,5766.1,82.2,871.9,4208.8,True
+Admin,6265753,2022-11-18,08:57:48,United Kingdom,England,86.164.145.246,Failure,6267112,2022-11-18,10:35:06,Netherlands,South Holland,130.115.179.11,Failure,233.5,97.3,208.0,144.0,True
+Admin,6267112,2022-11-18,10:35:06,Netherlands,South Holland,130.115.179.11,Failure,6269655,2022-11-18,13:43:07,Taiwan,Taipei,140.116.51.135,Failure,5904.6,188.0,888.6,1884.4,True
+Admin,6269655,2022-11-18,13:43:07,Taiwan,Taipei,140.116.51.135,Failure,6270431,2022-11-18,14:45:22,Germany,Berlin,91.65.217.64,Failure,5569.2,62.2,848.3,5372.2,True
+Admin,6270431,2022-11-18,14:45:22,Germany,Berlin,91.65.217.64,Failure,6271492,2022-11-18,16:38:29,China,Tsuen Wan,50.7.251.66,Failure,5435.6,113.1,832.3,2883.6,True
+Admin,6271492,2022-11-18,16:38:29,China,Tsuen Wan,50.7.251.66,Failure,6272665,2022-11-18,21:32:54,Canada,Ontario,129.97.23.237,Failure,7795.4,294.4,1115.4,1588.7,True
+Admin,6273636,2022-11-19,12:46:54,Sweden,Stockholm,213.89.60.119,Failure,6274014,2022-11-19,16:21:11,Germany,North Rhine-Westphalia,95.223.83.177,Failure,689.6,214.3,262.8,193.1,True
+Admin,6275203,2022-11-21,07:08:44,South Korea,Seongnam-si,221.153.253.191,Failure,6275985,2022-11-21,09:06:21,Taiwan,Taipei,111.250.129.135,Failure,917.5,117.6,290.1,468.1,True
+Admin,6275985,2022-11-21,09:06:21,Taiwan,Taipei,111.250.129.135,Failure,6276884,2022-11-21,10:11:42,Philippines,Cebu,112.210.48.5,Failure,1029.9,65.4,303.6,944.9,True
+Admin,6276884,2022-11-21,10:11:42,Philippines,Cebu,112.210.48.5,Failure,6276955,2022-11-21,10:16:52,Colombia,Chía,179.33.3.84,Failure,10817.1,5.2,1478.1,124812.7,True
+Admin,6276955,2022-11-21,10:16:52,Colombia,Chía,179.33.3.84,Failure,6277824,2022-11-21,11:20:14,Germany,North Rhine-Westphalia,37.201.192.184,Failure,5564.6,63.4,847.8,5266.2,True
+Admin,6277824,2022-11-21,11:20:14,Germany,North Rhine-Westphalia,37.201.192.184,Failure,6279030,2022-11-21,12:48:53,Belgium,Flemish Region,91.182.57.214,Failure,126.7,88.6,195.2,85.8,True
+Admin,6279030,2022-11-21,12:48:53,Belgium,Flemish Region,91.182.57.214,Failure,6279635,2022-11-21,13:36:51,China,Hong Kong Island,218.102.122.180,Failure,5851.1,48.0,882.1,7313.9,True
+Admin,6279635,2022-11-21,13:36:51,China,Hong Kong Island,218.102.122.180,Failure,6280408,2022-11-21,14:43:24,Canada,British Columbia,50.92.12.168,Failure,6377.6,66.6,945.3,5745.6,True
+Admin,6280408,2022-11-21,14:43:24,Canada,British Columbia,50.92.12.168,Failure,6280514,2022-11-21,14:52:08,Taiwan,Taipei,111.250.51.87,Failure,5953.7,8.7,894.4,41060.0,True
+Admin,6280514,2022-11-21,14:52:08,Taiwan,Taipei,111.250.51.87,Failure,6281485,2022-11-21,16:36:20,Norway,Oslo,188.95.241.143,Failure,5400.3,104.2,828.0,3109.6,True
+Admin,6284010,2022-11-22,09:08:58,India,Mumbai,49.36.20.166,Failure,6284096,2022-11-22,09:16:59,Germany,Lower Saxony,84.174.53.98,Failure,4115.4,8.0,673.8,30865.5,True
+Admin,6284096,2022-11-22,09:16:59,Germany,Lower Saxony,84.174.53.98,Failure,6284129,2022-11-22,09:21:41,Canada,Manitoba,24.79.96.199,Failure,4144.2,4.7,677.3,52904.7,True
+Admin,6284129,2022-11-22,09:21:41,Canada,Manitoba,24.79.96.199,Failure,6284313,2022-11-22,09:35:46,China,Xicheng District,123.118.189.85,Failure,5907.8,14.1,888.9,25139.6,True
+Admin,6284313,2022-11-22,09:35:46,China,Xicheng District,123.118.189.85,Failure,6285239,2022-11-22,10:34:42,Taiwan,Kaohsiung City,220.142.48.215,Failure,1218.2,58.9,326.2,1241.0,True
+Admin,6285239,2022-11-22,10:34:42,Taiwan,Kaohsiung City,220.142.48.215,Failure,6285396,2022-11-22,10:45:40,Australia,Western Australia,134.7.73.30,Failure,3781.7,11.0,633.8,20627.5,True
+Admin,6285396,2022-11-22,10:45:40,Australia,Western Australia,134.7.73.30,Failure,6286061,2022-11-22,11:29:29,Greece,Attica,79.129.45.200,Failure,7636.2,43.8,1096.3,10460.5,True
+Admin,6286061,2022-11-22,11:29:29,Greece,Attica,79.129.45.200,Failure,6288915,2022-11-22,14:46:01,Australia,Queensland,130.102.82.9,Failure,9439.2,196.5,1312.7,2882.2,True
+Admin,6288915,2022-11-22,14:46:01,Australia,Queensland,130.102.82.9,Failure,6289100,2022-11-22,15:01:57,China,Xicheng District,114.250.165.191,Failure,5218.5,15.9,806.2,19692.5,True
+Admin,6289100,2022-11-22,15:01:57,China,Xicheng District,114.250.165.191,Failure,6289809,2022-11-22,16:11:59,Taiwan,Taichung,114.33.67.118,Failure,1118.7,70.0,314.2,958.9,True
+Admin,6289809,2022-11-22,16:11:59,Taiwan,Taichung,114.33.67.118,Failure,6290612,2022-11-22,18:18:23,South Korea,Mokpo,180.68.121.82,Failure,812.6,126.4,277.5,385.7,True
+Admin,6290612,2022-11-22,18:18:23,South Korea,Mokpo,180.68.121.82,Failure,6291152,2022-11-22,21:59:46,Kenya,Samburu,105.230.235.148,Failure,6087.8,221.4,910.5,1649.8,True
+Admin,6291152,2022-11-22,21:59:46,Kenya,Samburu,105.230.235.148,Failure,6291304,2022-11-23,06:07:46,Belgium,Brussels-Capital,164.15.117.237,Failure,3964.5,488.0,655.7,487.4,False
+Admin,6291304,2022-11-23,06:07:46,Belgium,Brussels-Capital,164.15.117.237,Failure,6291467,2022-11-23,07:35:29,Taiwan,Zhanghua City,1.168.4.109,Failure,5974.4,87.7,896.9,4087.4,True
+Admin,6291467,2022-11-23,07:35:29,Taiwan,Zhanghua City,1.168.4.109,Failure,6292110,2022-11-23,09:00:40,Thailand,Chai Nat Province,49.231.13.100,Failure,1474.5,85.2,356.9,1038.4,True
+Admin,6292110,2022-11-23,09:00:40,Thailand,Chai Nat Province,49.231.13.100,Failure,6293239,2022-11-23,10:24:53,Australia,New South Wales,124.149.43.98,Failure,4767.6,84.2,752.1,3397.3,True
+Admin,6293239,2022-11-23,10:24:53,Australia,New South Wales,124.149.43.98,Failure,6294156,2022-11-23,11:23:05,Mexico,Arboledas,187.153.63.181,Failure,8815.1,58.2,1237.8,9087.7,True
+Admin,6294156,2022-11-23,11:23:05,Mexico,Arboledas,187.153.63.181,Failure,6294826,2022-11-23,12:09:20,Spain,Catalonia,193.145.56.241,Failure,5221.0,46.2,806.5,6780.5,True
+Admin,6294826,2022-11-23,12:09:20,Spain,Catalonia,193.145.56.241,Failure,6295167,2022-11-23,12:33:23,United Kingdom,England,86.164.145.246,Failure,747.5,24.0,269.7,1868.8,True
+Admin,6295167,2022-11-23,12:33:23,United Kingdom,England,86.164.145.246,Failure,6295647,2022-11-23,13:07:55,Canada,Alberta,142.244.202.238,Failure,4176.3,34.5,681.2,7263.1,True
+Admin,6295647,2022-11-23,13:07:55,Canada,Alberta,142.244.202.238,Failure,6295808,2022-11-23,13:17:40,Canada,British Columbia,137.82.163.131,Failure,509.6,9.8,241.2,3120.0,True
+Admin,6295808,2022-11-23,13:17:40,Canada,British Columbia,137.82.163.131,Failure,6295971,2022-11-23,13:28:15,Uruguay,Montevideo,164.73.78.138,Failure,7114.4,10.6,1033.7,40270.2,True
+Admin,6295971,2022-11-23,13:28:15,Uruguay,Montevideo,164.73.78.138,Failure,6298986,2022-11-23,19:53:42,Japan,Chiyoda,103.209.101.144,Failure,11538.0,385.4,1564.6,1796.3,True
+Admin,6301792,2022-11-25,10:41:29,China,Shanghai,101.87.140.21,Failure,6303618,2022-11-25,12:55:38,Canada,Ontario,174.113.249.101,Failure,7095.8,134.2,1031.5,3172.5,True
+Admin,6303618,2022-11-25,12:55:38,Canada,Ontario,174.113.249.101,Failure,6305499,2022-11-25,15:43:21,South Korea,Seoul,218.50.187.205,Failure,6584.4,167.7,970.1,2355.8,True
+Admin,6305499,2022-11-25,15:43:21,South Korea,Seoul,218.50.187.205,Failure,6305937,2022-11-25,16:38:13,India,Mumbai,27.106.87.198,Failure,3483.7,54.9,598.0,3807.3,True
+Admin,6305937,2022-11-25,16:38:13,India,Mumbai,27.106.87.198,Failure,6306653,2022-11-25,18:37:45,Canada,Quebec,132.206.50.48,Failure,7508.4,119.5,1081.0,3769.9,True
+Admin,6311076,2022-11-28,09:00:45,China,Gongshu District,210.32.9.242,Failure,6311204,2022-11-28,09:07:24,Germany,Hesse,80.187.102.61,Failure,5408.8,6.6,829.1,49170.9,True
+Admin,6311204,2022-11-28,09:07:24,Germany,Hesse,80.187.102.61,Failure,6313667,2022-11-28,12:04:31,South Korea,Mokpo,180.68.121.82,Failure,5367.7,177.1,824.1,1818.5,True
+Admin,6313667,2022-11-28,12:04:31,South Korea,Mokpo,180.68.121.82,Failure,6314983,2022-11-28,13:37:55,Germany,Rhineland-Palatinate,212.184.196.203,Failure,5470.0,93.4,836.4,3513.9,True
+Admin,6314983,2022-11-28,13:37:55,Germany,Rhineland-Palatinate,212.184.196.203,Failure,6316073,2022-11-28,15:08:19,Australia,Victoria,128.250.0.6,Failure,10186.7,90.4,1402.4,6761.1,True
+Admin,6316073,2022-11-28,15:08:19,Australia,Victoria,128.250.0.6,Failure,6316330,2022-11-28,15:34:01,China,Xicheng District,111.201.149.240,Failure,5668.3,25.7,860.2,13233.4,True
+Admin,6316330,2022-11-28,15:34:01,China,Xicheng District,111.201.149.240,Failure,6316780,2022-11-28,16:26:08,Hong Kong S.A.R.,Hong Kong Island,119.247.96.77,Failure,1226.2,52.1,327.1,1412.1,True
+Admin,6316780,2022-11-28,16:26:08,Hong Kong S.A.R.,Hong Kong Island,119.247.96.77,Failure,6317804,2022-11-28,19:59:02,China,Zhengzhou,47.57.9.78,Failure,863.3,212.9,283.6,243.3,True
+Admin,6317804,2022-11-28,19:59:02,China,Zhengzhou,47.57.9.78,Failure,6317859,2022-11-28,20:20:47,Taiwan,Taipei,60.251.61.150,Failure,817.9,21.8,278.1,2251.1,True
+Admin,6317859,2022-11-28,20:20:47,Taiwan,Taipei,60.251.61.150,Failure,6318949,2022-11-29,08:52:59,Israel,Tel Aviv District,132.66.234.242,Failure,5144.0,752.2,797.3,410.3,False
+Admin,6318949,2022-11-29,08:52:59,Israel,Tel Aviv District,132.66.234.242,Failure,6324752,2022-11-29,15:54:08,Hong Kong S.A.R.,Hong Kong Island,137.189.74.24,Failure,4820.7,421.2,758.5,686.7,True
+Admin,6324752,2022-11-29,15:54:08,Hong Kong S.A.R.,Hong Kong Island,137.189.74.24,Failure,6324891,2022-11-29,16:07:34,South Korea,Seoul,180.224.95.140,Failure,1304.6,13.4,336.6,5841.5,True
+Admin,6324891,2022-11-29,16:07:34,South Korea,Seoul,180.224.95.140,Failure,6326275,2022-11-29,19:48:54,Germany,Rhineland-Palatinate,212.184.196.203,Failure,5330.4,221.3,819.6,1445.2,True
+Admin,6326275,2022-11-29,19:48:54,Germany,Rhineland-Palatinate,212.184.196.203,Failure,6326554,2022-11-29,21:45:52,Germany,Lower Saxony,92.77.85.49,Failure,163.4,117.0,199.6,83.8,True
+Admin,6326963,2022-11-30,07:39:22,France,Ile-of-France,93.0.218.45,Failure,6327293,2022-11-30,08:31:56,Canada,Ontario,67.193.125.24,Failure,3589.1,52.6,610.7,4094.0,True
+Admin,6327293,2022-11-30,08:31:56,Canada,Ontario,67.193.125.24,Failure,6327672,2022-11-30,09:04:08,Japan,Tokyo,139.162.102.137,Failure,6466.3,32.2,956.0,12049.0,True
+Admin,6327672,2022-11-30,09:04:08,Japan,Tokyo,139.162.102.137,Failure,6328913,2022-11-30,10:33:48,Germany,Hesse,165.225.72.124,Failure,5714.0,89.7,865.7,3822.1,True
+Admin,6328913,2022-11-30,10:33:48,Germany,Hesse,165.225.72.124,Failure,6329134,2022-11-30,10:48:24,Colombia,Bogotá,186.80.191.193,Failure,5689.4,14.6,862.7,23381.1,True
+Admin,6329134,2022-11-30,10:48:24,Colombia,Bogotá,186.80.191.193,Failure,6329205,2022-11-30,10:52:49,Finland,Mainland Finland,128.214.103.59,Failure,6247.0,4.4,929.6,85186.4,True
+Admin,6329205,2022-11-30,10:52:49,Finland,Mainland Finland,128.214.103.59,Failure,6329731,2022-11-30,11:30:48,Mexico,Chihuahua,170.70.83.137,Failure,5737.2,38.0,868.5,9058.7,True
+Admin,6329731,2022-11-30,11:30:48,Mexico,Chihuahua,170.70.83.137,Failure,6329845,2022-11-30,11:40:26,Netherlands,Limburg,137.120.159.105,Failure,5598.0,9.6,851.8,34987.5,True
+Admin,6329845,2022-11-30,11:40:26,Netherlands,Limburg,137.120.159.105,Failure,6330699,2022-11-30,12:39:55,Canada,Ontario,142.20.20.193,Failure,3795.9,59.5,635.5,3827.8,True
+Admin,6330699,2022-11-30,12:39:55,Canada,Ontario,142.20.20.193,Failure,6330930,2022-11-30,12:57:43,China,Tongshan District,223.66.149.156,Failure,6957.8,17.8,1014.9,23453.3,True
+Admin,6330930,2022-11-30,12:57:43,China,Tongshan District,223.66.149.156,Failure,6331218,2022-11-30,13:19:24,Canada,British Columbia,137.82.163.131,Failure,5586.6,21.7,850.4,15446.8,True
+Admin,6331218,2022-11-30,13:19:24,Canada,British Columbia,137.82.163.131,Failure,6332234,2022-11-30,14:42:09,India,Mumbai,106.194.54.109,Failure,7619.3,82.8,1094.3,5521.2,True
+Admin,6332234,2022-11-30,14:42:09,India,Mumbai,106.194.54.109,Failure,6334154,2022-11-30,19:14:34,Italy,Lazio,151.100.157.21,Failure,3839.4,272.4,640.7,845.7,True
+EJeanneau51,5431188,2022-07-04,06:31:43,North Korea,Pyongyang,175.45.176.63,Failure,5423201,2022-07-04,08:24:40,United States,Illinois,165.254.183.26,Success,6559.7,113.0,967.2,3483.0,True

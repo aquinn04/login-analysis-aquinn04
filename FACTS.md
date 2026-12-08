@@ -487,10 +487,93 @@ Saved as `holiday_summary.csv` (with the baseline used) and `output/holiday_logi
 
 Saved as `distance_flags.csv` (one row per flagged pair: the user, both logins' LogEntry, date, time, success, IP, state and coordinates, plus distance, elapsed hours, implied speed, hours needed to drive or fly, same-day flag and reason).
 
-## Part 7 — Additional raw material
+## Part 7 — Our own checks
 
 
-### Attempts by hour of day
+### 7a. Logins from places where the company has no employees
+
+The employee file has no locations, so a place counts as having employees if at least one employee username logged in **successfully** from it.
+- **Countries in the log:** 44
+- **Countries with no employees:** 43 — 9,721 attempts, 0 successful
+- **U.S. states in the log:** 20
+- **U.S. states with no employees:** 0
+- **U.S. 'State' values that are not a state or D.C.:** Denver
+- **Usernames behind the no-employee-country attempts:** EJeanneau51 (8,444), Admin (1,277)
+
+| Country          |   Attempts |   Successful |   Usernames |   EmployeesWithSuccessfulLogin |   IPAddresses | FirstSeen   | LastSeen   | TargetedUsernames   |   Failed |
+|:-----------------|-----------:|-------------:|------------:|-------------------------------:|--------------:|:------------|:-----------|:--------------------|---------:|
+| North Korea      |       8444 |            0 |           1 |                              0 |           100 | 2022-07-04  | 2022-07-04 | EJeanneau51         |     8444 |
+| China            |        220 |            0 |           1 |                              0 |            59 | 2022-05-01  | 2022-11-30 | Admin               |      220 |
+| Canada           |        168 |            0 |           1 |                              0 |            43 | 2022-05-02  | 2022-11-30 | Admin               |      168 |
+| Germany          |        159 |            0 |           1 |                              0 |            39 | 2022-05-02  | 2022-11-30 | Admin               |      159 |
+| United Kingdom   |         96 |            0 |           1 |                              0 |            23 | 2022-05-02  | 2022-11-27 | Admin               |       96 |
+| Taiwan           |         63 |            0 |           1 |                              0 |            17 | 2022-05-02  | 2022-11-28 | Admin               |       63 |
+| Australia        |         56 |            0 |           1 |                              0 |            14 | 2022-05-11  | 2022-11-28 | Admin               |       56 |
+| Hong Kong S.A.R. |         55 |            0 |           1 |                              0 |            13 | 2022-05-03  | 2022-11-29 | Admin               |       55 |
+| South Korea      |         51 |            0 |           1 |                              0 |            12 | 2022-05-03  | 2022-11-29 | Admin               |       51 |
+| Netherlands      |         42 |            0 |           1 |                              0 |            11 | 2022-05-02  | 2022-11-30 | Admin               |       42 |
+| Italy            |         40 |            0 |           1 |                              0 |            11 | 2022-05-04  | 2022-11-30 | Admin               |       40 |
+| India            |         39 |            0 |           1 |                              0 |            11 | 2022-05-03  | 2022-11-30 | Admin               |       39 |
+| Japan            |         32 |            0 |           1 |                              0 |             8 | 2022-05-02  | 2022-11-30 | Admin               |       32 |
+| Belgium          |         31 |            0 |           1 |                              0 |             7 | 2022-05-19  | 2022-11-23 | Admin               |       31 |
+| Colombia         |         21 |            0 |           1 |                              0 |             5 | 2022-05-03  | 2022-11-30 | Admin               |       21 |
+
+Top 15 shown. All countries: `output/part7_locations_by_country.csv`; U.S. states: `output/part7_locations_by_us_state.csv`.
+
+### 7b. Impossible travel — any country
+
+Consecutive attempts by the same username, in any country, at least 100 miles apart with less time between them than a flight would take (3 h of airport time + 500 mph). Unlike Part 6, foreign attempts are included and the test is *impossible even by air*.
+- **Pairs flagged:** 1,076
+- **...on the same day:** 1,030
+- **...between two different countries:** 1,032
+- **Median minutes between the two attempts:** 59.7
+- **Median distance:** 5,228 miles
+
+| UserName    |   Pairs |   SameDay |   MedianMinutes |   MaxMiles |   SuccessfulAfterJump |
+|:------------|--------:|----------:|----------------:|-----------:|----------------------:|
+| Admin       |    1075 |      1029 |            59.5 |    11926.7 |                     0 |
+| EJeanneau51 |       1 |         1 |           113   |     6559.7 |                     1 |
+
+Users with only a few flagged pairs:
+
+| UserName    | PrevDate   | PrevTime   | PrevCountry   | PrevState   | PrevLoginSuccess   | Date       | Time     | Country       | State    | LoginSuccess   |   DistanceMiles |   ElapsedMinutes |   FlightMinutesNeeded |
+|:------------|:-----------|:-----------|:--------------|:------------|:-------------------|:-----------|:---------|:--------------|:---------|:---------------|----------------:|-----------------:|----------------------:|
+| EJeanneau51 | 2022-07-04 | 06:31:43   | North Korea   | Pyongyang   | Failure            | 2022-07-04 | 08:24:40 | United States | Illinois | Success        |          6559.7 |              113 |                 967.2 |
+
+Full list: `output/part7_impossible_travel.csv`
+
+### 7c. One IP used by many usernames / one username from many IPs
+
+- **IP addresses in the log:** 838
+- **IPs used by exactly one username:** 526
+- **IPs used by 100+ usernames:** 17 — all in Illinois, failure rates 18.50–19.45% (overall 19.85%)
+- **IPs with a 100% failure rate:** 430 (countries: Australia, Austria, Bahamas, Belgium, Brazil, Canada…)
+- **U.S. IPs with a 100% failure rate:** 0
+- **IPs that appear in more than one country:** 0
+
+| Usernames per IP   |   IPs |   Attempts |   Successful |   FailureRatePct |
+|:-------------------|------:|-----------:|-------------:|-----------------:|
+| 1                  |   526 |      24538 |        12031 |            50.97 |
+| 2                  |    90 |      30456 |        23969 |            21.3  |
+| 3–5                |    61 |      32105 |        25464 |            20.69 |
+| 6–10               |    84 |     110065 |        86213 |            21.67 |
+| 11–50              |    43 |     171263 |       139271 |            18.68 |
+| 51–100             |    17 |     199729 |       162739 |            18.52 |
+| 100+               |    17 |     724024 |       586058 |            19.06 |
+
+
+- **Median IP addresses per username:** 17
+- **Most IPs used by any ordinary username:** 17
+- **Usernames with more than twice the median (34+ IPs):** 2
+
+| UserName    | IsEmployee   |   IPAddresses |   ForeignIPs |   Countries |   Attempts |   Successful |   FailureRatePct |
+|:------------|:-------------|--------------:|-------------:|------------:|-----------:|-------------:|-----------------:|
+| Admin       | False        |           330 |          330 |          42 |       1277 |            0 |           100    |
+| EJeanneau51 | True         |           117 |          100 |           2 |      10526 |         1896 |            81.99 |
+
+Full lists: `output/part7_usernames_per_ip.csv`, `output/part7_ips_per_username.csv`
+
+### Context: attempts by hour of day
 
 
 |   Hour |   Attempts |   Successes |   FailureRate |
@@ -515,26 +598,4 @@ Saved as `distance_flags.csv` (one row per flagged pair: the user, both logins' 
 |     21 |      14894 |       12281 |        0.1754 |
 |     22 |      11030 |        9140 |        0.1714 |
 |     23 |       7706 |        6350 |        0.176  |
-
-
-### IP addresses used by the most distinct usernames
-
-
-| IPAddress      |   Users |   Attempts | Country       |
-|:---------------|--------:|-----------:|:--------------|
-| 99.20.143.159  |     274 |      43857 | United States |
-| 24.15.48.169   |     274 |      40976 | United States |
-| 24.15.48.163   |     274 |      43815 | United States |
-| 172.2.80.54    |     274 |      42718 | United States |
-| 216.171.10.132 |     274 |      40404 | United States |
-| 73.211.180.12  |     274 |      42044 | United States |
-| 98.212.152.210 |     274 |      43867 | United States |
-| 165.254.183.26 |     274 |      41762 | United States |
-| 216.171.10.27  |     273 |      43302 | United States |
-| 67.162.113.134 |     273 |      42104 | United States |
-| 67.173.96.119  |     273 |      41684 | United States |
-| 73.8.166.79    |     273 |      43849 | United States |
-| 73.8.164.218   |     273 |      43938 | United States |
-| 73.246.117.19  |     273 |      43037 | United States |
-| 50.244.53.59   |     273 |      42952 | United States |
 
