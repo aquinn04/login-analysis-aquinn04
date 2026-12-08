@@ -38,8 +38,8 @@ Your baseline/expectation and what the bot found:
 [What did you expect, and what did the bot compute?]
 
 The agent's take:
-- Agent's answer: [paste it]
-- Do you agree? [yes/no, and why or why not]
+- Agent's answer: Yes, the company had far fewer logins than expected on all four closed holidays. The expectation was the average for the same weekday with the closed holidays left out: 8,095 attempts for the three Mondays and 8,004 for Thanksgiving (a Thursday). Actual attempts were 164 on Memorial Day, 169 on Labor Day and 180 on Thanksgiving, about 2% of a normal day and well below even an average Sunday (717). Independence Day shows 8,533 attempts, which looks normal, but 8,444 of them were a brute-force attack from North Korea on EJeanneau51 between 4:11 and 6:31 a.m., and none succeeded. Without the attack, only 89 attempts (1.10% of normal) were made that day, the quietest of the four holidays. Other things of note: about 100 users logged in on each holiday, three of them (ETupman99, PSpadazzi8 and BMacLleese55) on all four, and one of the deleted log records falls on Memorial Day.
+- Do you agree? Yes, I agree because the agent completed the output tables (holiday_summary.csv and the chart in FACTS.md), and the numbers in them support its answer.
 
 ## Part 6 — Travel distance
 
