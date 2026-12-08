@@ -1,6 +1,6 @@
 # FACTS — computed by bot.py
 
-_Generated 2026-12-03 by `python3 bot.py`. Do not hand-edit; re-run the bot._
+_Generated 2026-12-08 by `python3 bot.py`. Do not hand-edit; re-run the bot._
 
 Config: INACTIVE_DAYS=30, TRAVEL_MAX_MPH=500, TRAVEL_MIN_MILES=100, holidays=7
 
@@ -299,6 +299,18 @@ Every gap with surrounding rows: `output/logentry_gaps.csv`
 | ABovaird72 |               143 |                        48.95 |               13 |                 741 |                            57 |                 1.165 |
 
 Per-user activity on gap days vs. other days: `output/user_activity_on_gap_days.csv`
+
+### Whose records are missing?
+
+- **Users active in the log with zero attempts on every gap day:** DSketch54 (active on 60.7% of other days)
+- **Missing records per gap day (average):** 33.77
+- **Hours of day the missing records fall in:** 11:00–23:59
+
+| UserName   |   AvgAttemptsPerActiveDay |   MissingPerGapDay | UsualHours   |   HourProfileCorrelationWithMissing |
+|:-----------|--------------------------:|-------------------:|:-------------|------------------------------------:|
+| DSketch54  |                     34.53 |              33.77 | 11:00–23:59  |                               0.979 |
+
+*HourProfileCorrelationWithMissing* compares the share of the user's attempts in each hour of the day with the share of missing records in each hour (1.0 = identical shape).
 
 ## Part 5 — Holiday logins
 

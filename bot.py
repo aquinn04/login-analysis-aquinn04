@@ -631,6 +631,41 @@ def part4_deleted(log, F):
     F.p("Per-user activity on gap days vs. other days: `output/user_activity_on_gap_days.csv`")
     _ = w  # kept for clarity; gap-day subset of the log
 
+    # Whose records are missing? A user who is normally active but has NO attempts on any
+    # gap day, and whose usual volume and hours match the missing records, is the
+    # strongest candidate.
+    F.h("Whose records are missing?", 3)
+    pres = daily.pivot_table(index="UserName", columns="Date", values="n", aggfunc="size").notna()
+    is_gap = pres.columns.isin(gap_days)
+    absent = pres[pres.loc[:, is_gap].sum(axis=1) == 0]
+    rate_other = absent.loc[:, ~is_gap].mean(axis=1).sort_values(ascending=False)
+    F.kv("Users active in the log with zero attempts on every gap day",
+         ", ".join(f"{u} (active on {100 * r:.1f}% of other days)" for u, r in rate_other.items())
+         or "none")
+    mpd = round(int(gaps["IDsMissing"].sum()) / len(gap_days), 2)
+    F.kv("Missing records per gap day (average)", mpd)
+    miss_hours = pd.to_datetime(gaps["TimeBefore"], format="%H:%M:%S").dt.hour.repeat(gaps["IDsMissing"])
+    F.kv("Hours of day the missing records fall in",
+         f"{miss_hours.min():02d}:00–{miss_hours.max():02d}:59")
+    rows = []
+    for u in rate_other.index:
+        lu = log[log["UserName"] == u]
+        per_day = lu.groupby("Date").size()
+        hrs = lu["Timestamp"].dt.hour
+        prof_u = hrs.value_counts(normalize=True)
+        prof_m = miss_hours.value_counts(normalize=True)
+        idx = sorted(set(prof_u.index) | set(prof_m.index))
+        corr = np.corrcoef(prof_u.reindex(idx, fill_value=0), prof_m.reindex(idx, fill_value=0))[0, 1]
+        rows.append({"UserName": u,
+                     "AvgAttemptsPerActiveDay": round(per_day.mean(), 2),
+                     "MissingPerGapDay": mpd,
+                     "UsualHours": f"{hrs.min():02d}:00–{hrs.max():02d}:59",
+                     "HourProfileCorrelationWithMissing": round(corr, 3)})
+    if rows:
+        F.table(pd.DataFrame(rows))
+        F.p("*HourProfileCorrelationWithMissing* compares the share of the user's attempts in each "
+            "hour of the day with the share of missing records in each hour (1.0 = identical shape).")
+
 
 # --------------------------------------------------------------------------
 # Part 5 — Holidays
