@@ -38,9 +38,14 @@ HOLIDAYS = {
     "2022-11-24": "Thanksgiving",
 }
 
-# Part 6: "impossible travel" between consecutive successful logins by a user.
-TRAVEL_MAX_MPH = 500          # faster than a commercial flight => flag
-TRAVEL_MIN_MILES = 100        # ignore smaller jumps (IP geolocation noise)
+# Part 6: travel between each username's consecutive U.S. logins.
+# Expectation: a move between two logins should be possible by car. A pair is flagged
+# when the person would have had to cover the distance faster than sustained highway
+# driving, i.e. they could only have done it by flying.
+TRAVEL_MIN_MILES = 100        # smaller jumps are IP-geolocation noise (lat/long approximate)
+TRAVEL_DRIVE_MPH = 65         # sustained highway speed, no stops: fastest realistic drive
+TRAVEL_FLIGHT_MPH = 500       # commercial jet cruising speed
+TRAVEL_FLIGHT_OVERHEAD_H = 3  # getting to/through/from airports
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -904,50 +909,165 @@ def part5_holidays(log, F):
 # --------------------------------------------------------------------------
 # Part 6 — Travel distance (impossible travel)
 # --------------------------------------------------------------------------
+def consecutive_us_pairs(log):
+    """Every pair of consecutive U.S. login attempts by the same username.
+
+    U.S. attempts only (foreign traffic is attack traffic, handled elsewhere). All
+    attempts count, successful or failed: a failed attempt still places someone at that
+    location. Distance is the haversine great-circle distance between the two
+    coordinates, in miles (Earth radius 3,958.8 mi).
+    """
+    us = log[log["Country"] == "United States"].sort_values(["UserName", "Timestamp", "LogEntry"])
+    g = us.groupby("UserName")
+    prev = {c: g[c].shift() for c in ("LogEntry", "Timestamp", "IPAddress", "State",
+                                      "Latitude", "Longitude", "LoginSuccess")}
+    p = pd.DataFrame({
+        "UserName": us["UserName"],
+        "PrevLogEntry": prev["LogEntry"], "PrevDate": prev["Timestamp"].dt.strftime("%Y-%m-%d"),
+        "PrevTime": prev["Timestamp"].dt.strftime("%H:%M:%S"), "PrevLoginSuccess": prev["LoginSuccess"],
+        "PrevIPAddress": prev["IPAddress"], "PrevState": prev["State"],
+        "PrevLatitude": prev["Latitude"], "PrevLongitude": prev["Longitude"],
+        "LogEntry": us["LogEntry"], "Date": us["Timestamp"].dt.strftime("%Y-%m-%d"),
+        "Time": us["LoginTime"], "LoginSuccess": us["LoginSuccess"],
+        "IPAddress": us["IPAddress"], "State": us["State"],
+        "Latitude": us["Latitude"], "Longitude": us["Longitude"],
+        "_t0": prev["Timestamp"], "_t1": us["Timestamp"],
+    }).dropna(subset=["PrevLogEntry"])
+    p["PrevLogEntry"] = p["PrevLogEntry"].astype(int)
+    p["DistanceMiles"] = haversine_miles(p["PrevLatitude"], p["PrevLongitude"],
+                                         p["Latitude"], p["Longitude"]).round(1)
+    p["ElapsedHours"] = ((p["_t1"] - p["_t0"]).dt.total_seconds() / 3600).round(2)
+    p["ImpliedMPH"] = (p["DistanceMiles"] / p["ElapsedHours"].replace(0, np.nan)).round(1)
+    p["SameDay"] = p["PrevDate"] == p["Date"]
+    p["DriveHoursNeeded"] = (p["DistanceMiles"] / TRAVEL_DRIVE_MPH).round(2)
+    p["FlightHoursNeeded"] = (TRAVEL_FLIGHT_OVERHEAD_H + p["DistanceMiles"] / TRAVEL_FLIGHT_MPH).round(2)
+    return p.drop(columns=["_t0", "_t1"]).reset_index(drop=True)
+
+
+def distance_flags(pairs):
+    """Pairs whose move could not have been driven in the time available.
+
+    Flag when DistanceMiles >= TRAVEL_MIN_MILES and ElapsedHours < DriveHoursNeeded
+    (i.e. ImpliedMPH > TRAVEL_DRIVE_MPH). Each flag also records whether even a flight
+    (with airport overhead) would have been too slow.
+    """
+    f = pairs[(pairs["DistanceMiles"] >= TRAVEL_MIN_MILES)
+              & (pairs["ElapsedHours"] < pairs["DriveHoursNeeded"])].copy()
+    f["PossibleByFlight"] = f["ElapsedHours"] >= f["FlightHoursNeeded"]
+    f["FlagReason"] = np.where(
+        f["PossibleByFlight"],
+        "Too far to drive in the time available; only possible by flying",
+        "Too far even to fly in the time available (impossible travel)")
+    return f.sort_values(["ImpliedMPH", "UserName"], ascending=[False, True]).reset_index(drop=True)
+
+
+def distance_chart(pairs, flags, path):
+    """Elapsed time (x, log scale) vs distance (y) for every U.S. pair that moved 100+ mi.
+
+    Ordinary pairs are gray, flagged pairs orange. The 65-mph driving limit and the
+    flight limit are drawn as lines, so a flagged pair visibly sits above the
+    driving line (too far for the time) and the region above the flight line is
+    physically impossible.
+    """
+    ACCENT, MUTED, INK, INK2, GRID = "#f47230", "#bdbdbd", "#191919", "#666666", "#e6e6e6"
+    moved = pairs[pairs["DistanceMiles"] >= TRAVEL_MIN_MILES]
+    ok = moved.merge(flags[["PrevLogEntry", "LogEntry"]], how="left", indicator=True)
+    ok = ok[ok["_merge"] == "left_only"]
+    fig, ax = plt.subplots(figsize=(9, 5.8))
+    ax.scatter(ok["ElapsedHours"], ok["DistanceMiles"], s=14, color=MUTED, alpha=0.7,
+               linewidths=0, label=f"Not flagged ({len(ok):,} pairs)", zorder=2)
+    ax.scatter(flags["ElapsedHours"], flags["DistanceMiles"], s=34, color=ACCENT,
+               edgecolors="white", linewidths=0.8,
+               label=f"Flagged: too far to drive ({len(flags):,} pairs)", zorder=3)
+    hrs = np.logspace(np.log10(0.5), np.log10(max(moved["ElapsedHours"].max(), 200)), 300)
+    ax.plot(hrs, TRAVEL_DRIVE_MPH * hrs, color=INK2, lw=1, zorder=1)
+    fl = TRAVEL_FLIGHT_MPH * np.clip(hrs - TRAVEL_FLIGHT_OVERHEAD_H, 0, None)
+    ax.plot(hrs, fl, color=INK, lw=1, zorder=1)
+    ax.fill_between(hrs, fl, 2100, color="#f6d5c4", alpha=0.35, zorder=0, lw=0)
+    ax.text(26, 1250, f"driving limit\n({TRAVEL_DRIVE_MPH} mph, no stops)",
+            fontsize=8, color=INK2, ha="left", va="center")
+    ax.text(1.08, 1900, "impossible\neven by air", fontsize=8, color=INK2, va="top")
+    ax.text(6.4, 1450, f"flight limit\n({TRAVEL_FLIGHT_OVERHEAD_H} h airport time\n+ {TRAVEL_FLIGHT_MPH} mph)",
+            fontsize=8, color=INK, ha="left", va="center")
+    ax.set_xscale("log")
+    ticks = [1, 2, 4, 8, 12, 24, 48, 96, 168]
+    ax.set_xticks(ticks, ["1 h", "2 h", "4 h", "8 h", "12 h", "1 day", "2 days", "4 days", "1 week"])
+    ax.minorticks_off()
+    ax.set_xlim(1, max(moved["ElapsedHours"].max() * 1.2, 200))
+    ax.set_ylim(0, 2000)
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f} mi"))
+    ax.grid(True, color=GRID, lw=1, zorder=0)
+    ax.tick_params(length=0, labelsize=9, colors=INK2)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.spines["bottom"].set_color(GRID)
+    ax.set_xlabel("Time since the user's previous login (log scale)", color=INK2, fontsize=9)
+    ax.set_ylabel("Distance from the previous login", color=INK2, fontsize=9)
+    fig.suptitle("Distance vs. time between consecutive U.S. logins", x=0.02, ha="left",
+                 fontsize=13, fontweight="bold", color=INK)
+    ax.set_title(f"Every pair that moved {TRAVEL_MIN_MILES}+ miles. Points above the driving line "
+                 f"could only be done by plane.", loc="left", fontsize=9, color=INK2, pad=10)
+    ax.legend(frameon=False, fontsize=8, loc="upper right")
+    fig.tight_layout()
+    fig.savefig(path, dpi=150, facecolor="white", metadata={"Software": None})
+    plt.close(fig)
+
+
 def part6_travel(log, F):
-    F.h("Part 6 — Travel distance between consecutive logins")
-    s = log[log["Success"]].sort_values(["UserName", "Timestamp", "LogEntry"]).copy()
-    g = s.groupby("UserName")
-    s["PrevTime"] = g["Timestamp"].shift()
-    s["PrevLat"] = g["Latitude"].shift()
-    s["PrevLon"] = g["Longitude"].shift()
-    s["PrevState"] = g["State"].shift()
-    s["PrevCountry"] = g["Country"].shift()
-    s["PrevIP"] = g["IPAddress"].shift()
-    s = s[s["PrevTime"].notna()]
-    s["Miles"] = haversine_miles(s["PrevLat"], s["PrevLon"], s["Latitude"], s["Longitude"]).round(1)
-    s["Hours"] = ((s["Timestamp"] - s["PrevTime"]).dt.total_seconds() / 3600).round(3)
-    s["MPH"] = (s["Miles"] / s["Hours"].replace(0, np.nan)).round(1)
-    s.loc[(s["Hours"] == 0) & (s["Miles"] > 0), "MPH"] = np.inf
+    F.h("Part 6 — Travel distance between consecutive U.S. logins")
+    pairs = consecutive_us_pairs(log)
+    flags = distance_flags(pairs)
+    flags.to_csv(ROOT / "distance_flags.csv", index=False)
+    distance_chart(pairs, flags, OUT / "distance_vs_time.png")
 
-    flag = s[(s["Miles"] >= TRAVEL_MIN_MILES) & (s["MPH"] > TRAVEL_MAX_MPH)]
-    cols = ["UserName", "PrevTime", "PrevState", "PrevCountry", "PrevIP",
-            "Timestamp", "State", "Country", "IPAddress", "Miles", "Hours", "MPH"]
-    flag = flag[cols].sort_values("MPH", ascending=False)
-    flag.to_csv(OUT / "impossible_travel.csv", index=False)
-
-    F.p(f"Rule: consecutive **successful** logins by the same user at least "
-        f"{TRAVEL_MIN_MILES} miles apart with implied speed above {TRAVEL_MAX_MPH} mph.")
-    F.kv("Consecutive login pairs evaluated", fmt(len(s)))
-    F.kv("Pairs with any location change", fmt(int((s["Miles"] > 0).sum())))
-    F.kv(f"Pairs ≥ {TRAVEL_MIN_MILES} miles apart", fmt(int((s["Miles"] >= TRAVEL_MIN_MILES).sum())))
-    F.kv("Pairs flagged", fmt(len(flag)))
-    F.kv("Distinct users flagged", fmt(flag["UserName"].nunique()))
-    if len(flag):
-        cc = (flag["PrevCountry"] + " → " + flag["Country"]).value_counts().head(10)
-        F.h("Flagged pairs by route (country)", 3)
-        F.table(cc.rename("Pairs").to_frame(), index=True)
-        F.h("Flagged users", 3)
-        fu = flag.groupby("UserName").agg(Pairs=("MPH", "size"), MaxMiles=("Miles", "max"))
-        F.table(fu.sort_values("Pairs", ascending=False).head(TOP_N), index=True)
-    F.p("Full list: `output/impossible_travel.csv`")
-
-    # Sensitivity: how the count moves with the speed threshold
-    F.h("Sensitivity to the speed threshold", 3)
-    far = s[s["Miles"] >= TRAVEL_MIN_MILES]
-    sens = pd.DataFrame({"MPH threshold": t, "Pairs flagged": int((far["MPH"] > t).sum())}
-                        for t in (100, 250, 500, 750, 1000, 2000))
+    F.p(f"**Data:** every pair of consecutive U.S. login attempts (successful or failed) by the "
+        f"same username, sorted by date and time. **Distance:** haversine great-circle distance "
+        f"between the two latitude/longitude points, in miles.")
+    F.p(f"**Expectation:** a person's next login should be somewhere they could reasonably have "
+        f"*driven* to in the time since their last one. **Flag rule:** the two logins are at least "
+        f"{TRAVEL_MIN_MILES} miles apart **and** the elapsed time is shorter than driving the "
+        f"distance at a sustained {TRAVEL_DRIVE_MPH} mph with no stops (implied speed > "
+        f"{TRAVEL_DRIVE_MPH} mph). Such a move could only have been made by flying. Moves under "
+        f"{TRAVEL_MIN_MILES} miles are ignored because the coordinates are approximate IP "
+        f"locations. Each flag also records whether even a flight ({TRAVEL_FLIGHT_OVERHEAD_H} h "
+        f"of airport time + {TRAVEL_FLIGHT_MPH} mph) could have made it.")
+    moved = pairs["DistanceMiles"] > 0
+    F.kv("Consecutive U.S. login pairs evaluated", fmt(len(pairs)))
+    F.kv("Pairs where the location changed", fmt(int(moved.sum())))
+    F.kv("Location changes within the same day", fmt(int((moved & pairs["SameDay"]).sum())))
+    F.kv(f"Pairs {TRAVEL_MIN_MILES}+ miles apart", fmt(int((pairs["DistanceMiles"] >= TRAVEL_MIN_MILES).sum())))
+    F.kv("Pairs flagged", f"**{fmt(len(flags))}**")
+    F.kv("Flagged pairs on the same day", f"**{fmt(int(flags['SameDay'].sum()))}**")
+    F.kv("Flagged pairs impossible even by air", fmt(int((~flags["PossibleByFlight"]).sum())))
+    F.kv("Distinct usernames flagged", fmt(flags["UserName"].nunique()))
+    if len(flags):
+        fu = (flags.groupby("UserName")
+                   .agg(FlaggedPairs=("LogEntry", "size"),
+                        Route=("State", lambda x: " ↔ ".join(sorted(set(x) | set(
+                            flags.loc[x.index, "PrevState"]))) ),
+                        MedianMiles=("DistanceMiles", "median"),
+                        MinElapsedHours=("ElapsedHours", "min"),
+                        MaxImpliedMPH=("ImpliedMPH", "max"),
+                        FirstFlag=("Date", "min"), LastFlag=("Date", "max"))
+                   .sort_values("FlaggedPairs", ascending=False))
+        F.h("Flagged usernames", 3)
+        F.table(fu, index=True)
+        F.h("The 10 fastest flagged pairs", 3)
+        F.table(flags.head(10)[["UserName", "PrevDate", "PrevTime", "PrevState", "Date", "Time",
+                                "State", "DistanceMiles", "ElapsedHours", "ImpliedMPH",
+                                "DriveHoursNeeded", "FlightHoursNeeded", "SameDay"]])
+    F.p("![Distance vs. time between consecutive U.S. logins](output/distance_vs_time.png)")
+    F.p()
+    F.h("How the count depends on the speed threshold", 3)
+    far = pairs[pairs["DistanceMiles"] >= TRAVEL_MIN_MILES]
+    sens = pd.DataFrame(
+        {"Implied speed above": f"{t} mph", "Pairs flagged": int((far["ImpliedMPH"] > t).sum()),
+         "Usernames": int(far.loc[far["ImpliedMPH"] > t, "UserName"].nunique()),
+         "Same day": int(far.loc[far["ImpliedMPH"] > t, "SameDay"].sum())}
+        for t in (45, 55, 60, 65, 75, 100, 200, 500))
     F.table(sens)
+    F.p("Saved as `distance_flags.csv` (one row per flagged pair: the user, both logins' LogEntry, "
+        "date, time, success, IP, state and coordinates, plus distance, elapsed hours, implied "
+        "speed, hours needed to drive or fly, same-day flag and reason).")
 
 
 # --------------------------------------------------------------------------
@@ -981,8 +1101,9 @@ def main():
     F.p()
     F.p(f"_Generated {date.today():%Y-%m-%d} by `python3 bot.py`. Do not hand-edit; re-run the bot._")
     F.p()
-    F.p(f"Config: INACTIVE_DAYS={INACTIVE_DAYS}, TRAVEL_MAX_MPH={TRAVEL_MAX_MPH}, "
-        f"TRAVEL_MIN_MILES={TRAVEL_MIN_MILES}, holidays={len(HOLIDAYS)}")
+    F.p(f"Config: INACTIVE_DAYS={INACTIVE_DAYS}, TRAVEL_MIN_MILES={TRAVEL_MIN_MILES}, "
+        f"TRAVEL_DRIVE_MPH={TRAVEL_DRIVE_MPH}, TRAVEL_FLIGHT_MPH={TRAVEL_FLIGHT_MPH}, "
+        f"TRAVEL_FLIGHT_OVERHEAD_H={TRAVEL_FLIGHT_OVERHEAD_H}, holidays={len(HOLIDAYS)}")
     F.p()
     F.p("Rule: NULL is not zero. Where a join or lookup leaves a field with no value, it stays "
         "NULL and is excluded from that calculation — it is never treated as 0.")

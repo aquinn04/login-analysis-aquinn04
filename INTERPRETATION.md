@@ -45,11 +45,11 @@ The agent's take:
 
 Your threshold and what the bot flagged:
 
-[What threshold or rule did you use, and how many pairs did it flag?]
+I used only U.S. logins and measured the straight-line (haversine) distance between each username's consecutive logins, plus the time between them. My expectation is that a person's next login should be somewhere they could have driven to in that time. A pair is flagged when the two logins are at least 100 miles apart and the trip would have needed an average speed above 65 mph, which is faster than nonstop highway driving, so the move could only have been made by plane. I ignored moves under 100 miles because the locations are approximate. The bot flagged 46 pairs, and 0 of them were on the same day.
 
 The agent's take:
-- Agent's answer: [paste it]
-- Do you agree? [yes/no, and why or why not]
+- Agent's answer: No, travel between logins is not always reasonable. Out of 1,281,988 pairs of consecutive U.S. logins, 952 were 100+ miles apart, and 46 of those could not have been driven in the time available, so they are flagged. All 46 belong to one user, MPiddlesden66 (Marney Piddlesden, a current employee). They switch back and forth between Illinois and California, about 1,780 miles, overnight: a late login in one state (as late as 11:46 p.m.) followed by a login around 7:50 a.m. the next day in the other. The fastest pair needed 219.5 mph, covering 1,782 miles in 8.1 hours. None of the flagged pairs are on the same day; in fact, no user ever changes location within a single day. None of them are physically impossible either: with 3 hours of airport time plus a 500 mph flight, the trip takes about 6.6 hours, so each pair on its own could be a red-eye flight. What is not reasonable is the pattern. It would mean flying cross-country overnight 46 times in seven months, sometimes on back-to-back nights, and still logging in the next morning. A more likely explanation is that two people in two states are sharing one account, or that MPiddlesden66's password is being used by someone else. The threshold holds up: at 55 mph only one more user is flagged (DGrose49, a 492-mile overnight drive), at 100 mph it drops to 31 pairs, and at 500 mph (faster than a plane) nothing is flagged, but MPiddlesden66 is the only consistent outlier. I would investigate whether MPiddlesden66 really travels for work, whether the Illinois and California logins come from different devices, and whether anyone else knows the password.
+- Do you agree? Yes, I agree because of the way the agent explored the data, testing distances, times and speeds before choosing a threshold, and how it organized the fastest pairings. Sorting them from fastest to slowest showed right away that every flagged pair belongs to MPiddlesden66 and follows the same Illinois-to-California overnight pattern.
 
 ## Part 7 — What we found on our own
 

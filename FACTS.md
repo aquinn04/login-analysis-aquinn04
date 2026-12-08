@@ -2,7 +2,7 @@
 
 _Generated 2026-12-08 by `python3 bot.py`. Do not hand-edit; re-run the bot._
 
-Config: INACTIVE_DAYS=30, TRAVEL_MAX_MPH=500, TRAVEL_MIN_MILES=100, holidays=4
+Config: INACTIVE_DAYS=30, TRAVEL_MIN_MILES=100, TRAVEL_DRIVE_MPH=65, TRAVEL_FLIGHT_MPH=500, TRAVEL_FLIGHT_OVERHEAD_H=3, holidays=4
 
 Rule: NULL is not zero. Where a join or lookup leaves a field with no value, it stays NULL and is excluded from that calculation — it is never treated as 0.
 
@@ -431,28 +431,61 @@ Breakdowns saved as `output/holiday_breakdown_by_user.csv`, `output/holiday_brea
 
 Saved as `holiday_summary.csv` (with the baseline used) and `output/holiday_logins_by_user.csv`.
 
-## Part 6 — Travel distance between consecutive logins
+## Part 6 — Travel distance between consecutive U.S. logins
 
-Rule: consecutive **successful** logins by the same user at least 100 miles apart with implied speed above 500 mph.
-- **Consecutive login pairs evaluated:** 1,035,274
-- **Pairs with any location change:** 40,901
-- **Pairs ≥ 100 miles apart:** 936
-- **Pairs flagged:** 0
-- **Distinct users flagged:** 0
-Full list: `output/impossible_travel.csv`
+**Data:** every pair of consecutive U.S. login attempts (successful or failed) by the same username, sorted by date and time. **Distance:** haversine great-circle distance between the two latitude/longitude points, in miles.
+**Expectation:** a person's next login should be somewhere they could reasonably have *driven* to in the time since their last one. **Flag rule:** the two logins are at least 100 miles apart **and** the elapsed time is shorter than driving the distance at a sustained 65 mph with no stops (implied speed > 65 mph). Such a move could only have been made by flying. Moves under 100 miles are ignored because the coordinates are approximate IP locations. Each flag also records whether even a flight (3 h of airport time + 500 mph) could have made it.
+- **Consecutive U.S. login pairs evaluated:** 1,281,988
+- **Pairs where the location changed:** 41,153
+- **Location changes within the same day:** 0
+- **Pairs 100+ miles apart:** 952
+- **Pairs flagged:** **46**
+- **Flagged pairs on the same day:** **0**
+- **Flagged pairs impossible even by air:** 0
+- **Distinct usernames flagged:** 1
 
-### Sensitivity to the speed threshold
+### Flagged usernames
 
 
-|   MPH threshold |   Pairs flagged |
-|----------------:|----------------:|
-|             100 |              31 |
-|             250 |               0 |
-|             500 |               0 |
-|             750 |               0 |
-|            1000 |               0 |
-|            2000 |               0 |
+| UserName      |   FlaggedPairs | Route                 |   MedianMiles |   MinElapsedHours |   MaxImpliedMPH | FirstFlag   | LastFlag   |
+|:--------------|---------------:|:----------------------|--------------:|------------------:|----------------:|:------------|:-----------|
+| MPiddlesden66 |             46 | California ↔ Illinois |        1782.4 |              8.12 |           219.5 | 2022-05-03  | 2022-11-24 |
 
+
+### The 10 fastest flagged pairs
+
+
+| UserName      | PrevDate   | PrevTime   | PrevState   | Date       | Time     | State      |   DistanceMiles |   ElapsedHours |   ImpliedMPH |   DriveHoursNeeded |   FlightHoursNeeded | SameDay   |
+|:--------------|:-----------|:-----------|:------------|:-----------|:---------|:-----------|----------------:|---------------:|-------------:|-------------------:|--------------------:|:----------|
+| MPiddlesden66 | 2022-06-16 | 23:46:07   | Illinois    | 2022-06-17 | 07:53:28 | California |          1782.4 |           8.12 |        219.5 |              27.42 |                6.56 | False     |
+| MPiddlesden66 | 2022-06-13 | 23:10:54   | California  | 2022-06-14 | 07:49:18 | Illinois   |          1766.3 |           8.64 |        204.4 |              27.17 |                6.53 | False     |
+| MPiddlesden66 | 2022-08-03 | 22:50:47   | California  | 2022-08-04 | 08:05:35 | Illinois   |          1765.1 |           9.25 |        190.8 |              27.16 |                6.53 | False     |
+| MPiddlesden66 | 2022-11-16 | 22:32:23   | California  | 2022-11-17 | 07:55:40 | Illinois   |          1788.4 |           9.39 |        190.5 |              27.51 |                6.58 | False     |
+| MPiddlesden66 | 2022-09-06 | 22:21:11   | California  | 2022-09-07 | 07:51:38 | Illinois   |          1782.4 |           9.51 |        187.4 |              27.42 |                6.56 | False     |
+| MPiddlesden66 | 2022-11-01 | 21:46:06   | California  | 2022-11-02 | 07:54:56 | Illinois   |          1765.1 |          10.15 |        173.9 |              27.16 |                6.53 | False     |
+| MPiddlesden66 | 2022-10-04 | 21:36:28   | California  | 2022-10-05 | 07:49:49 | Illinois   |          1761.9 |          10.22 |        172.4 |              27.11 |                6.52 | False     |
+| MPiddlesden66 | 2022-11-15 | 21:37:44   | Illinois    | 2022-11-16 | 07:59:25 | California |          1782.4 |          10.36 |        172   |              27.42 |                6.56 | False     |
+| MPiddlesden66 | 2022-09-20 | 21:18:02   | Illinois    | 2022-09-21 | 07:53:04 | California |          1782.4 |          10.58 |        168.5 |              27.42 |                6.56 | False     |
+| MPiddlesden66 | 2022-11-14 | 20:59:35   | California  | 2022-11-15 | 07:54:35 | Illinois   |          1782.4 |          10.92 |        163.2 |              27.42 |                6.56 | False     |
+
+![Distance vs. time between consecutive U.S. logins](output/distance_vs_time.png)
+
+
+### How the count depends on the speed threshold
+
+
+| Implied speed above   |   Pairs flagged |   Usernames |   Same day |
+|:----------------------|----------------:|------------:|-----------:|
+| 45 mph                |             102 |           8 |          0 |
+| 55 mph                |              49 |           2 |          0 |
+| 60 mph                |              47 |           2 |          0 |
+| 65 mph                |              46 |           1 |          0 |
+| 75 mph                |              44 |           1 |          0 |
+| 100 mph               |              31 |           1 |          0 |
+| 200 mph               |               2 |           1 |          0 |
+| 500 mph               |               0 |           0 |          0 |
+
+Saved as `distance_flags.csv` (one row per flagged pair: the user, both logins' LogEntry, date, time, success, IP, state and coordinates, plus distance, elapsed hours, implied speed, hours needed to drive or fly, same-day flag and reason).
 
 ## Part 7 — Additional raw material
 
