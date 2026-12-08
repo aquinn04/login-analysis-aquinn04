@@ -14,7 +14,6 @@ This file is entirely yours — `bot.py` never reads or writes it. `FACTS.md`, t
 
 ## Part 3 — The failure-rate list
 
-[What did you notice at the very top of the username failure-rate ranking, and why is it suspicious?]
 What is suspicious is that Adimin has a 100% failure rate when loging in and EJeanneau51 has a 82% more then a third higher then the rest. 
 
 **Post-termination logins:** 5 employees continued to log in after there termination date and were sucessful in doing so. one of the emplyees was able to acess it 3,364 after there termination even though they were only employed 1 day 
@@ -28,8 +27,8 @@ What is suspicious is that Adimin has a 100% failure rate when loging in and EJe
 Your candidate and one-sentence reasoning: DSketch54 (David Sketch) is the most likely to have deleted the records, because they are the only regular user with zero logins on all 13 days with deleted records, and the 439 missing records match their usual volume (about 34 a day) and the hours they normally log in (11 a.m. to midnight), so the deleted records were almost certainly their own.
 
 The agent's take:
-- Agent's answer: [paste it]
-- Do you agree? [yes/no, and why or why not]
+- Agent's answer: DSketch54 (David Sketch, a current employee hired in 2017) is the most likely to have deleted the missing records, and the deleted records appear to be their own logins. There are 439 missing LogEntry numbers spread over 418 small gaps on 13 days, in two windows: May 28 to June 7 and August 2 to 9. DSketch54 normally logs in on about 61% of days but has zero attempts on any of those 13 days, and they are the only regular user missing from all of them. Their usual volume, 34.53 attempts per active day, matches the 33.77 missing records per gap day. Every missing record falls between 11 a.m. and midnight, which are DSketch54's normal working hours, and the hourly pattern of the missing records matches their own almost exactly (correlation 0.979). The gaps are one to three records long rather than one large block, which suggests the records were picked out and removed on purpose, not lost in an outage. The data cannot prove who actually ran the deletions, though, because someone else with database access could have removed DSketch54's records. I would check the database's own audit trail of deletions, whether DSketch54 has administrator rights over the log, and what DSketch54 was doing in other systems on those 13 days.
+- Do you agree? Yes, I agree, because several separate pieces of evidence all point to the same person: DSketch54 is the only regular user missing from every gap day, and the number of missing records and the hours they fall in match DSketch54's normal pattern.
 
 ## Part 5 — Holidays
 
