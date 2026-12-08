@@ -25,9 +25,7 @@ What is suspicious is that Adimin has a 100% failure rate when loging in and EJe
 
 ## Part 4 — Who deleted the records
 
-Your candidate and one-sentence reasoning:
-
-[Your answer and reasoning.]
+Your candidate and one-sentence reasoning: DSketch54 (David Sketch) is the most likely to have deleted the records, because they are the only regular user with zero logins on all 13 days with deleted records, and the 439 missing records match their usual volume (about 34 a day) and the hours they normally log in (11 a.m. to midnight), so the deleted records were almost certainly their own.
 
 The agent's take:
 - Agent's answer: [paste it]
