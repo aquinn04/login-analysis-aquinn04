@@ -29,14 +29,12 @@ import matplotlib.pyplot as plt
 INACTIVE_DAYS = 30            # Part 3: no successful login for this many days
 TOP_N = 15                    # rows shown in FACTS.md ranking tables
 
-# Part 5: US federal holidays falling inside the log period (May–Nov 2022).
+# Part 5: holidays the company is CLOSED (per the case). Expectation: far fewer logins
+# than an ordinary day of the same weekday.
 HOLIDAYS = {
     "2022-05-30": "Memorial Day",
-    "2022-06-20": "Juneteenth (observed)",
     "2022-07-04": "Independence Day",
     "2022-09-05": "Labor Day",
-    "2022-10-10": "Columbus Day",
-    "2022-11-11": "Veterans Day",
     "2022-11-24": "Thanksgiving",
 }
 
@@ -670,49 +668,156 @@ def part4_deleted(log, F):
 # --------------------------------------------------------------------------
 # Part 5 — Holidays
 # --------------------------------------------------------------------------
-def part5_holidays(log, F):
-    F.h("Part 5 — Holiday logins")
-    daily = log.groupby("Date").agg(Attempts=("LogEntry", "size"), Successes=("Success", "sum"))
-    daily["Successes"] = daily["Successes"].astype(int)
-    daily["DayOfWeek"] = daily.index.day_name()
-    hol_dates = pd.to_datetime(list(HOLIDAYS))
-    daily["Holiday"] = [HOLIDAYS.get(f"{d:%Y-%m-%d}", "") for d in daily.index]
+def holiday_summary(log):
+    """Logins on each closed holiday versus what an ordinary day would bring.
 
-    # Baseline: average of the same weekday on non-holiday dates
-    base = daily[daily["Holiday"] == ""].groupby("DayOfWeek")["Attempts"].mean()
+    Baseline (the expectation if it were a normal day) = mean attempts on the same
+    weekday across every other date in the log, excluding all closed holidays.
+    Closed-day reference = mean attempts on a Sunday (the office's normal closed day).
+    Foreign attempts (outside the United States) are split out, because no employee
+    ever logged in successfully from abroad, so that traffic is not staff activity.
+    """
+    hol = pd.to_datetime(list(HOLIDAYS))
+    daily = log.groupby("Date").agg(Attempts=("LogEntry", "size"),
+                                    Successful=("Success", "sum"),
+                                    Foreign=("Country", lambda c: int((c != "United States").sum())),
+                                    Users=("UserName", "nunique"))
+    ok_users = log[log["Success"]].groupby("Date")["UserName"].nunique()
+    daily["SuccessfulUsers"] = ok_users.reindex(daily.index).fillna(0).astype(int)
+    daily["Successful"] = daily["Successful"].astype(int)
+    daily["DayOfWeek"] = daily.index.day_name()
+    ordinary = daily[~daily.index.isin(hol)]
+    base = ordinary.groupby("DayOfWeek")["Attempts"].agg(["mean", "size"])
+    base_ok = ordinary.groupby("DayOfWeek")["Successful"].mean()
+    sunday = ordinary.loc[ordinary["DayOfWeek"] == "Sunday", "Attempts"].mean()
+
+    ids = np.sort(log["LogEntry"].to_numpy())
+    missing = np.setdiff1d(np.arange(ids[0], ids[-1] + 1), ids)
+    s = log.sort_values("LogEntry")
+    nxt = s.set_index("LogEntry")["Date"]
+    miss_dates = nxt.reindex(ids[np.searchsorted(ids, missing)]).to_numpy()
+    miss_by_day = pd.Series(1, index=pd.to_datetime(miss_dates)).groupby(level=0).sum()
+
     rows = []
     for d, name in HOLIDAYS.items():
         d = pd.Timestamp(d)
-        in_range = log["Date"].min() <= d <= log["Date"].max()
-        if not in_range:   # outside the log: no data, not "zero logins"
-            continue
-        att = int(daily["Attempts"].get(d, 0))
-        ok = int(daily["Successes"].get(d, 0))
-        b = base[d.day_name()]
-        rows.append({"Date": f"{d:%Y-%m-%d}", "Holiday": name, "DayOfWeek": d.day_name(),
-                     "Attempts": att, "Successes": ok,
-                     "SameWeekdayBaseline": round(b, 1),
-                     "PctOfBaseline": f"{100 * att / b:.1f}%"})
-    h = pd.DataFrame(rows)
-    h.to_csv(OUT / "holiday_logins.csv", index=False)
-    F.p("Baseline = mean attempts on the same weekday across all non-holiday dates in the log.")
-    F.table(h)
-    F.kv("Total attempts on holidays", fmt(int(h["Attempts"].sum())))
-    F.kv("Total successful logins on holidays", fmt(int(h["Successes"].sum())))
-    F.kv("Mean attempts per weekday (Mon–Fri, non-holiday)",
-         fmt(daily[(daily["Holiday"] == "") & (~daily["DayOfWeek"].isin(["Saturday", "Sunday"]))]
-             ["Attempts"].mean()))
-    F.kv("Mean attempts per weekend day",
-         fmt(daily[daily["DayOfWeek"].isin(["Saturday", "Sunday"])]["Attempts"].mean()))
+        if not (log["Date"].min() <= d <= log["Date"].max()):
+            continue   # outside the log: no data, not "zero logins"
+        r = daily.loc[d] if d in daily.index else None
+        att = int(r["Attempts"]) if r is not None else 0
+        wd = d.day_name()
+        b = float(base.loc[wd, "mean"])
+        foreign = int(r["Foreign"]) if r is not None else 0
+        rows.append({
+            "Holiday": name, "Date": f"{d:%Y-%m-%d}", "DayOfWeek": wd,
+            "ActualAttempts": att,
+            "ActualSuccessful": int(r["Successful"]) if r is not None else 0,
+            "ActualFailed": att - (int(r["Successful"]) if r is not None else 0),
+            "ForeignAttempts": foreign,
+            "USAttempts": att - foreign,
+            "UsersWithSuccessfulLogin": int(r["SuccessfulUsers"]) if r is not None else 0,
+            "MissingLogEntries": int(miss_by_day.get(d, 0)),
+            "BaselineAttempts": round(b, 2),
+            "BaselineSuccessful": round(float(base_ok.loc[wd]), 2),
+            "BaselineDaysAveraged": int(base.loc[wd, "size"]),
+            "BaselineDescription": f"mean of {int(base.loc[wd, 'size'])} other {wd}s (closed holidays excluded)",
+            "PctOfBaseline": round(100 * att / b, 2),
+            "USPctOfBaseline": round(100 * (att - foreign) / b, 2),
+            "SundayReferenceAttempts": round(float(sunday), 2),
+        })
+    return pd.DataFrame(rows)
 
-    hu = (log[log["Date"].isin(hol_dates) & log["Success"]]
-          .groupby("UserName").agg(HolidaySuccesses=("LogEntry", "size"),
-                                   HolidaysWorked=("Date", "nunique"))
-          .sort_values("HolidaySuccesses", ascending=False))
+
+def holiday_chart(h, path):
+    """Grouped bars: each holiday's actual attempts beside its same-weekday baseline.
+
+    The actual bar is split into US traffic and foreign traffic so an attack on the
+    day does not look like staff working. The average Sunday is a thin reference line.
+    """
+    BASE, ACT, ATTACK, INK, INK2, GRID = "#c4c4c4", "#257de0", "#f47230", "#191919", "#666666", "#e6e6e6"
+    x = np.arange(len(h))
+    w = 0.38
+    fig, ax = plt.subplots(figsize=(9, 5.2))
+    ax.bar(x - w / 2 - 0.01, h["USAttempts"], w, color=ACT, label="Actual attempts (US)", zorder=2)
+    ax.bar(x - w / 2 - 0.01, h["ForeignAttempts"], w, bottom=h["USAttempts"], color=ATTACK,
+           label="Actual attempts (foreign — attack traffic)", zorder=2)
+    ax.bar(x + w / 2 + 0.01, h["BaselineAttempts"], w, color=BASE,
+           label="Expected: average of the same weekday", zorder=2)
+    sun = h["SundayReferenceAttempts"].iloc[0]
+    ax.axhline(sun, color=INK2, lw=1, zorder=3)
+    ax.text(-0.55, sun + 120, f"average Sunday: {sun:,.0f}", ha="left", fontsize=8, color=INK2)
+    for i, r in h.iterrows():
+        lbl = (f"{r['ActualAttempts']:,}\n({r['USAttempts']:,} US)" if r["ForeignAttempts"]
+               else f"{r['ActualAttempts']:,}")
+        ax.text(i - w / 2 - 0.01, r["ActualAttempts"] + 120, lbl,
+                ha="center", va="bottom", fontsize=9, color=INK, fontweight="bold")
+        ax.text(i + w / 2 + 0.01, r["BaselineAttempts"] + 120, f"{r['BaselineAttempts']:,.0f}",
+                ha="center", fontsize=9, color=INK2)
+        if r["ForeignAttempts"] > 0.5 * r["ActualAttempts"]:
+            ax.text(i - w / 2 - 0.01, r["ActualAttempts"] / 2, f"{r['ForeignAttempts']:,}\nforeign",
+                    ha="center", va="center", fontsize=8, color="white", fontweight="bold")
+    ax.set_xticks(x, [f"{r.Holiday}\n{pd.Timestamp(r.Date):%a %b %-d}" for r in h.itertuples()])
+    ax.set_ylabel("Login attempts", color=INK2, fontsize=9)
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
+    ax.yaxis.grid(True, color=GRID, lw=1, zorder=0)
+    ax.set_ylim(0, max(h["BaselineAttempts"].max(), h["ActualAttempts"].max()) * 1.15)
+    ax.set_xlim(-0.6, len(h) - 0.4)
+    ax.tick_params(length=0, labelsize=9, colors=INK2)
+    ax.tick_params(axis="x", labelsize=10, colors=INK)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.spines["bottom"].set_color(GRID)
+    fig.suptitle("Closed-holiday logins vs. an ordinary day", x=0.02, ha="left",
+                 fontsize=13, fontweight="bold", color=INK)
+    ax.set_title("Actual attempts on each closed holiday beside the average for the same weekday",
+                 loc="left", fontsize=9, color=INK2, pad=34)
+    ax.legend(frameon=False, fontsize=8, loc="lower left", bbox_to_anchor=(0, 1.015), ncol=3,
+              handlelength=1.2, borderaxespad=0)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150, facecolor="white", metadata={"Software": None})
+    plt.close(fig)
+
+
+def part5_holidays(log, F):
+    F.h("Part 5 — Closed-holiday logins")
+    h = holiday_summary(log)
+    h.to_csv(ROOT / "holiday_summary.csv", index=False)
+    holiday_chart(h, OUT / "holiday_logins_vs_baseline.png")
+
+    F.p("The company is closed on " + ", ".join(f"{n} ({pd.Timestamp(d):%-m/%-d})"
+                                               for d, n in HOLIDAYS.items()) + ".")
+    F.p("**Expectation:** far fewer logins than an ordinary day. **Baseline used:** the mean "
+        "number of attempts on the same weekday across every other date in the log, with the "
+        "closed holidays excluded (e.g. Memorial Day vs. the other Mondays). The average Sunday is "
+        "shown as a closed-day reference. Foreign attempts are split out because no employee "
+        "ever logged in successfully from outside the United States.")
+    F.table(h.drop(columns=["BaselineDescription"]))
+    F.p("![Closed-holiday logins vs. same-weekday baseline](output/holiday_logins_vs_baseline.png)")
+    F.p()
+    F.kv("Total attempts on the four closed holidays", fmt(int(h["ActualAttempts"].sum())))
+    F.kv("Total expected (sum of baselines)", fmt(float(h["BaselineAttempts"].sum())))
+    F.kv("Total attempts excluding foreign traffic", fmt(int(h["USAttempts"].sum())))
+    F.kv("Holidays below 5% of baseline (US traffic only)",
+         ", ".join(h.loc[h["USPctOfBaseline"] < 5, "Holiday"]))
+    big = h[h["ForeignAttempts"] > 0.5 * h["ActualAttempts"]]
+    for r in big.itertuples():
+        f = log[(log["Date"] == pd.Timestamp(r.Date)) & (log["Country"] != "United States")]
+        tgt = f["UserName"].value_counts()
+        F.kv(f"{r.Holiday} foreign traffic",
+             f"{fmt(r.ForeignAttempts)} attempts ({100 * r.ForeignAttempts / r.ActualAttempts:.2f}% of the day), "
+             f"{int((f['LoginSuccess'] == 'Success').sum())} successful, from "
+             f"{', '.join(f['Country'].unique())}, {f['LoginTime'].min()}–{f['LoginTime'].max()}, "
+             f"targeting {tgt.index[0]} ({fmt(int(tgt.iloc[0]))} attempts)")
+    hu = (log[log["Date"].isin(pd.to_datetime(list(HOLIDAYS))) & log["Success"]]
+          .groupby("UserName").agg(HolidaySuccessfulLogins=("LogEntry", "size"),
+                                   ClosedHolidaysLoggedIn=("Date", "nunique"))
+          .sort_values(["HolidaySuccessfulLogins", "UserName"], ascending=[False, True]))
     hu.to_csv(OUT / "holiday_logins_by_user.csv")
-    F.kv("Distinct users with a successful holiday login", fmt(len(hu)))
+    F.kv("Distinct users with a successful login on a closed holiday", fmt(len(hu)))
+    F.kv("Users who logged in on all four closed holidays",
+         ", ".join(hu.index[hu["ClosedHolidaysLoggedIn"] == len(h)]) or "none")
     F.table(hu.head(TOP_N), index=True)
-    F.p("Full lists: `output/holiday_logins.csv`, `output/holiday_logins_by_user.csv`")
+    F.p("Saved as `holiday_summary.csv` (with the baseline used) and "
+        "`output/holiday_logins_by_user.csv`.")
 
 
 # --------------------------------------------------------------------------

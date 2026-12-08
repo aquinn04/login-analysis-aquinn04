@@ -2,7 +2,7 @@
 
 _Generated 2026-12-08 by `python3 bot.py`. Do not hand-edit; re-run the bot._
 
-Config: INACTIVE_DAYS=30, TRAVEL_MAX_MPH=500, TRAVEL_MIN_MILES=100, holidays=7
+Config: INACTIVE_DAYS=30, TRAVEL_MAX_MPH=500, TRAVEL_MIN_MILES=100, holidays=4
 
 Rule: NULL is not zero. Where a join or lookup leaves a field with no value, it stays NULL and is excluded from that calculation — it is never treated as 0.
 
@@ -312,45 +312,47 @@ Per-user activity on gap days vs. other days: `output/user_activity_on_gap_days.
 
 *HourProfileCorrelationWithMissing* compares the share of the user's attempts in each hour of the day with the share of missing records in each hour (1.0 = identical shape).
 
-## Part 5 — Holiday logins
+## Part 5 — Closed-holiday logins
 
-Baseline = mean attempts on the same weekday across all non-holiday dates in the log.
+The company is closed on Memorial Day (5/30), Independence Day (7/4), Labor Day (9/5), Thanksgiving (11/24).
+**Expectation:** far fewer logins than an ordinary day. **Baseline used:** the mean number of attempts on the same weekday across every other date in the log, with the closed holidays excluded (e.g. Memorial Day vs. the other Mondays). The average Sunday is shown as a closed-day reference. Foreign attempts are split out because no employee ever logged in successfully from outside the United States.
 
-| Date       | Holiday               | DayOfWeek   |   Attempts |   Successes |   SameWeekdayBaseline | PctOfBaseline   |
-|:-----------|:----------------------|:------------|-----------:|------------:|----------------------:|:----------------|
-| 2022-05-30 | Memorial Day          | Monday      |        164 |         134 |                8087.3 | 2.0%            |
-| 2022-06-20 | Juneteenth (observed) | Monday      |       8448 |        6825 |                8087.3 | 104.5%          |
-| 2022-07-04 | Independence Day      | Monday      |       8533 |          75 |                8087.3 | 105.5%          |
-| 2022-09-05 | Labor Day             | Monday      |        169 |         139 |                8087.3 | 2.1%            |
-| 2022-10-10 | Columbus Day          | Monday      |       7936 |        6361 |                8087.3 | 98.1%           |
-| 2022-11-11 | Veterans Day          | Friday      |       8040 |        6489 |                8011.5 | 100.4%          |
-| 2022-11-24 | Thanksgiving          | Thursday    |        180 |         139 |                8003.7 | 2.2%            |
+| Holiday          | Date       | DayOfWeek   |   ActualAttempts |   ActualSuccessful |   ActualFailed |   ForeignAttempts |   USAttempts |   UsersWithSuccessfulLogin |   MissingLogEntries |   BaselineAttempts |   BaselineSuccessful |   BaselineDaysAveraged |   PctOfBaseline |   USPctOfBaseline |   SundayReferenceAttempts |
+|:-----------------|:-----------|:------------|-----------------:|-------------------:|---------------:|------------------:|-------------:|---------------------------:|--------------------:|-------------------:|---------------------:|-----------------------:|----------------:|------------------:|--------------------------:|
+| Memorial Day     | 2022-05-30 | Monday      |              164 |                134 |             30 |                 0 |          164 |                        102 |                   1 |            8094.82 |              6534    |                     28 |            2.03 |              2.03 |                    717.23 |
+| Independence Day | 2022-07-04 | Monday      |             8533 |                 75 |           8458 |              8444 |           89 |                         64 |                   0 |            8094.82 |              6534    |                     28 |          105.41 |              1.1  |                    717.23 |
+| Labor Day        | 2022-09-05 | Monday      |              169 |                139 |             30 |                 0 |          169 |                        108 |                   0 |            8094.82 |              6534    |                     28 |            2.09 |              2.09 |                    717.23 |
+| Thanksgiving     | 2022-11-24 | Thursday    |              180 |                139 |             41 |                 0 |          180 |                        104 |                   0 |            8003.69 |              6453.72 |                     29 |            2.25 |              2.25 |                    717.23 |
 
-- **Total attempts on holidays:** 33,470
-- **Total successful logins on holidays:** 20,162
-- **Mean attempts per weekday (Mon–Fri, non-holiday):** 8,058.38
-- **Mean attempts per weekend day:** 1,347.31
-- **Distinct users with a successful holiday login:** 470
+![Closed-holiday logins vs. same-weekday baseline](output/holiday_logins_vs_baseline.png)
 
-| UserName       |   HolidaySuccesses |   HolidaysWorked |
-|:---------------|-------------------:|-----------------:|
-| CGeri66        |                291 |                4 |
-| AWaszkiewicz14 |                232 |                4 |
-| SBenito53      |                211 |                5 |
-| NLax62         |                200 |                5 |
-| GEmons23       |                192 |                6 |
-| MPhillpot35    |                191 |                6 |
-| SCraigmyle23   |                167 |                6 |
-| BMacLleese55   |                161 |                7 |
-| PSpadazzi8     |                143 |                7 |
-| HJosephson14   |                142 |                5 |
-| ETupman99      |                142 |                6 |
-| LBakesef34     |                141 |                3 |
-| AEnbury35      |                140 |                5 |
-| DElson29       |                135 |                6 |
-| GWhitelock12   |                132 |                5 |
+- **Total attempts on the four closed holidays:** 9,046
+- **Total expected (sum of baselines):** 32,288.15
+- **Total attempts excluding foreign traffic:** 602
+- **Holidays below 5% of baseline (US traffic only):** Memorial Day, Independence Day, Labor Day, Thanksgiving
+- **Independence Day foreign traffic:** 8,444 attempts (98.96% of the day), 0 successful, from North Korea, 04:11:00–06:31:43, targeting EJeanneau51 (8,444 attempts)
+- **Distinct users with a successful login on a closed holiday:** 267
+- **Users who logged in on all four closed holidays:** ETupman99, PSpadazzi8, BMacLleese55
 
-Full lists: `output/holiday_logins.csv`, `output/holiday_logins_by_user.csv`
+| UserName       |   HolidaySuccessfulLogins |   ClosedHolidaysLoggedIn |
+|:---------------|--------------------------:|-------------------------:|
+| SBenito53      |                         7 |                        2 |
+| SCraigmyle23   |                         7 |                        3 |
+| ATippett11     |                         6 |                        3 |
+| CGonnin6       |                         6 |                        3 |
+| ETupman99      |                         6 |                        4 |
+| GWhitelock12   |                         6 |                        3 |
+| JMace47        |                         5 |                        1 |
+| LFitzsimmons94 |                         5 |                        3 |
+| MPhillpot35    |                         5 |                        3 |
+| PSpadazzi8     |                         5 |                        4 |
+| VSoanes14      |                         5 |                        3 |
+| AFysh87        |                         4 |                        2 |
+| AHodcroft46    |                         4 |                        2 |
+| BBlint37       |                         4 |                        3 |
+| BMacLleese55   |                         4 |                        4 |
+
+Saved as `holiday_summary.csv` (with the baseline used) and `output/holiday_logins_by_user.csv`.
 
 ## Part 6 — Travel distance between consecutive logins
 
